@@ -9,8 +9,8 @@ hide:
 <div class="tab-container">
 
  <div class="tab-buttons"> 
-    <button class="tab-button active" onclick="showTabs('entertainment', event)">Entertainment</button> 
-    <button class="tab-button" onclick="showTabs('connectivity', event)">Connectivity</button>
+    <button class="tab-button active" onclick="showTabs('entertainment', event)">Video</button> 
+    <button class="tab-button" onclick="showTabs('connectivity', event)">Broadband</button>
  </div> 
 
  <div id="tab-entertainment" class="tab-content"> 

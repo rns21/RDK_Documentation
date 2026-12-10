@@ -1,6 +1,6 @@
 ---
 title: "RDK Documentation"
-description: "An open platform powering both entertainment and connectivity"
+description: "An open platform powering both Video and Broadband"
 hide:
   - navigation
   - toc
@@ -26,7 +26,7 @@ hide:
     <img src="./assets/Entertainment.png" alt="Entertainment Image" class="card-image" />
     <div class="card-content">
       <div>
-        <h3 class="hd-h5 hd-upcase hd-semibold">ENTERTAINMENT</h3>
+        <h3 class="hd-h5 hd-upcase hd-semibold">Video</h3>
         <p class="p-small is-subtext">Build Apps, manage media and UI layers in a video platform.</p>
       </div>
       <a href="entertainment/docs/sample_home1">
@@ -45,10 +45,10 @@ hide:
     <img src="./assets/Connectivity.png" alt="Connectivity Image" class="card-image" />
     <div class="card-content">
       <div>
-        <h3 class="hd-h5 hd-upcase hd-semibold">CONNECTIVITY</h3>
+        <h3 class="hd-h5 hd-upcase hd-semibold">Broadband</h3>
         <p class="p-small is-subtext">Framework that enables high-speed internet delivery for service providers.</p>
       </div>
-      <a href="review/">
+      <a href="Broadband/">
         <button class="explore-button"><span>EXPLORE</span></button>
       </a>
     </div>
