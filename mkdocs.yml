@@ -10,6 +10,10 @@ plugins:
       arguments:
         theme: default
         cache: false
+  - include-markdown:
+      include_from_url: true
+hooks:
+  - hooks/force_ipv4.py
 use_directory_urls: true
 theme:
   name: material
@@ -77,7 +81,7 @@ extra_javascript:
   - assets/javascripts/extra.js
 nav:
   - Home: README.md
-  - Entertainment:
+  - Video:
     - Home: ./entertainment/docs/README.md
     - sampleHome1: ./entertainment/docs/sample_home1.md
     - sampleHome3: ./entertainment/docs/sample_home3.md
@@ -87,12 +91,74 @@ nav:
     - Porting Kit: ./entertainment/docs/rdk7-vendor-porting-guide.md
     - Core Components:
       - Component List: ./entertainment/docs/rdkv_components.md
-      - Westeros: ./entertainment/docs/components/westeros.md
-      - RDK Shell: ./entertainment/docs/components/rdkshell.md
-      - Rialto: ./entertainment/docs/components/rialto.md
+      - audiocapturemgr: ./docu/RDKV-Documentations/audiocapturemgr.md
+      - bluetooth-core: ./docu/RDKV-Documentations/bluetooth-core.md
+      - bluetooth-manager: ./docu/RDKV-Documentations/bluetooth-mgr.md
+      - Breakpad Wrapper: ./docu/RDKV-Documentations/breakpad-wrapper.md 
+      - Common Utilities: ./docu/RDKV-Documentations/common-utilities.md
+      # - cpuprocanalyzer: ./docu/RDKV-Documentations/cpuprocanalyzer.md
+      # - crashupload: ./docu/RDKV-Documentations/crashupload.md
+      # - DCA: ./docu/RDKV-Documentations/DCA.md
+      - Device Settings: ./docu/RDKV-Documentations/device-settings.md
+      # - DTCP: ./docu/RDKV-Documentations/dtcp.md
+      - Essos: ./docu/RDKV-Documentations/essos.md
+      - firebolt-cpp-client: ./docu/RDKV-Documentations/firebolt-cpp-client.md
+      - firebolt-cpp-transport: ./docu/RDKV-Documentations/firebolt-cpp-transport.md
+      - Firebolt JavaScript Client: ./docu/RDKV-Documentations/firebolt-js-client.md
+      - gst-plugins-rdk: ./docu/RDKV-Documentations/gst-plugins-rdk.md
+      - HDMI CEC: ./docu/RDKV-Documentations/hdmi-cec.md
+      - IARM Bus: ./docu/RDKV-Documentations/iarmbus.md
+      - IARM Manager: ./docu/RDKV-Documentations/iarmmgrs.md
+      # - Injected Bundle: ./docu/RDKV-Documentations/injected-bundle.md
+      # - LED Manager: ./docu/RDKV-Documentations/led-manager.md
+      - libpackage: ./docu/RDKV-Documentations/libpackage.md
+      - libSyscallWrapper: ./docu/RDKV-Documentations/libsyscallwrapper.md
+      # - libusbctrl: ./docu/RDKV-Documentations/libusbctrl.md
+      # - Media Player: ./docu/RDKV-Documentations/media-player.md
+      - media-utils: ./docu/RDKV-Documentations/media_utils.md
+      - middleware-player-interface: ./docu/RDKV-Documentations/middleware-player-interface.md
+      # - Network Service Manager (netsrvmgr): ./docu/RDKV-Documentations/network-service-manager.md
+      - PlayReady OCDM: ./docu/RDKV-Documentations/playready-ocdm.md
+      - rdk-apparmor-profiles: ./docu/RDKV-Documentations/rdk-apparmor-profiles.md
+      # - rdkbrowser2: ./docu/RDKV-Documentations/rdkbrowser2.md
+      - RDK Control Manager: ./docu/RDKV-Documentations/rdk-control-manager.md
+      # - RDK Diagnostics: ./docu/RDKV-Documentations/rdk-diagnostics.md
+      - rdkfwupdater: ./docu/RDKV-Documentations/rdkFwupdateMgr.md
+      - RDK Logger: ./docu/RDKV-Documentations/rdk_logger.md
+      - rdkNativeScript: ./docu/RDKV-Documentations/rdkNativescript.md
+      # - RDK Services: ./docu/RDKV-Documentations/rdk-services.md
+      # - RDK TV Audio settings: ./docu/RDKV-Documentations/rdk-tv-audio-settings.md
+      # - RDK TV CEC &amp; ARC/eARC: ./docu/RDKV-Documentations/rdk-tv-cec-arc-earc.md
+      # - RDK TV HDMIInput/CompositeInput: ./docu/RDKV-Documentations/rdk-tv-hdmiinput-compositeinput.md
+      # - RDK TV MotionDetection: ./docu/RDKV-Documentations/rdk-tv-motiondetection.md
+      # - RDK TV Picture Settings: ./docu/RDKV-Documentations/rdk-tv-picture-settings.md
+      # - RDK TV Settings: ./docu/RDKV-Documentations/rdk-tv-settings.md
+      - RDK Window Manager: ./docu/RDKV-Documentations/rdk-window-manager.md
+      - Rialto: ./docu/RDKV-Documentations/rialto.md
+      - rialto-gstreamer: ./docu/RDKV-Documentations/rialto-gstreamer.md
+      - Rialto-OCDM: ./docu/RDKV-Documentations/rialto-ocdm.md
+      - RMF_Tools: ./docu/RDKV-Documentations/rmf-tools.md
+      - rtRemote: ./docu/RDKV-Documentations/rtremote.md
+      - SceneSet: ./docu/RDKV-Documentations/sceneset.md
+      - Sysint: ./docu/RDKV-Documentations/sysint.md
+      - sys_mon_tools: ./docu/RDKV-Documentations/sysmontools.md
+      - ThunderClientLibraries: ./docu/RDKV-Documentations/thunderClientlibraries.md
+      - ThunderPluginActivator: ./docu/RDKV-Documentations/thunderPluginActivator.md
+      - ThunderUI: ./docu/RDKV-Documentations/thunderui.md
+      # - TR-069 Hostif: ./docu/RDKV-Documentations/tr-069-hostif.md
+      # - Universal Plug and Play (UPnP): ./docu/RDKV-Documentations/universal-plug-and-play.md
+      - WebconfigFramework: ./docu/RDKV-Documentations/webconfigframework.md
+      - Westeros: ./docu/RDKV-Documentations/westeros.md
+      - Widevine-RDK: ./docu/RDKV-Documentations/widevine-rdk.md
+      # - Wi-Fi: ./docu/RDKV-Documentations/wi-fi.md
+      # - WPE: ./docu/RDKV-Documentations/wpe.md
+      - xr-voice-sdk – Product Overview: ./docu/RDKV-Documentations/xr-voice-sdk-product-overview.md
+      # - Westeros: ./entertainment/docs/components/westeros.md
+      # - RDK Shell: ./entertainment/docs/components/rdkshell.md
+      # - Rialto: ./entertainment/docs/components/rialto.md
     - Device Profiles: ./entertainment/docs/video_profiles.md
     - Releases: https://wiki.rdkcentral.com/display/RDK/RDK7+Release+Notes
-  - Connectivity:
+  - Broadband:
     - Home: ./connectivity/docs/README.md
     - Architecture: ./connectivity/docs/architecture.md
     - Features: ./connectivity/docs/features.md
@@ -114,20 +180,44 @@ nav:
   - Tools:
       - TDK: ./tools/docs/TDK.md
       - Automatics: ./tools/docs/Automatics.md
-  - Review:
-      - Component List: ./review/README.md
-      - WAN Manager: ./review/WANManager.md
-      - Cellular Manager: ./review/CellularManager.md
-      - GPON Manager: ./review/GPONManager.md
-      - PPP Manager: ./review/PPPManager.md
-      - VLAN Manager: ./review/VLANManager.md
-      - Telco Voice Manager: ./review/TelcoVoiceManager.md
-      - CCSP PSM: ./review/CCSPPSM.md
-      - CCSP LM Lite: ./review/LMLite.md
-      - CCSP PandM: ./review/CCSPPandM.md
-      - One WiFi: ./review/OneWifi.md
-      - RBus: ./review/RBus.md
-      - Utopia: ./review/Utopia.md
+  - Broadband:
+      - Component List: ./Broadband/README.md
+      - Advanced Security: ./Broadband/AdvancedSecurity.md
+      - Cable Modem Agent: ./Broadband/CableModemAgent.md
+      - CCSP LM Lite: ./Broadband/LMLite.md
+      - CCSP PandM: ./Broadband/CCSPPandM.md
+      - CCSP PSM: ./Broadband/CCSPPSM.md
+      - Cellular Manager: ./Broadband/CellularManager.md
+      - Cellular Modem Manager: ./Broadband/CellularModemManager.md
+      - Common Library: ./Broadband/CommonLibrary.md
+      - Component Registry: ./Broadband/ComponentRegistry.md
+      - Core Net Library: ./Broadband/CoreNetLibrary.md
+      - Data Model CLI: ./Broadband/DataModelCLI.md
+      - Ethernet Agent: ./Broadband/EthernetAgent.md
+      - GPON Manager: ./Broadband/GPONManager.md
+      - GW Provisioning Application: ./Broadband/GwProvisioningApplication.md
+      - Harvester: ./Broadband/Harvester.md
+      - Home Security: ./Broadband/HomeSecurity.md
+      - Hotspot: ./Broadband/Hotspot.md
+      - Media Terminal Adapter Agent: ./Broadband/MTAAgent.md
+      - Miscellaneous Broadband: ./Broadband/MiscellaneousBroadband.md
+      - MoCA Agent: ./Broadband/MoCAAgent.md
+      - Notify Component: ./Broadband/NotifyComponent.md
+      - One WiFi: ./Broadband/OneWifi.md
+      - Open Virtual Switch Agent: ./Broadband/OpenVirtualSwitchAgent.md
+      - Power Manager: ./Broadband/PowerManager.md
+      - PPP Manager: ./Broadband/PPPManager.md
+      - RBus: ./Broadband/RBus.md
+      - RDK Logger: ./Broadband/RDKLogger.md
+      - SNMP Protocol Agent: ./Broadband/SNMPProtocolAgent.md
+      - Telco Voice Manager: ./Broadband/TelcoVoiceManager.md
+      - Test and Diagnostic: ./Broadband/TestAndDiagnostic.md
+      - TR-069 Protocol Agent: ./Broadband/TR069ProtocolAgent.md
+      - Utopia: ./Broadband/Utopia.md
+      - VLAN Manager: ./Broadband/VLANManager.md
+      - WAN Manager: ./Broadband/WANManager.md
+      - WebUI: ./Broadband/WebUI.md
+      - XDNS: ./Broadband/XDNS.md
   - Device Management:
       - Overview: ./device-management/docs/README.md
       - XConf: ./device-management/docs/XConf.md

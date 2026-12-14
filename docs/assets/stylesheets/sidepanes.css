@@ -2,13 +2,14 @@
 .md-sidebar--primary,
 .md-sidebar--secondary {
   max-width: 100%;
+  z-index: 3;
   transition: max-width 0.5s ease !important;
 }
 
 .md-sidebar--primary.collapsed,
 .md-sidebar--secondary.collapsed {
   max-width: 0 !important;
-  overflow: hidden;
+  overflow: visible;
   transition: max-width 0.3s ease !important;
 }
 
@@ -16,12 +17,13 @@
 .md-sidebar--secondary .md-sidebar__scrollwrap {
   transition: opacity 0.2s ease;
   opacity: 1;
-  overflow: hidden !important;
+  /* overflow: hidden !important; */
 }
 
 .md-sidebar--primary.collapsed .md-sidebar__scrollwrap,
 .md-sidebar--secondary.collapsed .md-sidebar__scrollwrap {
   opacity: 0;
+  visibility: hidden;
 }
 .md-nav--secondary .md-nav__title {
   box-shadow: none;
@@ -69,7 +71,7 @@
 /* === Sidebar Toggle Buttons === */
 .sidebar-toggle,
 .sidebar-toggle-right {
-  position: fixed;
+  position: absolute;
   top: 22%;
   transform: translateY(-50%);
   z-index: 2;
@@ -84,30 +86,17 @@
     0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
+/* Anchored to the outer edge of each sidebar; the sidebar is the containing block. */
 .sidebar-toggle {
-  left: 0;
+  left: 100%;
   border-top-right-radius: 20px;
   border-bottom-right-radius: 20px;
 }
 
 .sidebar-toggle-right {
-  right: 0;
+  right: 100%;
   border-top-left-radius: 20px;
   border-bottom-left-radius: 20px;
-}
-
-.md-container:not(.sidebar-collapsed) .sidebar-toggle {
-  left: 202.5px;
-  border-radius: 0;
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
-}
-
-.md-container:not(.sidebar-secondary-collapsed) .sidebar-toggle-right {
-  right: 202.5px;
-  border-radius: 0;
-  border-top-right-radius: 20px;
-  border-bottom-right-radius: 20px;
 }
 
 .sidebar-toggle:hover,
@@ -123,11 +112,22 @@
 }
 
 .md-nav--primary .md-nav__list {
-  padding-left: 1rem !important;
+  padding-left: 0.5rem !important;
 }
 
 .md-sidebar--primary .md-nav__list {
-  min-width: max-content;
+  min-width: auto;
+}
+
+.md-sidebar--primary a.md-nav__link {
+  min-width: 0;
+}
+
+.md-sidebar--primary a.md-nav__link > .md-ellipsis {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .md-nav__link {
@@ -216,10 +216,76 @@
 
 /* === Secondary Sidebar Scroll === */
 .md-sidebar--secondary .md-nav__list {
-  max-height: calc(12 * 2.3em);
-  overflow-y: auto;
   padding-right: 0.5em;
 }
+/* Sized to the viewport so sticky positioning stops both sidebars at the bottom of the main content, above the footer.
+   A sticky 16px cap at the top of the primary scroll container keeps the same top margin whether or not the sidebar is scrolled. */
+@media (min-width: 1220px) {
+  .md-sidebar--primary,
+  .md-sidebar--secondary {
+    height: calc(100vh - 48px);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Material's sidebar script sets an inline height on the scroll wrapper, so !important is needed to keep it matching the sidebar. */
+  .md-sidebar--primary .md-sidebar__scrollwrap,
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
+    height: calc(100vh - 48px) !important;
+    margin: 0;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    padding-top: 0;
+  }
+
+  .md-sidebar--secondary {
+    --toc-top-padding: 24px;
+  }
+
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
+    background-color: var(--md-code-bg-color);
+  }
+
+  .md-sidebar--secondary .md-sidebar__scrollwrap .md-sidebar__inner {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .md-sidebar--secondary .md-sidebar__scrollwrap .md-sidebar__inner {
+    padding-top: 0;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap::before {
+    content: "";
+    display: block;
+    position: sticky;
+    top: 0;
+    height: var(--toc-top-padding, 16px);
+    z-index: 3;
+    background: var(--md-code-bg-color);
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap .md-nav__title {
+    top: var(--toc-top-padding, 16px);
+  }
+
+  .md-sidebar--secondary .md-sidebar__scrollwrap .md-nav__title {
+    top: 0;
+    padding-top: var(--toc-top-padding, 16px);
+    padding-bottom: 0.9em;
+  }
+
+  /* Footer has margin-top: 1rem, so this pulls the grid's bottom edge to the footer's top; sticky sidebars stop there. */
+  .md-main__inner {
+    margin-bottom: -1rem;
+  }
+
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    margin-top: 0;
+  }
+}
+
 /* === Small Screens: max-width 768px === */
 @media (max-width: 768px) {
   /* Box sizing override */
@@ -383,7 +449,7 @@
   }
 
   .md-nav--primary .md-nav__list {
-    padding-left: 1rem !important;
+    padding-left: 0.5rem !important;
   }
 
   .md-nav .md-nav--secondary .md-nav__item {
@@ -401,74 +467,3 @@
   }
 }
 
-/* === Sidebar Toggle Positioning by Screen Width === */
-
-/* 1280px to 1412px */
-@media screen and (min-width: 1280px) and (max-width: 1412px) {
-  .md-container:not(.sidebar-collapsed) .sidebar-toggle {
-    left: 204px;
-  }
-  .md-container:not(.sidebar-secondary-collapsed) .sidebar-toggle-right {
-    right: 204px;
-  }
-}
-
-/* 1413px to 1599px */
-@media screen and (min-width: 1413px) and (max-width: 1599px) {
-  .md-container:not(.sidebar-collapsed) .sidebar-toggle {
-    left: 204px;
-  }
-  .md-container:not(.sidebar-secondary-collapsed) .sidebar-toggle-right {
-    right: 204px;
-  }
-}
-
-/* 1600px to 1727px */
-@media screen and (min-width: 1600px) and (max-width: 1727px) {
-  .md-container:not(.sidebar-collapsed) .sidebar-toggle {
-    left: 223px;
-  }
-  .md-container:not(.sidebar-secondary-collapsed) .sidebar-toggle-right {
-    right: 223px;
-  }
-}
-
-/* 1728px to 1799px */
-@media screen and (min-width: 1728px) and (max-width: 1799px) {
-  .md-container:not(.sidebar-collapsed) .sidebar-toggle {
-    left: 243px;
-  }
-  .md-container:not(.sidebar-secondary-collapsed) .sidebar-toggle-right {
-    right: 243px;
-  }
-}
-
-/* 1800px to 1907px */
-@media screen and (min-width: 1800px) and (max-width: 1920px) {
-  .md-container:not(.sidebar-collapsed) .sidebar-toggle {
-    left: 223px;
-  }
-  .md-container:not(.sidebar-secondary-collapsed) .sidebar-toggle-right {
-    right: 223px;
-  }
-}
-
-/* 1908px to 2499px */
-@media screen and (min-width: 1921px) and (max-width: 2499px) {
-  .md-container:not(.sidebar-collapsed) .sidebar-toggle {
-    left: 245px;
-  }
-  .md-container:not(.sidebar-secondary-collapsed) .sidebar-toggle-right {
-    right: 245px;
-  }
-}
-
-/* 2500px and above */
-@media screen and (min-width: 2500px) {
-  .md-container:not(.sidebar-collapsed) .sidebar-toggle {
-    left: 245px;
-  }
-  .md-container:not(.sidebar-secondary-collapsed) .sidebar-toggle-right {
-    right: 245px;
-  }
-}
