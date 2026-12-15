@@ -1,0 +1,5748 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://github.com/docu/RDKV-Documentations/device-settings/" rel="canonical"/>
+<link href="../common-utilities/" rel="prev"/>
+<link href="../essos/" rel="next"/>
+<link href="../../../assets/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Device Settings - Developer Portal</title>
+<link href="../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Fira Code"}</style>
+<link href="../../../assets/stylesheets/extra.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/home.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/entertainment.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/getting-started.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/connectivity.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/devices.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/footer.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/header.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sidepanes.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sitemap.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sample_home1.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sample_home3.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="custom" data-md-color-primary="custom" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#device-settings">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<input autocomplete="off" class="md-toggle" data-md-toggle="actions" id="__actions" type="checkbox"/>
+<div aria-hidden="true" class="mobile-actions-backdrop"></div>
+<aside aria-label="Quick actions" class="mobile-actions-panel">
+<div class="section">
+<div class="palette-slot"></div>
+</div>
+<div class="section">
+<div class="buttons-slot">
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Source Code</strong>
+</div>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg></div>
+<div class="text">Source Code</div>
+</button>
+</a>
+</div>
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Contribute</strong>
+</div>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5m0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3 6h-2c0-1.2-.75-2.28-1.87-2.7L8.97 11H1v11h6v-1.44l7 1.94 8-2.5v-1c0-1.66-1.34-3-3-3M5 20H3v-7h2zm8.97.41L7 18.5V13h1.61l5.82 2.17c.34.13.57.46.57.83 0 0-2-.05-2.3-.15l-2.38-.79-.63 1.9 2.38.79c.51.17 1.04.25 1.58.25H19c.39 0 .74.24.9.57z"></path></svg></div>
+<div class="text">Contribute</div>
+</button>
+</a>
+</div>
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Get help</strong>
+</div>
+<a href="mailto:support@rdkcentral.com">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 19h3v3h-3zm2-17c5.35.22 7.68 5.62 4.5 9.67-.83 1-2.17 1.66-2.83 2.5C13 15 13 16 13 17h-3c0-1.67 0-3.08.67-4.08.66-1 2-1.59 2.83-2.25C15.92 8.43 15.32 5.26 12 5a3 3 0 0 0-3 3H6a6 6 0 0 1 6-6"></path></svg></div>
+<div class="text">Get Help</div>
+</button>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="Developer Portal" class="md-header__button md-logo" data-md-component="logo" href="../../.." title="Developer Portal">
+<img alt="logo" src="../../../assets/logo.png"/>
+</a>
+<label class="md-header__button md-icon md-hamburger--desktop" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10M6 10l6 6 6-6-1.4-1.4-4.6 4.6-4.6-4.6z"></path></svg>
+</label>
+<label class="md-header__button md-icon md-hamburger--mobile" for="__actions">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 8H3V6h18M9 13h12v-2H9m0 7h12v-2H9"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">Developer Portal</span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Device Settings
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="custom" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="custom" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="header_buttons">
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg></div>
+<div class="text">Source Code</div>
+</button>
+</a>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5m0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3 6h-2c0-1.2-.75-2.28-1.87-2.7L8.97 11H1v11h6v-1.44l7 1.94 8-2.5v-1c0-1.66-1.34-3-3-3M5 20H3v-7h2zm8.97.41L7 18.5V13h1.61l5.82 2.17c.34.13.57.46.57.83 0 0-2-.05-2.3-.15l-2.38-.79-.63 1.9 2.38.79c.51.17 1.04.25 1.58.25H19c.39 0 .74.24.9.57z"></path></svg>
+</div>
+<div class="text">Contribute</div>
+</button>
+</a>
+<a href="mailto:support@rdkcentral.com">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 19h3v3h-3zm2-17c5.35.22 7.68 5.62 4.5 9.67-.83 1-2.17 1.66-2.83 2.5C13 15 13 16 13 17h-3c0-1.67 0-3.08.67-4.08.66-1 2-1.59 2.83-2.25C15.92 8.43 15.32 5.26 12 5a3 3 0 0 0-3 3H6a6 6 0 0 1 6-6"></path></svg></div>
+<div class="text">Get Help</div>
+</button>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../../../entertainment/docs/">
+          
+  
+  
+  Video
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../connectivity/docs/">
+          
+  
+  
+  Broadband
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../preview-rdk/docs/getting-started/">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../devices/docs/">
+        
+  
+  
+    
+  
+  Devices
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../tools/docs/TDK/">
+          
+  
+  
+  Tools
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../Broadband/">
+          
+  
+  
+  Broadband
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../device-management/docs/">
+          
+  
+  
+  Device Management
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../doc_template_orig_rama.md">
+          
+  
+  
+  Comparison
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Developer Portal" class="md-nav__button md-logo" data-md-component="logo" href="../../.." title="Developer Portal">
+<img alt="logo" src="../../../assets/logo.png"/>
+</a>
+    Developer Portal
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/rdkcentral" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    Source Code
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Video
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Video
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/sample_home1/">
+<span class="md-ellipsis">
+    
+  
+    sampleHome1
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/sample_home3/">
+<span class="md-ellipsis">
+    
+  
+    sampleHome3
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdk7-architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/Apps.md">
+<span class="md-ellipsis">
+    
+  
+    Apps
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/tryout_rdkv_rdk7/">
+<span class="md-ellipsis">
+    
+  
+    Try Out RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdk7-vendor-porting-guide/">
+<span class="md-ellipsis">
+    
+  
+    Porting Kit
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_2_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Core Components
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_2_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Components
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdkv_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../audiocapturemgr/">
+<span class="md-ellipsis">
+    
+  
+    audiocapturemgr
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bluetooth-core/">
+<span class="md-ellipsis">
+    
+  
+    bluetooth-core
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bluetooth-mgr/">
+<span class="md-ellipsis">
+    
+  
+    bluetooth-manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../breakpad-wrapper/">
+<span class="md-ellipsis">
+    
+  
+    Breakpad Wrapper
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../common-utilities/">
+<span class="md-ellipsis">
+    
+  
+    Common Utilities
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Device Settings
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Device Settings
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#design">
+<span class="md-ellipsis">
+      
+        Design
+      
+    </span>
+</a>
+<nav aria-label="Design" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#threading-model">
+<span class="md-ellipsis">
+      
+        Threading Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#platform-and-integration-requirements">
+<span class="md-ellipsis">
+      
+        Platform and Integration Requirements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-state-flow">
+<span class="md-ellipsis">
+      
+        Component State Flow
+      
+    </span>
+</a>
+<nav aria-label="Component State Flow" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-to-active-state">
+<span class="md-ellipsis">
+      
+        Initialization to Active State
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-state-changes">
+<span class="md-ellipsis">
+      
+        Runtime State Changes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#call-flows">
+<span class="md-ellipsis">
+      
+        Call Flows
+      
+    </span>
+</a>
+<nav aria-label="Call Flows" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-call-flow">
+<span class="md-ellipsis">
+      
+        Initialization Call Flow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#request-processing-call-flow">
+<span class="md-ellipsis">
+      
+        Request Processing Call Flow
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#internal-modules">
+<span class="md-ellipsis">
+      
+        Internal Modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-interactions">
+<span class="md-ellipsis">
+      
+        Component Interactions
+      
+    </span>
+</a>
+<nav aria-label="Component Interactions" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#interaction-matrix">
+<span class="md-ellipsis">
+      
+        Interaction Matrix
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#events-published">
+<span class="md-ellipsis">
+      
+        Events Published
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ipc-flow-patterns">
+<span class="md-ellipsis">
+      
+        IPC Flow Patterns
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#implementation-details">
+<span class="md-ellipsis">
+      
+        Implementation Details
+      
+    </span>
+</a>
+<nav aria-label="Implementation Details" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#major-hal-apis-integration">
+<span class="md-ellipsis">
+      
+        Major HAL APIs Integration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-implementation-logic">
+<span class="md-ellipsis">
+      
+        Key Implementation Logic
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration">
+<span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+</a>
+<nav aria-label="Configuration" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-configuration-files">
+<span class="md-ellipsis">
+      
+        Key Configuration Files
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-configuration">
+<span class="md-ellipsis">
+      
+        Runtime Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-persistence">
+<span class="md-ellipsis">
+      
+        Configuration Persistence
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../essos/">
+<span class="md-ellipsis">
+    
+  
+    Essos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-cpp-client/">
+<span class="md-ellipsis">
+    
+  
+    firebolt-cpp-client
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-cpp-transport/">
+<span class="md-ellipsis">
+    
+  
+    firebolt-cpp-transport
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-js-client/">
+<span class="md-ellipsis">
+    
+  
+    Firebolt JavaScript Client
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../gst-plugins-rdk/">
+<span class="md-ellipsis">
+    
+  
+    gst-plugins-rdk
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hdmi-cec/">
+<span class="md-ellipsis">
+    
+  
+    HDMI CEC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iarmbus/">
+<span class="md-ellipsis">
+    
+  
+    IARM Bus
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iarmmgrs/">
+<span class="md-ellipsis">
+    
+  
+    IARM Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../libpackage/">
+<span class="md-ellipsis">
+    
+  
+    libpackage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../libsyscallwrapper/">
+<span class="md-ellipsis">
+    
+  
+    libSyscallWrapper
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../media_utils/">
+<span class="md-ellipsis">
+    
+  
+    media-utils
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../middleware-player-interface/">
+<span class="md-ellipsis">
+    
+  
+    middleware-player-interface
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../playready-ocdm/">
+<span class="md-ellipsis">
+    
+  
+    PlayReady OCDM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk-apparmor-profiles/">
+<span class="md-ellipsis">
+    
+  
+    rdk-apparmor-profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk-control-manager/">
+<span class="md-ellipsis">
+    
+  
+    RDK Control Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdkFwupdateMgr/">
+<span class="md-ellipsis">
+    
+  
+    rdkfwupdater
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk_logger/">
+<span class="md-ellipsis">
+    
+  
+    RDK Logger
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdkNativescript/">
+<span class="md-ellipsis">
+    
+  
+    rdkNativeScript
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk-window-manager/">
+<span class="md-ellipsis">
+    
+  
+    RDK Window Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rialto/">
+<span class="md-ellipsis">
+    
+  
+    Rialto
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rialto-gstreamer/">
+<span class="md-ellipsis">
+    
+  
+    rialto-gstreamer
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rialto-ocdm/">
+<span class="md-ellipsis">
+    
+  
+    Rialto-OCDM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rmf-tools.md">
+<span class="md-ellipsis">
+    
+  
+    RMF_Tools
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rtremote/">
+<span class="md-ellipsis">
+    
+  
+    rtRemote
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sceneset/">
+<span class="md-ellipsis">
+    
+  
+    SceneSet
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sysint/">
+<span class="md-ellipsis">
+    
+  
+    Sysint
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sysmontools/">
+<span class="md-ellipsis">
+    
+  
+    sys_mon_tools
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderClientlibraries/">
+<span class="md-ellipsis">
+    
+  
+    ThunderClientLibraries
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderPluginActivator.md">
+<span class="md-ellipsis">
+    
+  
+    ThunderPluginActivator
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderui/">
+<span class="md-ellipsis">
+    
+  
+    ThunderUI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../webconfigframework/">
+<span class="md-ellipsis">
+    
+  
+    WebconfigFramework
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../westeros/">
+<span class="md-ellipsis">
+    
+  
+    Westeros
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../widevine-rdk/">
+<span class="md-ellipsis">
+    
+  
+    Widevine-RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../xr-voice-sdk-product-overview/">
+<span class="md-ellipsis">
+    
+  
+    xr-voice-sdk – Product Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/video_profiles/">
+<span class="md-ellipsis">
+    
+  
+    Device Profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://wiki.rdkcentral.com/display/RDK/RDK7+Release+Notes">
+<span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Broadband
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Broadband
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/features/">
+<span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/tryout_rdkb/">
+<span class="md-ellipsis">
+    
+  
+    Try Out RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/profiles/">
+<span class="md-ellipsis">
+    
+  
+    Device Profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Core Components
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Components
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/rdkb_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_Oldprompt/">
+<span class="md-ellipsis">
+    
+  
+    PSM OldPrompt
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_GPT5/">
+<span class="md-ellipsis">
+    
+  
+    PSM GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_Claude/">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/WANMgr Rama.md">
+<span class="md-ellipsis">
+    
+  
+    WAN Mgr Rama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/WANMgr%20GPT5/">
+<span class="md-ellipsis">
+    
+  
+    WAN Mgr GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://wiki.rdkcentral.com/display/CMF/RDK-B+Code+Releases">
+<span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../preview-rdk/docs/getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../devices/docs/">
+<span class="md-ellipsis">
+    
+  
+    Devices
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tools/docs/TDK/">
+<span class="md-ellipsis">
+    
+  
+    TDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tools/docs/Automatics/">
+<span class="md-ellipsis">
+    
+  
+    Automatics
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Broadband
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Broadband
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/AdvancedSecurity/">
+<span class="md-ellipsis">
+    
+  
+    Advanced Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CableModemAgent/">
+<span class="md-ellipsis">
+    
+  
+    Cable Modem Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/LMLite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LM Lite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CCSPPandM/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PandM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CCSPPSM/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CellularManager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CellularModemManager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Modem Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CommonLibrary/">
+<span class="md-ellipsis">
+    
+  
+    Common Library
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/ComponentRegistry/">
+<span class="md-ellipsis">
+    
+  
+    Component Registry
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CoreNetLibrary/">
+<span class="md-ellipsis">
+    
+  
+    Core Net Library
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/DataModelCLI/">
+<span class="md-ellipsis">
+    
+  
+    Data Model CLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/EthernetAgent/">
+<span class="md-ellipsis">
+    
+  
+    Ethernet Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/GPONManager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/GwProvisioningApplication/">
+<span class="md-ellipsis">
+    
+  
+    GW Provisioning Application
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Harvester/">
+<span class="md-ellipsis">
+    
+  
+    Harvester
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/HomeSecurity/">
+<span class="md-ellipsis">
+    
+  
+    Home Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Hotspot/">
+<span class="md-ellipsis">
+    
+  
+    Hotspot
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MTAAgent/">
+<span class="md-ellipsis">
+    
+  
+    Media Terminal Adapter Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MiscellaneousBroadband/">
+<span class="md-ellipsis">
+    
+  
+    Miscellaneous Broadband
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MoCAAgent/">
+<span class="md-ellipsis">
+    
+  
+    MoCA Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/NotifyComponent/">
+<span class="md-ellipsis">
+    
+  
+    Notify Component
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/OneWifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/OpenVirtualSwitchAgent/">
+<span class="md-ellipsis">
+    
+  
+    Open Virtual Switch Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/PowerManager/">
+<span class="md-ellipsis">
+    
+  
+    Power Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/PPPManager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/RBus/">
+<span class="md-ellipsis">
+    
+  
+    RBus
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/RDKLogger/">
+<span class="md-ellipsis">
+    
+  
+    RDK Logger
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/SNMPProtocolAgent/">
+<span class="md-ellipsis">
+    
+  
+    SNMP Protocol Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TelcoVoiceManager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TestAndDiagnostic/">
+<span class="md-ellipsis">
+    
+  
+    Test and Diagnostic
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TR069ProtocolAgent/">
+<span class="md-ellipsis">
+    
+  
+    TR-069 Protocol Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/VLANManager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/WANManager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/WebUI/">
+<span class="md-ellipsis">
+    
+  
+    WebUI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/XDNS/">
+<span class="md-ellipsis">
+    
+  
+    XDNS
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Device Management
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Device Management
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/XConf/">
+<span class="md-ellipsis">
+    
+  
+    XConf
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/Telemetry/">
+<span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/Webpa/">
+<span class="md-ellipsis">
+    
+  
+    Web PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/TR369/">
+<span class="md-ellipsis">
+    
+  
+    TR 369
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/LogUpload/">
+<span class="md-ellipsis">
+    
+  
+    Log Upload
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Comparison
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Comparison
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../doc_template_orig_rama.md">
+<span class="md-ellipsis">
+    
+  
+    Template_Rama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Backup
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1" id="__nav_9_2_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    26Sep
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    26Sep
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1_1" id="__nav_9_2_1_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Claude
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_1_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_1_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Claude
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/pnm_claude/">
+<span class="md-ellipsis">
+    
+  
+    PNM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_claude/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/wanmgr_claude/">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_claude/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/cl_claude/">
+<span class="md-ellipsis">
+    
+  
+    CL_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/lmlite_claude/">
+<span class="md-ellipsis">
+    
+  
+    LMLite_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/psm_claude/">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1_2" id="__nav_9_2_1_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    GPT5
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_1_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    GPT5
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/pnm_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    PNM_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/wanmgr_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/cl_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    CL_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/lmlite_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    LMLite_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/psm_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    PSM_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2" id="__nav_9_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    30Sep
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    30Sep
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../doc_template_mod_2609.md">
+<span class="md-ellipsis">
+    
+  
+    Template_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2_2" id="__nav_9_2_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Claude
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Claude
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/WANMgr_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/LMLite_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    LMLite_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/PSM_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/RBUS_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    RBUS_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2_3" id="__nav_9_2_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    GPT5
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_3_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_2_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    GPT5
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/WANMgr_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/LMLite_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    LMLite_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/PSM_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    PSM_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/RBUS_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    RBUS_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_3" id="__nav_9_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct10
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct10
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_4" id="__nav_9_2_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct21
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_4_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct21
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_5" id="__nav_9_2_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct22
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_5_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct22
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/doc_template_22/">
+<span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/lmlite/">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_6" id="__nav_9_2_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct27
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_6_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct27
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/doc_template_22/">
+<span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_7" id="__nav_9_2_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct28
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct28
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8" id="__nav_9_2_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Chunked
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Chunked
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_1" id="__nav_9_2_8_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_1_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    CCSP PNM
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_2" id="__nav_9_2_8_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    WAN Manager
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_3" id="__nav_9_2_8_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_3_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    LMLite
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_4" id="__nav_9_2_8_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_4_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Utopia
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_9" id="__nav_9_2_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Dec02
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_9_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Dec02
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/tnd/">
+<span class="md-ellipsis">
+    
+  
+    TestnDiagnostics
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/ccspcr/">
+<span class="md-ellipsis">
+    
+  
+    CcspCR
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/faq/">
+<span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_3" id="__nav_9_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct29
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct29
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct31
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct31
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_5" id="__nav_9_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Nov04
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Nov04
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspcommonlibrary/">
+<span class="md-ellipsis">
+    
+  
+    CCSP Common Lib
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspdmcli/">
+<span class="md-ellipsis">
+    
+  
+    CCSP DMCLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsptr69pa/">
+<span class="md-ellipsis">
+    
+  
+    CCSP TR69PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspwifiagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP WiFiAgent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gwprovapp/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gwprovapp_epon/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp EPON
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/pppmanager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/telcovoicemanager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_6" id="__nav_9_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Nov05
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Nov05
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/rdkb_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspcommonlibrary/">
+<span class="md-ellipsis">
+    
+  
+    CCSP Common Lib
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspdmcli/">
+<span class="md-ellipsis">
+    
+  
+    CCSP DMCLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsptr69pa/">
+<span class="md-ellipsis">
+    
+  
+    CCSP TR69PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspwifiagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP WiFiAgent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gwprovapp/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gwprovapp_epon/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp EPON
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/pppmanager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/telcovoicemanager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7" id="__nav_9_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Kavia
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Kavia
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7_2" id="__nav_9_7_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_7_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    LMLite
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_kavia_freeflow.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia Freeflow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_kavia_template.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia with Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_copilot_template.md">
+<span class="md-ellipsis">
+    
+  
+    Copilot with Template
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7_3" id="__nav_9_7_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    WanManager
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_7_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    WanManager
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_kavia_freeflow.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia Freeflow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_kavia_template.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia with Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_copilot_template.md">
+<span class="md-ellipsis">
+    
+  
+    Copilot with Template
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#design">
+<span class="md-ellipsis">
+      
+        Design
+      
+    </span>
+</a>
+<nav aria-label="Design" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#threading-model">
+<span class="md-ellipsis">
+      
+        Threading Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#platform-and-integration-requirements">
+<span class="md-ellipsis">
+      
+        Platform and Integration Requirements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-state-flow">
+<span class="md-ellipsis">
+      
+        Component State Flow
+      
+    </span>
+</a>
+<nav aria-label="Component State Flow" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-to-active-state">
+<span class="md-ellipsis">
+      
+        Initialization to Active State
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-state-changes">
+<span class="md-ellipsis">
+      
+        Runtime State Changes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#call-flows">
+<span class="md-ellipsis">
+      
+        Call Flows
+      
+    </span>
+</a>
+<nav aria-label="Call Flows" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-call-flow">
+<span class="md-ellipsis">
+      
+        Initialization Call Flow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#request-processing-call-flow">
+<span class="md-ellipsis">
+      
+        Request Processing Call Flow
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#internal-modules">
+<span class="md-ellipsis">
+      
+        Internal Modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-interactions">
+<span class="md-ellipsis">
+      
+        Component Interactions
+      
+    </span>
+</a>
+<nav aria-label="Component Interactions" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#interaction-matrix">
+<span class="md-ellipsis">
+      
+        Interaction Matrix
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#events-published">
+<span class="md-ellipsis">
+      
+        Events Published
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ipc-flow-patterns">
+<span class="md-ellipsis">
+      
+        IPC Flow Patterns
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#implementation-details">
+<span class="md-ellipsis">
+      
+        Implementation Details
+      
+    </span>
+</a>
+<nav aria-label="Implementation Details" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#major-hal-apis-integration">
+<span class="md-ellipsis">
+      
+        Major HAL APIs Integration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-implementation-logic">
+<span class="md-ellipsis">
+      
+        Key Implementation Logic
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration">
+<span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+</a>
+<nav aria-label="Configuration" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-configuration-files">
+<span class="md-ellipsis">
+      
+        Key Configuration Files
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-configuration">
+<span class="md-ellipsis">
+      
+        Runtime Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-persistence">
+<span class="md-ellipsis">
+      
+        Configuration Persistence
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<a class="md-content__button md-icon" href="https://github.com/rdkcentral/edit/master/docs/docu/RDKV-Documentations/device-settings.md" rel="edit" title="Edit this page">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+</a>
+<h1 id="device-settings">Device Settings</h1>
+<p>Device Settings is a cross-platform middleware library within the RDK software stack that provides an abstraction layer for managing hardware configurations of set-top boxes and other RDK devices. This component serves as a centralized interface between higher-level RDK services and the underlying Hardware Abstraction Layer (HAL), enabling consistent device configuration management across different hardware platforms. The module facilitates control and monitoring of audio output ports, video output ports, display characteristics, video decoder settings, front panel displays and indicators, HDMI input capabilities, and composite input interfaces. Device Settings operates as a service-oriented component that can be accessed either through direct library linkage or via Inter-Process Communication (IPC) using the IARM Bus framework, making it suitable for both in-process and out-of-process client applications within the RDK ecosystem.</p>
+<pre class="mermaid"><code>flowchart LR
+
+%% Styles
+classDef Apps stroke:#00B9F1,fill:#E6F7FD,stroke-width:2px;
+classDef RDKMW stroke:#75D701,fill:#F1FFE6,stroke-width:2px;
+classDef VL stroke:#808080,fill:#F2F2F2,stroke-width:2px;
+
+%% Apps Layer
+    subgraph Apps["Apps &amp; Runtimes"]
+        RDKUI["UI"]
+        FBApps["Firebolt Apps"]
+        WPE_RT["WPE Runtime"]
+    end
+
+%% Middleware
+    subgraph RDKMW["RDK Core Middleware"]
+        AM["App Manager"]
+        Rialto["Rialto"]
+        Westeros["Westeros"]
+        Thunder["WPE Framework (Thunder)"]
+        DS["Device Settings"]
+    end
+
+%% Vendor Layer
+    subgraph VL["Vendor Layer"]
+        HAL["Device Settings HAL"]
+        BSP["BSP"]
+        DRM["DRM Libraries"]
+    end
+
+    %% External connections
+    Apps --&gt;|Firebolt APIs| RDKMW
+    Thunder --&gt;|Direct Library Calls| DS
+    Rialto --&gt;|Direct Library Calls| DS
+    Westeros --&gt;|Direct Library Calls| DS
+    DS --&gt;|HAL APIs| VL</code></pre>
+<p><strong>Key Features &amp; Responsibilities:</strong></p>
+<ul>
+<li>
+<p><strong>Audio Output Port Management</strong>: Controls audio port configurations including volume levels, mute states, audio encoding formats, compression modes, stereo modes, audio delays, MS12 audio processing features, dialogue enhancement, bass enhancement, surround virtualizer, and audio ducking capabilities.</p>
+</li>
+<li>
+<p><strong>Video Output Port Configuration</strong>: Manages video output port properties such as display resolutions, aspect ratios, HDR/Dolby Vision output modes, HDCP protection settings, video color spaces, EDID management, and output port enable/disable states.</p>
+</li>
+<li>
+<p><strong>Display Interface Management</strong>: Provides access to display device capabilities, EDID data parsing, display connection status monitoring, aspect ratio settings, and supported resolution enumeration.</p>
+</li>
+<li>
+<p><strong>Video Device Control</strong>: Handles video decoder configurations including Digital Format Conversion (DFC/Zoom) settings, video codec management, HDR capabilities, frame rate management, and video device-specific features.</p>
+</li>
+<li>
+<p><strong>Front Panel Management</strong>: Controls front panel LED indicators with configurable colors, brightness levels, and blink patterns, as well as text display modules supporting scrolling text, clock display with configurable time formats.</p>
+</li>
+<li>
+<p><strong>HDMI Input Management</strong>: Manages HDMI input port selection, signal presence detection, scaling configuration, HDCP protection status, and audio-video format detection for HDMI input sources.</p>
+</li>
+<li>
+<p><strong>Composite Input Support</strong>: Provides interface for composite video input port management including port selection and signal detection capabilities.</p>
+</li>
+<li>
+<p><strong>Configuration Abstraction</strong>: Loads device-specific configurations from platform-provided data structures and templates, enabling hardware-agnostic application development across different SOC platforms.</p>
+</li>
+<li>
+<p><strong>Event Distribution</strong>: Publishes hardware state change events through IARM Bus for system-wide notification of connection changes, format changes, power state transitions, and display capability updates.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="design">Design</h2>
+<p>Device Settings is architecturally designed as a configuration management middleware layer that abstracts hardware-specific device control operations from higher-level RDK components. The design follows a modular subsystem approach where each hardware category (audio, video, display, front panel) is encapsulated in separate configuration modules with dedicated initialization and termination lifecycles. The component employs a singleton pattern for the Manager class which orchestrates the initialization sequence across all subsystems and maintains a centralized state indicating whether the module has been initialized. Each subsystem consists of type-level objects that represent classes of hardware (such as HDMI port type or SPDIF audio port type) and instance-level objects that represent individual physical ports available on the device.</p>
+<p>The design implements a two-layer architecture: the upper layer consists of C++ classes providing object-oriented interfaces with exception handling and resource management, while the lower layer directly invokes HAL C APIs. This layering enables the component to present a structured, type-safe API to RDK middleware clients while maintaining compatibility with vendor-provided C-based HAL implementations. Configuration data such as supported resolutions, audio encoding formats, and port capabilities are loaded dynamically at initialization time through device-specific configuration structures, allowing the same middleware binary to adapt to different hardware platforms without recompilation.</p>
+<p>Inter-process communication is facilitated through a dedicated RPC layer built atop the IARM Bus framework. This allows remote clients to access Device Settings functionality through synchronous IARM call operations, with serialization and deserialization logic handling parameter marshalling. The RPC server implementation registers handlers for each Device Settings API, executes the corresponding C++ method, and returns results through IARM response structures. For asynchronous hardware events such as HDMI hotplug or audio format changes, Device Settings implements callback registration mechanisms where the HAL invokes callbacks into the middleware, which then broadcasts IARM events to all registered listeners across the system.</p>
+<p>The design incorporates a retry mechanism with configurable retry counts for HAL initialization operations to handle transient failures during system startup. Resource acquisition follows a strict ordered initialization where Host subsystem initializes first, followed by Display, Audio Port, Video Port, Video Device, and Front Panel modules. This ordering ensures that dependencies between subsystems are satisfied before dependent modules attempt initialization. Error propagation from HAL is mapped to Device Settings error codes, and failures during initialization are logged with contextual information to aid in platform bring-up and debugging.</p>
+<p>Configuration persistence is not implemented within Device Settings itself; the component reads device capabilities and configurations on every initialization cycle from HAL-provided data structures. Any persistent settings management, such as remembered volume levels or preferred resolution settings, is expected to be handled by higher-layer components or through platform-specific persistence mechanisms external to this module.</p>
+<pre class="mermaid"><code>graph TD
+    subgraph DeviceSettings ["Device Settings Middleware"]
+        subgraph Manager ["Manager Subsystem"]
+            MGR[Manager Singleton]
+            INIT[Initialize/DeInitialize]
+            noteM["Purpose: Orchestrates subsystem initialization and lifecycle management"]
+        end
+
+        subgraph Host ["Host Module"]
+            HostClass[Host Singleton]
+            HostAPI[Power Mode, Version, Temperature APIs]
+            noteH["Purpose: Central module representing the device, provides system-level operations"]
+        end
+
+        subgraph AudioConfig ["Audio Configuration"]
+            AudioPortConfig[AudioOutputPortConfig]
+            AudioPortType[AudioOutputPortType]
+            AudioPort[AudioOutputPort instances]
+            noteA["Purpose: Manages audio port configurations, encodings, compressions, and audio features"]
+        end
+
+        subgraph VideoConfig ["Video Configuration"]
+            VideoPortConfig[VideoOutputPortConfig]
+            VideoPortType[VideoOutputPortType]
+            VideoPort[VideoOutputPort instances]
+            VideoResolution[VideoResolution instances]
+            noteV["Purpose: Manages video port settings, resolutions, HDR modes, HDCP protection"]
+        end
+
+        subgraph VideoDevConfig ["Video Device Configuration"]
+            VideoDeviceConfig[VideoDeviceConfig]
+            VideoDevice[VideoDevice instances]
+            VideoDFC[Digital Format Conversion]
+            noteVD["Purpose: Manages video decoder settings and zoom configurations"]
+        end
+
+        subgraph FrontPanelConfig ["Front Panel Configuration"]
+            FPConfig[FrontPanelConfig]
+            FPIndicator[FrontPanelIndicator]
+            FPTextDisplay[FrontPanelTextDisplay]
+            noteFP["Purpose: Controls front panel LEDs and text display modules"]
+        end
+
+        subgraph HDMI_In ["HDMI Input Module"]
+            HDMIIn[HdmiInput]
+            HDMIInPort[HdmiInput Port instances]
+            noteHI["Purpose: Manages HDMI input port selection and signal detection"]
+        end
+
+        subgraph CompositeInput ["Composite Input Module"]
+            CompIn[CompositeIn]
+            CompInPort[CompositeIn Port instances]
+            noteCI["Purpose: Manages composite video input interfaces"]
+        end
+
+        subgraph IPC ["IPC / RPC Layer"]
+            IARM[IARM Proxy]
+            RPC_Server[RPC Server Handlers]
+            noteIPC["Purpose: Provides inter-process communication for remote clients"]
+        end
+    end
+
+    subgraph HAL ["Device Settings HAL"]
+        HAL_Audio[dsAudio HAL APIs]
+        HAL_Video[dsVideoPort HAL APIs]
+        HAL_Display[dsDisplay HAL APIs]
+        HAL_VideoDevice[dsVideoDevice HAL APIs]
+        HAL_FPD[dsFPD HAL APIs]
+        HAL_Host[dsHost HAL APIs]
+        HAL_HdmiIn[dsHdmiIn HAL APIs]
+        HAL_CompositeIn[dsCompositeIn HAL APIs]
+    end
+
+    subgraph Clients ["Client Applications"]
+        ThunderPlugins[Thunder Plugins]
+        RDKServices[RDK Services]
+        DirectClients[Direct Library Clients]
+        RemoteClients[Remote IPC Clients]
+    end
+
+    MGR --&gt;|Initializes| Host
+    MGR --&gt;|Loads Config| AudioConfig
+    MGR --&gt;|Loads Config| VideoConfig
+    MGR --&gt;|Loads Config| VideoDevConfig
+    MGR --&gt;|Loads Config| FrontPanelConfig
+
+    Host --&gt;|Manages| AudioConfig
+    Host --&gt;|Manages| VideoConfig
+    Host --&gt;|Manages| VideoDevConfig
+
+    AudioConfig --&gt;|Calls| HAL_Audio
+    VideoConfig --&gt;|Calls| HAL_Video
+    VideoConfig --&gt;|Calls| HAL_Display
+    VideoDevConfig --&gt;|Calls| HAL_VideoDevice
+    FrontPanelConfig --&gt;|Calls| HAL_FPD
+    Host --&gt;|Calls| HAL_Host
+    HDMI_In --&gt;|Calls| HAL_HdmiIn
+    CompositeInput --&gt;|Calls| HAL_CompositeIn
+
+    ThunderPlugins --&gt;|Direct Link| Manager
+    RDKServices --&gt;|Direct Link| Manager
+    DirectClients --&gt;|Direct Link| Manager
+    RemoteClients --&gt;|IARM Calls| IPC
+    IPC --&gt;|Invokes| Manager
+
+    IARM --&gt;|Events| RemoteClients</code></pre>
+<h3 id="threading-model">Threading Model</h3>
+<p>Device Settings does not create or manage any internal threads. Direct API calls execute synchronously in the calling thread's context, invoking the underlying HAL functions and returning results before the function returns. However, the library may execute in multiple external thread contexts depending on the calling source: client-initiated API calls run in the caller's thread, hardware event callbacks from the HAL are invoked in the HAL's callback thread, and IARM event handlers are dispatched in the IARM Bus event dispatch thread. Callers should treat callback and event handler implementations as potentially executing on threads outside their direct control.</p>
+<ul>
+<li>
+<p><strong>Threading Architecture</strong>: Device Settings does not spawn or manage threads. Direct API calls run synchronously in the calling thread's context. HAL hardware event callbacks execute in the HAL's callback thread, and IARM event handlers execute in the IARM Bus event dispatch thread.</p>
+</li>
+<li>
+<p><strong>Client API Thread</strong>: Device Settings executes all direct API calls in the calling thread's context. When a client invokes a Device Settings API (such as setting audio volume or querying video resolution), the call flows through the C++ wrapper layer to the HAL function and returns synchronously with the result or error code.</p>
+</li>
+<li>
+<p><strong>Initialization Synchronization</strong>: The Manager::Initialize() method uses a mutex (gManagerInitMutex) to ensure thread-safe initialization. This prevents race conditions when multiple threads or processes attempt to initialize Device Settings concurrently. Once initialization completes, the IsInitialized flag is set atomically to indicate readiness.</p>
+</li>
+<li>
+<p><strong>Callback Execution Context</strong>: HAL callbacks for asynchronous events (such as audio format changes, HDMI connection status, or HDCP state changes) are invoked in the HAL's thread context. When these callbacks are received, Device Settings immediately forwards them to registered IARM event listeners. The callback execution remains synchronous within the HAL thread, and any processing in the callback should be minimal to avoid blocking the HAL's event thread.</p>
+</li>
+<li>
+<p><strong>IARM Event Handlers</strong>: For components using IARM-based event distribution, event handlers registered via IarmImpl::Register() are invoked in the IARM Bus event dispatch thread when IARM events arrive. Multiple listeners may be registered for the same event type, and they are notified sequentially in the order of registration.</p>
+</li>
+<li>
+<p><strong>No Async / Event Dispatch Mechanism</strong>: Device Settings does not implement queuing, thread pools, or asynchronous dispatch mechanisms. All operations are blocking and synchronous. If a HAL call takes significant time to execute, it will block the caller's thread until completion.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Initialization uses a std::mutex (gManagerInitMutex) to protect concurrent access to the IsInitialized state. IarmImpl uses per-callback-list mutexes (m_mutex) to protect the listener registration data structures from concurrent modification during Register, Unregister, and notification dispatch operations.</p>
+</li>
+</ul>
+<h3 id="platform-and-integration-requirements">Platform and Integration Requirements</h3>
+<ul>
+<li><strong>Build Dependencies</strong>:</li>
+<li>Yocto recipe dependencies: <code>json-c</code>, <code>iarmbus</code>, <code>rdk-logger</code>, <code>virtual/vendor-devicesettings-hal</code>, <code>devicesettings-hal-headers</code>, <code>safec-common-wrapper</code>, <code>rfc</code>, <code>wdmp-c</code>, <code>telemetry</code>, <code>glib-2.0 &gt;= 2.24.0</code>, <code>gthread-2.0 &gt;= 2.24.0</code>, <code>dbus-1</code>, <code>direct</code>, <code>fusion</code></li>
+<li>Linked libraries (LDFLAGS): <code>-lrdkloggers</code>, <code>-lpthread</code>, <code>-lglib-2.0</code>, <code>-lIARMBus</code>, <code>-ldl</code>, <code>-ltelemetry_msgsender</code>, <code>-lrfcapi</code></li>
+<li>HAL library name: <code>libds-hal.so.0</code> (loaded dynamically via dlopen at runtime)</li>
+<li>
+<p>Autotools build system using configure.ac with pkg-config for dependency resolution</p>
+</li>
+<li>
+<p><strong>Compile-Time Features</strong>:</p>
+</li>
+<li><code>DS_AUDIO_SETTINGS_PERSISTENCE</code>: Enables audio settings persistence</li>
+<li><code>DSMGR_LOGGER_ENABLED</code>: Enables Device Settings Manager logging</li>
+<li><code>HAS_FLASH_PERSISTENT</code>: Enables flash-based persistence support</li>
+<li><code>HAS_THERMAL_API</code>: Enables thermal/temperature API support</li>
+<li><code>HAS_HDCP_CALLBACK</code>: Enables HDCP callback support in RPC server</li>
+<li><code>HAS_4K_SUPPORT</code>: Enabled when uhd_enabled is in DISTRO_FEATURES</li>
+<li><code>ENABLE_DEEP_SLEEP</code>: Enables deep sleep power mode support</li>
+<li><code>IGNORE_EDID_LOGIC</code>: Enabled for non-TV platforms</li>
+<li><code>HAS_HDMI_IN_SUPPORT</code>: Conditional - enabled when enable_hdmiin_support is in DISTRO_FEATURES</li>
+<li><code>HAS_COMPOSITE_IN_SUPPORT</code>: Conditional - enabled when enable_compositein_support is in DISTRO_FEATURES</li>
+<li><code>HAS_SPDIF_SUPPORT</code>: Conditional - enabled when enable_spdif_support is in DISTRO_FEATURES</li>
+<li><code>HAS_HEADPHONE_SUPPORT</code>: Conditional - enabled when enable_headphone_support is in DISTRO_FEATURES</li>
+<li>Resolution configurations: <code>ENABLE_EU_RESOLUTION</code>, <code>ENABLE_US_RESOLUTION</code>, <code>ENABLE_FLEX2_RESOLUTION</code> (region-specific)</li>
+<li>
+<p>LED configuration: <code>ENABLE_US_LED_CONFIG</code> for all-white LED config</p>
+</li>
+<li>
+<p><strong>Device Services / HAL</strong>:</p>
+</li>
+<li>Required DS HAL APIs: dsAudio.h, dsVideoPort.h, dsVideoDevice.h, dsDisplay.h, dsFPD.h</li>
+<li>Optional DS HAL APIs (conditional): dsHdmiIn.h (if HAS_HDMI_IN_SUPPORT), dsCompositeIn.h (if HAS_COMPOSITE_IN_SUPPORT), dsHost.h (for temperature and SoC ID queries)</li>
+<li>HAL version compatibility: Must implement Device Settings HAL specification as defined in rdk-halif-device_settings</li>
+<li>
+<p>Platform configuration symbols: HAL library must export configuration symbols (kAudioConfigs, kVideoPortConfigs, kVideoDeviceConfigs, kFPDIndicatorColors, etc.) that Device Settings loads via dlsym</p>
+</li>
+<li>
+<p><strong>IARM Bus</strong>:</p>
+</li>
+<li>IARM namespace: <code>IARM_BUS_DSMGR_NAME</code> for RPC server registration</li>
+<li>Event groups registered: Audio output port events, Video output port events, Video device events, Display device events, HDMI input events (conditional), Composite input events (conditional)</li>
+<li>
+<p>IARM must be initialized and running before Device Settings RPC server can register</p>
+</li>
+<li>
+<p><strong>Configuration Files</strong>:</p>
+</li>
+<li>No traditional configuration files - HAL shared library (<code>libds-hal.so.0</code>) contains configuration as exported symbols</li>
+<li>
+<p>Platform-specific configuration data embedded in HAL library as symbols: kAudioConfigs, kVideoPortConfigs, kVideoDeviceConfigs, kFPDIndicatorColors, kIndicators, kFPDTextDisplays, kResolutionsSettings</p>
+</li>
+<li>
+<p><strong>External Service Integration</strong>:</p>
+</li>
+<li><strong>RFC (Remote Feature Control)</strong>: Linked with <code>-lrfcapi</code> for runtime feature configuration queries. RFC integration enables dynamic feature control based on remote configuration parameters.</li>
+<li>
+<p><strong>Telemetry</strong>: Linked with <code>-ltelemetry_msgsender</code> for diagnostic data collection and reporting. Telemetry support allows Device Settings to report operational metrics and hardware state information.</p>
+</li>
+<li>
+<p><strong>Startup Order</strong>:</p>
+</li>
+<li>Device Settings library can be initialized at any time after system libraries (libc, libstdc++, glib) are available</li>
+<li>For RPC server mode: IARM Bus must be initialized before Device Settings RPC server starts</li>
+<li>Typical ordering in RDK-V stack: System services → IARM Bus → Device Settings RPC Server → Thunder plugins/RDK Services → Applications</li>
+</ul>
+<hr/>
+<h3 id="component-state-flow">Component State Flow</h3>
+<h4 id="initialization-to-active-state">Initialization to Active State</h4>
+<p>Device Settings initialization progresses through distinct phases: Pre-Initialization where the Manager verifies the module is not already initialized using a mutex-protected check, HAL Subsystem Initialization where HAL modules (Display, Audio Port, Video Port, Video Device) are initialized sequentially with retry logic for transient failures, Configuration Loading where the HAL shared library (libds-hal.so.0) is opened via dlopen and configuration symbols are loaded via dlsym into C++ configuration objects, and finally transitioning to the Active state where all APIs become available for client invocations. Front Panel configuration loading (FrontPanelConfig::load()) and HAL initialization (dsFPInit()) both occur during Manager::Initialize() as part of the loadDeviceCapabilities() call. dsFPInit() is invoked within FrontPanelConfig::getInstance() on its first call, which takes place during loadDeviceCapabilities(), with up to 20 retry attempts.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client as Client Application
+    participant Manager as Device Settings Manager
+    participant AudioConfig as AudioOutputPortConfig
+    participant VideoConfig as VideoOutputPortConfig
+    participant VideoDevConfig as VideoDeviceConfig
+    participant FPConfig as FrontPanelConfig
+    participant HAL as Device Settings HAL
+
+    Client-&gt;&gt;Manager: Manager::Initialize()
+    Note over Manager: Lock gManagerInitMutex, check IsInitialized
+    alt Already Initialized
+        Note over Manager: Increment IsInitialized counter
+        Manager--&gt;&gt;Client: Return (already initialized)
+    else Not Initialized (IsInitialized == 0)
+        Note over Manager: Set needInit = true, increment IsInitialized
+
+        Manager-&gt;&gt;HAL: initializeFunctionWithRetry("dsDisplayInit", dsDisplayInit)
+        HAL--&gt;&gt;Manager: dsERR_NONE
+        Note over Manager: State: Display initialized
+
+        Manager-&gt;&gt;HAL: initializeFunctionWithRetry("dsAudioPortInit", dsAudioPortInit)
+        HAL--&gt;&gt;Manager: dsERR_NONE
+        Note over Manager: State: Audio Port subsystem initialized
+
+        Manager-&gt;&gt;HAL: initializeFunctionWithRetry("dsVideoPortInit", dsVideoPortInit)
+        HAL--&gt;&gt;Manager: dsERR_NONE
+        Note over Manager: State: Video Port subsystem initialized
+
+        Manager-&gt;&gt;HAL: initializeFunctionWithRetry("dsVideoDeviceInit", dsVideoDeviceInit)
+        HAL--&gt;&gt;Manager: dsERR_NONE
+        Note over Manager: State: Video Device subsystem initialized
+
+        Note over Manager: Call loadDeviceCapabilities()
+        Manager-&gt;&gt;Manager: dlopen("libds-hal.so.0", RTLD_LAZY)
+        Note over Manager: Load configuration symbols via dlsym()
+
+        Manager-&gt;&gt;AudioConfig: AudioOutputPortConfig::getInstance().load(dynamicAudioConfigs)
+        Note over AudioConfig: Load kAudioConfigs, kAudioPorts symbols
+        AudioConfig--&gt;&gt;Manager: Configuration loaded
+        Note over AudioConfig: State: Audio port types and instances created
+
+        Manager-&gt;&gt;VideoConfig: VideoOutputPortConfig::getInstance().load(dynamicVideoPortConfigs)
+        Note over VideoConfig: Load kVideoPortConfigs, kResolutionsSettings symbols
+        VideoConfig--&gt;&gt;Manager: Configuration loaded
+        Note over VideoConfig: State: Video port types and instances created
+
+        Manager-&gt;&gt;VideoDevConfig: VideoDeviceConfig::getInstance().load(dynamicVideoDeviceConfigs)
+        Note over VideoDevConfig: Load kVideoDeviceConfigs symbols
+        VideoDevConfig--&gt;&gt;Manager: Configuration loaded
+        Note over VideoDevConfig: State: Video devices and DFC settings created
+
+        Manager-&gt;&gt;FPConfig: FrontPanelConfig::getInstance().load(dynamicFPDConfigs)
+        Note over FPConfig: Load kFPDIndicatorColors, kIndicators, kFPDTextDisplays symbols
+        Note over FPConfig: dsFPInit() called in FrontPanelConfig::getInstance() with retry (up to 20 attempts)
+        FPConfig--&gt;&gt;Manager: Configuration loaded
+        Note over FPConfig: State: Indicators and text displays created
+
+        Manager-&gt;&gt;Manager: dlclose(HAL library handle)
+        Note over Manager: State: Active
+
+        Manager--&gt;&gt;Client: Initialize() returns SUCCESS
+    end
+
+    loop Runtime
+        Note over Manager: State: Active — handle API calls and events
+        Client-&gt;&gt;Manager: API calls (get/set operations)
+        Manager-&gt;&gt;HAL: Corresponding HAL calls
+        HAL--&gt;&gt;Manager: Results
+        Manager--&gt;&gt;Client: Return results
+    end
+
+    Client-&gt;&gt;Manager: Manager::DeInitialize()
+    Note over Manager: Lock gManagerInitMutex, decrement IsInitialized
+    alt IsInitialized reaches 0
+        Manager-&gt;&gt;VideoDevConfig: VideoDeviceConfig::release()
+        Manager-&gt;&gt;VideoConfig: VideoOutputPortConfig::release()
+        Manager-&gt;&gt;AudioConfig: AudioOutputPortConfig::release()
+        Manager-&gt;&gt;Manager: deinitializeFrameRates()
+        Manager-&gt;&gt;HAL: dsVideoDeviceTerm()
+        Manager-&gt;&gt;HAL: dsVideoPortTerm()
+        Manager-&gt;&gt;HAL: dsAudioPortTerm()
+        Manager-&gt;&gt;HAL: dsDisplayTerm()
+        Note over Manager: No dsFPTerm() or dsHostTerm() called
+        Note over Manager: State: Uninitialized
+    end
+    Manager--&gt;&gt;Client: DeInitialize() complete</code></pre>
+<h4 id="runtime-state-changes">Runtime State Changes</h4>
+<p>During normal operation, Device Settings responds to hardware state changes reported by the HAL through registered callbacks. These include display connection status changes (HDMI hotplug events), audio format changes during playback, video format and resolution changes, HDCP status updates, and front panel state modifications. When HAL invokes a callback, Device Settings processes the event and publishes it through the IARM Bus to notify all registered listeners across the system.</p>
+<p><strong>State Change Triggers:</strong></p>
+<ul>
+<li>
+<p><strong>Display Connection Changes</strong>: When a display is connected or disconnected on a video output port, the HAL invokes the dsDisplayEventCallback_t callback registered via dsRegisterDisplayEventCallback(). Device Settings propagates this event to IARM listeners, triggering potential resolution adjustments or output enabling/disabling in higher-layer components.</p>
+</li>
+<li>
+<p><strong>Audio Format Changes</strong>: When the audio format of the current playback content changes (e.g., from stereo to Dolby Digital), the HAL invokes the dsAudioFormatUpdateCB_t callback. Device Settings broadcasts this to applications, allowing them to update UI indicators or adjust audio processing settings.</p>
+</li>
+<li>
+<p><strong>HDCP Status Updates</strong>: When HDCP authentication state changes on a video output port, the HAL notifies through callbacks. Device Settings publishes the HDCP state change event, which may trigger content protection decisions in higher-layer DRM or media playback components.</p>
+</li>
+<li>
+<p><strong>Power State Transitions</strong>: Device Settings does not directly manage power states. Higher-layer components (such as Power Manager) control power transitions and may use Device Settings APIs to disable output ports or adjust display settings during standby transitions.</p>
+</li>
+</ul>
+<p><strong>Context Switching Scenarios:</strong></p>
+<ul>
+<li>
+<p><strong>Resolution Change Requests</strong>: When a client requests a resolution change via setResolution(), Device Settings validates the requested resolution against supported resolutions, invokes the HAL to apply the change, and the HAL may trigger a display re-initialization sequence. Post-change callbacks inform clients of the new active resolution.</p>
+</li>
+<li>
+<p><strong>Audio Port Configuration Changes</strong>: Volume, mute, audio mode, and encoding changes are applied immediately through HAL APIs with synchronous responses. No state machine transitions occur; the component remains in Active state throughout.</p>
+</li>
+<li>
+<p><strong>Front Panel State Updates</strong>: Text display and LED indicator state changes are applied synchronously via HAL calls. The component does not maintain complex state machines for front panel operations.</p>
+</li>
+</ul>
+<hr/>
+<h3 id="call-flows">Call Flows</h3>
+<h4 id="initialization-call-flow">Initialization Call Flow</h4>
+<p>The initialization flow orchestrates the sequential setup of all Device Settings subsystems followed by configuration loading.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client as Client (Thunder Plugin / RDK Service)
+    participant Manager as Manager::Initialize()
+    participant HAL as Device Settings HAL
+
+    Client-&gt;&gt;Manager: Initialize()
+    Note over Manager: Lock gManagerInitMutex
+    alt IsInitialized == 1
+        Manager--&gt;&gt;Client: Return (already initialized)
+    else IsInitialized == 0
+        Manager-&gt;&gt;HAL: dsDisplayInit() with retry
+        HAL--&gt;&gt;Manager: dsERR_NONE
+        Manager-&gt;&gt;HAL: dsAudioPortInit() with retry
+        HAL--&gt;&gt;Manager: dsERR_NONE
+        Manager-&gt;&gt;HAL: dsVideoPortInit() with retry
+        HAL--&gt;&gt;Manager: dsERR_NONE
+        Manager-&gt;&gt;HAL: dsVideoDeviceInit() with retry
+        HAL--&gt;&gt;Manager: dsERR_NONE
+
+        Note over Manager: Call loadDeviceCapabilities()
+        Manager-&gt;&gt;Manager: dlopen("libds-hal.so.0", RTLD_LAZY)
+        Manager-&gt;&gt;Manager: dlsym() to load config symbols (kAudioConfigs, kVideoPortConfigs, etc.)
+        Manager-&gt;&gt;Manager: AudioOutputPortConfig::load(dynamicConfigs)
+        Manager-&gt;&gt;Manager: VideoOutputPortConfig::load(dynamicConfigs)
+        Manager-&gt;&gt;Manager: VideoDeviceConfig::load(dynamicConfigs)
+        Manager-&gt;&gt;Manager: FrontPanelConfig::load(dynamicConfigs)
+        Note over Manager: dsFPInit() called within FrontPanelConfig::getInstance() during loadDeviceCapabilities(), with up to 20 retry attempts
+        Manager-&gt;&gt;Manager: dlclose(HAL library handle)
+        Manager--&gt;&gt;Client: SUCCESS
+    end</code></pre>
+<h4 id="request-processing-call-flow">Request Processing Call Flow</h4>
+<p>Client requests for hardware configuration changes flow through Device Settings C++ API layer to the HAL, with synchronous result propagation.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client as Client / Thunder Plugin
+    participant API as Device Settings API (C++)
+    participant Port as VideoOutputPort / AudioOutputPort
+    participant HAL as Device Settings HAL
+
+    Client-&gt;&gt;API: Host::getVideoOutputPort("HDMI0")
+    API-&gt;&gt;API: Lookup VideoOutputPort instance
+    API--&gt;&gt;Client: VideoOutputPort reference
+
+    Client-&gt;&gt;Port: videoOutputPort.setResolution("1920x1080p60")
+    Note over Port: Validate resolution is supported
+    Port-&gt;&gt;HAL: dsSetResolution(handle, "1920x1080p60")
+    HAL--&gt;&gt;Port: dsERR_NONE or error code
+    alt HAL Success
+        Port--&gt;&gt;Client: Success
+    else HAL Error
+        Port--&gt;&gt;Client: Exception thrown (e.g., IllegalArgumentException)
+    end
+
+    Client-&gt;&gt;Port: audioOutputPort.setAudioLevel(50.0)
+    Note over Port: Validate audio level range
+    Port-&gt;&gt;HAL: dsSetAudioLevel(handle, 50.0)
+    HAL--&gt;&gt;Port: dsERR_NONE
+    Port--&gt;&gt;Client: Success</code></pre>
+<hr/>
+<h2 id="internal-modules">Internal Modules</h2>
+<p>Device Settings consists of multiple internal modules organized by functional category. Each module encapsulates the configuration and management logic for a specific hardware subsystem.</p>
+<table>
+<thead>
+<tr>
+<th>Module / Class</th>
+<th>Description</th>
+<th>Key Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Manager</code></td>
+<td>Central orchestration module responsible for initializing and deinitializing all Device Settings subsystems. Provides the primary entry point for library initialization and maintains the global initialization state.</td>
+<td><code>manager.cpp</code>, <code>manager.hpp</code></td>
+</tr>
+<tr>
+<td><code>Host</code></td>
+<td>Represents the device as a whole and provides system-level APIs such as retrieving video output ports, audio output ports, CPU temperature, SOC ID, host EDID, and version information. Singleton pattern ensures only one Host instance exists per process.</td>
+<td><code>host.cpp</code>, <code>host.hpp</code></td>
+</tr>
+<tr>
+<td><code>AudioOutputPortConfig</code></td>
+<td>Configuration management for audio output ports. Loads supported audio encodings, compressions, stereo modes, and audio port types. Manages instances of AudioOutputPort objects representing physical audio ports (SPDIF, HDMI_ARC, Speaker, etc.).</td>
+<td><code>audioOutputPortConfig.cpp</code>, <code>audioOutputPortConfig.hpp</code></td>
+</tr>
+<tr>
+<td><code>AudioOutputPort</code></td>
+<td>Represents an individual audio output port instance. Provides APIs for setting volume, mute state, audio encoding, compression mode, audio delay, dialogue enhancement, bass enhancement, surround virtualizer, MS12 capabilities, audio ducking, and other audio processing features.</td>
+<td><code>audioOutputPort.cpp</code>, <code>audioOutputPort.hpp</code></td>
+</tr>
+<tr>
+<td><code>AudioOutputPortType</code></td>
+<td>Defines the type-level properties shared by all audio ports of the same type (e.g., all HDMI_ARC ports). Manages supported encodings, compressions, and capabilities for that port type.</td>
+<td><code>audioOutputPortType.cpp</code>, <code>audioOutputPortType.hpp</code></td>
+</tr>
+<tr>
+<td><code>VideoOutputPortConfig</code></td>
+<td>Configuration management for video output ports. Loads supported video resolutions, port types (HDMI, Component, Composite), and creates VideoOutputPort instances. Manages resolution objects representing available video modes.</td>
+<td><code>videoOutputPortConfig.cpp</code>, <code>videoOutputPortConfig.hpp</code></td>
+</tr>
+<tr>
+<td><code>VideoOutputPort</code></td>
+<td>Represents an individual video output port instance. Provides APIs for enabling/disabling the port, setting display resolution, querying EDID, managing HDCP settings, controlling HDR and Dolby Vision modes, setting display color space, and handling display connections.</td>
+<td><code>videoOutputPort.cpp</code>, <code>videoOutputPort.hpp</code></td>
+</tr>
+<tr>
+<td><code>VideoOutputPortType</code></td>
+<td>Defines type-level properties for video port types (HDMI, Component, etc.), including supported resolutions and capabilities.</td>
+<td><code>videoOutputPortType.cpp</code>, <code>videoOutputPortType.hpp</code></td>
+</tr>
+<tr>
+<td><code>VideoDeviceConfig</code></td>
+<td>Configuration module for video decoder devices. Loads supported Digital Format Conversion (DFC/Zoom) settings and video device capabilities from HAL configuration data.</td>
+<td><code>videoDeviceConfig.cpp</code>, <code>videoDeviceConfig.hpp</code></td>
+</tr>
+<tr>
+<td><code>VideoDevice</code></td>
+<td>Represents a video decoder instance. Provides APIs for setting DFC/zoom mode, managing HDR capabilities, querying frame rate, video codec, and other decoder-specific settings.</td>
+<td><code>videoDevice.cpp</code>, <code>videoDevice.hpp</code></td>
+</tr>
+<tr>
+<td><code>VideoDFC</code></td>
+<td>Encapsulates Digital Format Conversion (zoom) settings and modes. Provides APIs for querying and applying zoom/scaling configurations.</td>
+<td><code>videoDFC.cpp</code>, <code>videoDFC.hpp</code></td>
+</tr>
+<tr>
+<td><code>FrontPanelConfig</code></td>
+<td>Configuration module for front panel hardware. Loads indicator definitions (LEDs with color and blink capabilities) and text display configurations. Manages FrontPanelIndicator and FrontPanelTextDisplay instances.</td>
+<td><code>frontPanelConfig.cpp</code>, <code>frontPanelConfig.hpp</code></td>
+</tr>
+<tr>
+<td><code>FrontPanelIndicator</code></td>
+<td>Represents a single LED indicator on the front panel. Provides APIs for setting brightness, color (RGB or predefined colors), and blink rate.</td>
+<td><code>frontPanelIndicator.cpp</code>, <code>frontPanelIndicator.hpp</code></td>
+</tr>
+<tr>
+<td><code>FrontPanelTextDisplay</code></td>
+<td>Represents a text display module on the front panel. Supports displaying text strings, setting scroll speed, enabling clock mode with 12/24-hour format selection.</td>
+<td><code>frontPanelTextDisplay.cpp</code>, <code>frontPanelTextDisplay.hpp</code></td>
+</tr>
+<tr>
+<td><code>HdmiInput</code></td>
+<td>Manages HDMI input port selection and capabilities. Provides APIs for selecting active HDMI input port, querying HDMI input signal status, and receiving HDMI input events.</td>
+<td><code>hdmiIn.cpp</code>, <code>hdmiIn.hpp</code></td>
+</tr>
+<tr>
+<td><code>CompositeIn</code></td>
+<td>Manages composite video input interface. Provides APIs for port selection and signal presence detection.</td>
+<td><code>compositeIn.cpp</code>, <code>compositeIn.hpp</code></td>
+</tr>
+<tr>
+<td><code>IarmImpl</code></td>
+<td>IARM Bus integration layer for event distribution. Manages registration of event listeners and dispatches HAL callbacks to IARM event subscribers. Provides event grouping by subsystem (Audio, Video, Display, HDMI Input, Composite Input).</td>
+<td><code>IarmImpl.cpp</code>, <code>IarmImpl.hpp</code></td>
+</tr>
+<tr>
+<td><code>IARMProxy</code></td>
+<td>Proxy for IARM power event handler registration. Used for legacy power event handling integration.</td>
+<td><code>iarmProxy.cpp</code>, <code>iarmProxy.hpp</code></td>
+</tr>
+<tr>
+<td><code>EDID Parser</code></td>
+<td>Parses EDID data structures to extract display capabilities such as supported resolutions, manufacturer information, and display timings.</td>
+<td><code>edid-parser.cpp</code>, <code>edid-parser.hpp</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="component-interactions">Component Interactions</h2>
+<p>Device Settings interacts with client applications through direct library linkage or RPC over IARM Bus, with the HAL layer below, and publishes hardware events through IARM for system-wide distribution.</p>
+<h3 id="interaction-matrix">Interaction Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Target Component / Layer</th>
+<th>Interaction Purpose</th>
+<th>Key APIs / Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RDK-E Plugins</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thunder Plugins (DisplaySettings, DeviceSettings, etc.)</td>
+<td>Thunder plugins link directly to Device Settings library and invoke C++ APIs to control hardware settings and subscribe to hardware events.</td>
+<td><code>device::Manager::Initialize()</code>, <code>device::Host::getInstance()</code>, <code>VideoOutputPort::setResolution()</code></td>
+</tr>
+<tr>
+<td>RDK Services (Device Settings Service)</td>
+<td>RDK Services use Device Settings for querying and configuring device capabilities, output port states, and display properties.</td>
+<td><code>Host::getVideoOutputPorts()</code>, <code>VideoOutputPort::getResolution()</code></td>
+</tr>
+<tr>
+<td>Rialto Media Pipeline</td>
+<td>Media playback components may query audio and video capabilities, set audio formats, and receive format change notifications.</td>
+<td><code>AudioOutputPort::getSupportedEncodings()</code>, <code>VideoDevice::getHDRCapabilities()</code></td>
+</tr>
+<tr>
+<td><strong>Device Services / HAL</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DS Audio HAL</td>
+<td>Audio port initialization, volume control, mute control, audio format selection, MS12 audio processing control, audio delay settings, audio capability queries.</td>
+<td><code>dsAudioPortInit()</code>, <code>dsSetAudioLevel()</code>, <code>dsSetAudioMute()</code>, <code>dsSetAudioEncoding()</code>, <code>dsSetAudioCompression()</code>, <code>dsSetDialogEnhancement()</code>, <code>dsSetBassEnhancer()</code></td>
+</tr>
+<tr>
+<td>DS Video Port HAL</td>
+<td>Video port initialization, resolution setting, display enable/disable, EDID retrieval, HDCP management, HDR mode control, color space settings.</td>
+<td><code>dsVideoPortInit()</code>, <code>dsSetResolution()</code>, <code>dsEnableVideoPort()</code>, <code>dsGetEDID()</code>, <code>dsEnableHDCP()</code>, <code>dsSetHdmiPreference()</code>, <code>dsSetForceHDRMode()</code></td>
+</tr>
+<tr>
+<td>DS Video Device HAL</td>
+<td>Video decoder initialization, DFC/zoom control, HDR capability queries, codec information, frame rate queries.</td>
+<td><code>dsVideoDeviceInit()</code>, <code>dsSetDFC()</code>, <code>dsGetHDRCapabilities()</code>, <code>dsGetVideoCodecInfo()</code></td>
+</tr>
+<tr>
+<td>DS Display HAL</td>
+<td>Display subsystem initialization, display connection status, display event registration.</td>
+<td><code>dsDisplayInit()</code>, <code>dsRegisterDisplayEventCallback()</code></td>
+</tr>
+<tr>
+<td>DS Host HAL</td>
+<td>Host subsystem initialization, CPU temperature retrieval, SOC ID query, host EDID retrieval, version information.</td>
+<td><code>dsHostInit()</code>, <code>dsGetCPUTemperature()</code>, <code>dsGetSocIDFromSDK()</code>, <code>dsGetHostEDID()</code></td>
+</tr>
+<tr>
+<td>DS Front Panel HAL</td>
+<td>Front panel initialization, LED indicator control, text display control.</td>
+<td><code>dsFPInit()</code>, <code>dsSetFPBrightness()</code>, <code>dsSetFPColor()</code>, <code>dsFPSetLED()</code>, <code>dsFPEnableCLockDisplay()</code></td>
+</tr>
+<tr>
+<td>DS HDMI Input HAL</td>
+<td>HDMI input port initialization, port selection, signal status query, HDMI input event registration.</td>
+<td><code>dsHdmiInInit()</code>, <code>dsHdmiInSelectPort()</code>, <code>dsHdmiInGetCurrentVideoMode()</code>, <code>dsHdmiInRegisterConnectCB()</code></td>
+</tr>
+<tr>
+<td>DS Composite Input HAL</td>
+<td>Composite input initialization, port selection, signal detection.</td>
+<td><code>dsCompositeInInit()</code>, <code>dsCompositeInSelectPort()</code></td>
+</tr>
+<tr>
+<td>IARM Bus</td>
+<td>System-wide event distribution for hardware state changes. Device Settings publishes events when hardware configuration changes occur (display connection, audio format changes, HDCP status).</td>
+<td><code>IARM_Bus_RegisterEventHandler()</code>, <code>IARM_Bus_BroadcastEvent()</code>, Event groups: <code>IARM_BUS_DSMGR_EVENT_*</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-published">Events Published</h3>
+<table>
+<thead>
+<tr>
+<th>Event Name</th>
+<th>IARM / JSON-RPC Topic</th>
+<th>Trigger Condition</th>
+<th>Subscriber Components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display Connected</td>
+<td><code>IARM_BUS_DSMGR_EVENT_DISPLAY_CONNECTED</code></td>
+<td>HAL reports display connection on a video output port (HDMI hotplug detected).</td>
+<td>Thunder DisplaySettings plugin, UI components, resolution management services</td>
+</tr>
+<tr>
+<td>Display Disconnected</td>
+<td><code>IARM_BUS_DSMGR_EVENT_DISPLAY_DISCONNECTED</code></td>
+<td>HAL reports display disconnection on a video output port (HDMI cable removed).</td>
+<td>Thunder DisplaySettings plugin, UI components, resolution management services</td>
+</tr>
+<tr>
+<td>HDCP Status Change</td>
+<td><code>IARM_BUS_DSMGR_EVENT_HDCP_STATUS</code></td>
+<td>HDCP authentication state changes on a video output port (authentication success, failure, or protocol version change).</td>
+<td>DRM components, content playback services, Thunder plugins monitoring content protection</td>
+</tr>
+<tr>
+<td>Audio Format Change</td>
+<td><code>IARM_BUS_DSMGR_EVENT_AUDIO_FORMAT_UPDATE</code></td>
+<td>Audio format of the current playback content changes (e.g., PCM to Dolby Digital, stereo to 5.1 surround).</td>
+<td>Audio processing components, UI indicators, Thunder AudioOutputPort plugin</td>
+</tr>
+<tr>
+<td>Video Format Change</td>
+<td><code>IARM_BUS_DSMGR_EVENT_VIDEO_FORMAT_UPDATE</code></td>
+<td>Video resolution or format changes during playback or on output port.</td>
+<td>Video processing pipelines, UI resolution indicators, display management services</td>
+</tr>
+<tr>
+<td>HDMI Input Signal Change</td>
+<td><code>IARM_BUS_DSMGR_EVENT_HDMI_IN_STATUS</code></td>
+<td>HDMI input signal presence or video mode changes on an HDMI input port.</td>
+<td>HDMI input management services, UI source selection components</td>
+</tr>
+<tr>
+<td>Composite Input Signal Change</td>
+<td><code>IARM_BUS_DSMGR_EVENT_COMPOSITE_IN_STATUS</code></td>
+<td>Composite input signal presence changes.</td>
+<td>Composite input management services, source selection UI</td>
+</tr>
+<tr>
+<td>Rx Sense Status</td>
+<td><code>IARM_BUS_DSMGR_EVENT_RX_SENSE</code></td>
+<td>HDMI Rx Sense status change indicating whether a sink device is actively monitoring the HDMI connection.</td>
+<td>Power management services, display power state management</td>
+</tr>
+<tr>
+<td>Atmos Capability Change</td>
+<td><code>IARM_BUS_DSMGR_EVENT_ATMOS_CAPS_CHANGE</code></td>
+<td>Dolby Atmos capability status change on audio sink (connected display/AVR supports or no longer supports Atmos).</td>
+<td>Audio capability management, codec selection logic, media playback pipelines</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ipc-flow-patterns">IPC Flow Patterns</h3>
+<p><strong>Primary Request / Response Flow (Direct Library Linkage):</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client as Client Application (Thunder Plugin)
+    participant API as Device Settings C++ API
+    participant HAL as Device Settings HAL
+
+    Client-&gt;&gt;API: videoOutputPort.setResolution("1920x1080p60")
+    Note over API: Validate parameters and check initialization
+    API-&gt;&gt;HAL: dsSetResolution(handle, resolutionName)
+    HAL--&gt;&gt;API: dsERR_NONE or error code
+    alt Success
+        API--&gt;&gt;Client: Return (success)
+    else Error
+        API--&gt;&gt;Client: Throw exception (IllegalArgumentException / UnsupportedOperationException)
+    end</code></pre>
+<p><strong>Primary Request / Response Flow (RPC over IARM Bus):</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client as Remote Client Process
+    participant IARM as IARM Bus
+    participant RPC_Server as Device Settings RPC Server
+    participant API as Device Settings C++ API
+    participant HAL as Device Settings HAL
+
+    Client-&gt;&gt;IARM: IARM_Bus_Call("IARM_BUS_DSMGR_NAME", "dsSetResolution", params)
+    IARM-&gt;&gt;RPC_Server: Dispatch to registered handler
+    Note over RPC_Server: Deserialize parameters from IARM structure
+    RPC_Server-&gt;&gt;API: VideoOutputPort::setResolution()
+    API-&gt;&gt;HAL: dsSetResolution(handle, resolutionName)
+    HAL--&gt;&gt;API: dsERR_NONE
+    API--&gt;&gt;RPC_Server: Return success
+    Note over RPC_Server: Serialize result into IARM response structure
+    RPC_Server--&gt;&gt;IARM: Return response
+    IARM--&gt;&gt;Client: IARM_Bus_Call returns with result</code></pre>
+<p><strong>Event Notification Flow:</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant HAL as Device Settings HAL
+    participant Callback as Device Settings HAL Callback Handler
+    participant IARM_Impl as IarmImpl Event Publisher
+    participant IARM as IARM Bus
+    participant Listener1 as Listener Process 1
+    participant Listener2 as Listener Process 2
+
+    HAL-&gt;&gt;Callback: dsDisplayEventCallback_t(handle, dsDISPLAY_EVENT_CONNECTED, eventData)
+    Note over Callback: Process event and determine event type
+    Callback-&gt;&gt;IARM_Impl: Notify registered listeners
+    IARM_Impl-&gt;&gt;IARM: IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_EVENT_DISPLAY_CONNECTED, eventData)
+    IARM-&gt;&gt;Listener1: Invoke registered event handler
+    IARM-&gt;&gt;Listener2: Invoke registered event handler</code></pre>
+<hr/>
+<h2 id="implementation-details">Implementation Details</h2>
+<h3 id="major-hal-apis-integration">Major HAL APIs Integration</h3>
+<p>Device Settings invokes the following HAL functions as verified in source code. Each subsystem's initialization and operational APIs are called from corresponding Device Settings modules.</p>
+<table>
+<thead>
+<tr>
+<th>HAL / DS API</th>
+<th>Purpose</th>
+<th>Implementation File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dsDisplayInit()</code></td>
+<td>Initialize display subsystem and display event handling capabilities.</td>
+<td><code>manager.cpp</code> (called during Manager::Initialize)</td>
+</tr>
+<tr>
+<td><code>dsDisplayTerm()</code></td>
+<td>Terminate display subsystem and release display-related resources.</td>
+<td><code>manager.cpp</code> (called during Manager::DeInitialize)</td>
+</tr>
+<tr>
+<td><code>dsRegisterDisplayEventCallback()</code></td>
+<td>Register callback for display connection/disconnection events.</td>
+<td><code>videoOutputPort.cpp</code>, <code>IarmImpl.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsAudioPortInit()</code></td>
+<td>Initialize audio output port subsystem.</td>
+<td><code>manager.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsAudioPortTerm()</code></td>
+<td>Terminate audio output port subsystem.</td>
+<td><code>manager.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetAudioPort()</code></td>
+<td>Retrieve handle for a specific audio output port by type and index.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetAudioLevel()</code></td>
+<td>Set audio volume level on an audio output port.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetAudioLevel()</code></td>
+<td>Query current audio volume level.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetAudioMute()</code></td>
+<td>Enable or disable mute on an audio output port.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetAudioEncoding()</code></td>
+<td>Set audio encoding format (PCM, AC3, EAC3, etc.) on audio port.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetAudioCompression()</code></td>
+<td>Configure audio compression mode.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetDialogEnhancement()</code></td>
+<td>Enable/disable dialogue enhancement feature.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetBassEnhancer()</code></td>
+<td>Control bass enhancement level.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetSurroundVirtualizer()</code></td>
+<td>Configure surround sound virtualizer mode.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetAudioDelay()</code></td>
+<td>Set audio delay/offset for audio-video synchronization.</td>
+<td><code>audioOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsAudioOutRegisterConnectCB()</code></td>
+<td>Register callback for audio port connection status changes.</td>
+<td><code>audioOutputPort.cpp</code>, <code>IarmImpl.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsAudioFormatUpdateRegisterCB()</code></td>
+<td>Register callback for audio format updates during playback.</td>
+<td><code>audioOutputPort.cpp</code>, <code>IarmImpl.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsVideoPortInit()</code></td>
+<td>Initialize video output port subsystem.</td>
+<td><code>manager.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsVideoPortTerm()</code></td>
+<td>Terminate video output port subsystem.</td>
+<td><code>manager.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetVideoPort()</code></td>
+<td>Retrieve handle for a specific video output port by type and index.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetResolution()</code></td>
+<td>Set display resolution on a video output port.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetResolution()</code></td>
+<td>Query current display resolution.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsEnableVideoPort()</code></td>
+<td>Enable or disable a video output port.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsIsVideoPortEnabled()</code></td>
+<td>Check if a video output port is enabled.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsIsDisplayConnected()</code></td>
+<td>Query display connection status on a video output port.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetEDID()</code></td>
+<td>Retrieve EDID data from connected display.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsEnableHDCP()</code></td>
+<td>Enable or disable HDCP content protection.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsIsHDCPEnabled()</code></td>
+<td>Query HDCP enabled status.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetHDCPStatus()</code></td>
+<td>Retrieve detailed HDCP authentication status.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetForceHDRMode()</code></td>
+<td>Force HDR output mode (HDR10, Dolby Vision, etc.).</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetForceHDRMode()</code></td>
+<td>Query currently configured HDR mode.</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetHdmiPreference()</code></td>
+<td>Set HDMI output preference (EDID-based or forced mode).</td>
+<td><code>videoOutputPort.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsVideoDeviceInit()</code></td>
+<td>Initialize video decoder/device subsystem.</td>
+<td><code>manager.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsVideoDeviceTerm()</code></td>
+<td>Terminate video decoder subsystem.</td>
+<td><code>manager.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetDFC()</code></td>
+<td>Set Digital Format Conversion (zoom) mode on video decoder.</td>
+<td><code>videoDevice.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetDFC()</code></td>
+<td>Query current DFC/zoom mode.</td>
+<td><code>videoDevice.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetHDRCapabilities()</code></td>
+<td>Query HDR capabilities of video decoder.</td>
+<td><code>videoDevice.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetVideoCodecInfo()</code></td>
+<td>Retrieve information about active video codec.</td>
+<td><code>videoDevice.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsFPInit()</code></td>
+<td>Initialize front panel display and indicator subsystem.</td>
+<td><code>frontPanelConfig.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsFPTerm()</code></td>
+<td>Terminate front panel subsystem.</td>
+<td><code>frontPanelConfig.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetFPBrightness()</code></td>
+<td>Set brightness level of front panel LED indicators.</td>
+<td><code>frontPanelIndicator.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetFPColor()</code></td>
+<td>Set color of front panel LED indicators (predefined colors).</td>
+<td><code>frontPanelIndicator.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsSetFPBlink()</code></td>
+<td>Configure blink pattern for front panel LEDs.</td>
+<td><code>frontPanelIndicator.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsFPEnableCLockDisplay()</code></td>
+<td>Enable clock mode on front panel text display with time format selection.</td>
+<td><code>frontPanelTextDisplay.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsGetCPUTemperature()</code></td>
+<td>Query CPU temperature in degrees Celsius (if HAS_THERMAL_API is enabled).</td>
+<td><code>host.cpp</code> (called on-demand, not during initialization)</td>
+</tr>
+<tr>
+<td><code>dsGetSocIDFromSDK()</code></td>
+<td>Retrieve SoC chip identifier.</td>
+<td><code>host.cpp</code> (called on-demand, not during initialization)</td>
+</tr>
+<tr>
+<td><code>dsGetHostEDID()</code></td>
+<td>Retrieve host EDID data (for HDMI input devices).</td>
+<td><code>host.cpp</code> (called on-demand, not during initialization)</td>
+</tr>
+<tr>
+<td>Note: <code>dsHostInit()</code> and <code>dsHostTerm()</code></td>
+<td>These HAL APIs are defined in the HAL specification but are NOT called by the current Device Settings implementation.</td>
+<td>Not used in current implementation</td>
+</tr>
+<tr>
+<td><code>dsHdmiInInit()</code></td>
+<td>Initialize HDMI input subsystem.</td>
+<td><code>hdmiIn.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsHdmiInTerm()</code></td>
+<td>Terminate HDMI input subsystem.</td>
+<td><code>hdmiIn.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsHdmiInSelectPort()</code></td>
+<td>Select active HDMI input port.</td>
+<td><code>hdmiIn.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsHdmiInRegisterConnectCB()</code></td>
+<td>Register callback for HDMI input connection events.</td>
+<td><code>hdmiIn.cpp</code>, <code>IarmImpl.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsCompositeInInit()</code></td>
+<td>Initialize composite input subsystem.</td>
+<td><code>compositeIn.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsCompositeInTerm()</code></td>
+<td>Terminate composite input subsystem.</td>
+<td><code>compositeIn.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsCompositeInSelectPort()</code></td>
+<td>Select active composite input port.</td>
+<td><code>compositeIn.cpp</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-implementation-logic">Key Implementation Logic</h3>
+<ul>
+<li><strong>State / Lifecycle Management</strong>: Device Settings uses a simple integer flag <code>Manager::IsInitialized</code> protected by a mutex (<code>gManagerInitMutex</code>) to track initialization state. The Manager class coordinates initialization of all subsystems in a fixed order: Display → Audio → Video Port → Video Device → Front Panel → Host. Each subsystem's initialization function is called with retry logic to handle transient HAL failures. After successful HAL initialization, configuration loading populates C++ objects with device capabilities. Deinitialization reverses the initialization order, releasing configuration data structures before terminating HAL subsystems.</li>
+<li>Core implementation: <code>manager.cpp</code> (Initialize, DeInitialize, load methods)</li>
+<li>
+<p>State transition logic: Atomic update of IsInitialized flag after all subsystems initialize successfully</p>
+</li>
+<li>
+<p><strong>Event Processing</strong>: HAL callbacks are registered during initialization for asynchronous hardware events. When the HAL invokes a callback (e.g., <code>dsDisplayEventCallback_t</code> for display connection changes), Device Settings immediately processes the event in the HAL's callback context and broadcasts it through IARM. The IarmImpl class maintains lists of registered event listeners per event type. When a hardware event arrives, IarmImpl iterates the listener list and invokes each registered callback sequentially. There is no event queuing or prioritization; all callbacks execute synchronously in the HAL's callback thread.</p>
+</li>
+<li>Event registration: <code>IarmImpl.cpp</code> (Register method adds listeners to callback lists)</li>
+<li>Event dispatch: IarmImpl callbacks invoke all registered listeners sequentially</li>
+<li>
+<p>No event queue or debounce logic implemented</p>
+</li>
+<li>
+<p><strong>Error Handling Strategy</strong>: HAL error codes (<code>dsError_t</code> enumeration values) are returned from HAL API calls. Device Settings maps these to C++ exceptions in the object-oriented API layer:</p>
+</li>
+<li><code>dsERR_NONE</code> → Success, normal return</li>
+<li><code>dsERR_INVALID_PARAM</code> → Throw <code>IllegalArgumentException</code></li>
+<li><code>dsERR_OPERATION_NOT_SUPPORTED</code> → Throw <code>UnsupportedOperationException</code></li>
+<li><code>dsERR_GENERAL</code>, <code>dsERR_NOT_INITIALIZED</code>, other errors → Throw generic <code>Exception</code></li>
+<li>RPC layer: Error codes are serialized in IARM response structures and returned to remote clients as integer error codes</li>
+<li>Retry logic: During initialization, HAL init functions that return <code>dsERR_INVALID_STATE</code> are retried up to a configured count. Other error codes cause initialization to fail immediately.</li>
+<li>
+<p>Timeout handling: No explicit timeout mechanism. HAL calls are assumed to return within reasonable time or block indefinitely on hardware operations.</p>
+</li>
+<li>
+<p><strong>Logging &amp; Diagnostics</strong>: Device Settings uses a custom logging framework defined in <code>dslogger.h</code>. Log macros include <code>INT_DEBUG</code>, <code>INT_INFO</code>, <code>INT_WARN</code>, <code>INT_ERROR</code> for different severity levels. Logging is used extensively during initialization to trace subsystem initialization progress and to log HAL API call results. Each major operation logs entry and exit points with contextual information. Error conditions from HAL APIs are logged with error codes and function names to assist in debugging.</p>
+</li>
+<li>RDK Logger module name: <code>LOG.RDK.DEVICESETTINGS</code> (configured in dslogger.h)</li>
+<li>Key log points: Manager::Initialize entry/exit, each HAL init call result, configuration loading stages, HAL API errors with error codes</li>
+</ul>
+<hr/>
+<h2 id="configuration">Configuration</h2>
+<h3 id="key-configuration-files">Key Configuration Files</h3>
+<p>Device Settings does not use traditional text-based configuration files. Configuration data is dynamically loaded from the HAL shared library at initialization time.</p>
+<table>
+<thead>
+<tr>
+<th>Configuration File</th>
+<th>Purpose</th>
+<th>Override Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N/A - HAL Library Symbols (<code>libds-hal.so.0</code>)</td>
+<td>Device-specific configurations (supported resolutions, audio encodings, port types, front panel capabilities) are embedded in the HAL implementation as exported symbols (<code>kAudioConfigs</code>, <code>kVideoPortConfigs</code>, <code>kVideoDeviceConfigs</code>, <code>kFPDIndicatorColors</code>, <code>kIndicators</code>, <code>kFPDTextDisplays</code>, etc.). Device Settings opens the HAL library using <code>dlopen("libds-hal.so.0", RTLD_LAZY)</code> and loads these symbols using <code>dlsym()</code> during <code>loadDeviceCapabilities()</code> in Manager::Initialize().</td>
+<td>Configuration is compiled into the HAL library as exported symbols. Changes require HAL library rebuild and Device Settings reinitialization (or device reboot).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>numSupportedResolutions</code></td>
+<td>int</td>
+<td>Platform-specific</td>
+<td>Number of video resolutions supported by the platform. Loaded from <code>videoOutputPortConfig_t</code>.</td>
+</tr>
+<tr>
+<td><code>supportedAudioEncodings</code></td>
+<td>Array of <code>dsAudioEncoding_t</code></td>
+<td>Platform-specific</td>
+<td>List of audio encoding formats supported by audio output ports (PCM, AC3, EAC3, AAC, Atmos). Loaded from <code>audioOutputPortConfig_t</code>.</td>
+</tr>
+<tr>
+<td><code>supportedVideoPortTypes</code></td>
+<td>Array of <code>dsVideoPortType_t</code></td>
+<td>Platform-specific</td>
+<td>List of video output port types available (HDMI, Component, Composite, Internal). Loaded from <code>videoOutputPortConfig_t</code>.</td>
+</tr>
+<tr>
+<td><code>numFrontPanelIndicators</code></td>
+<td>int</td>
+<td>Platform-specific</td>
+<td>Number of LED indicators on the front panel. Loaded from <code>frontPanelConfig_t</code>.</td>
+</tr>
+<tr>
+<td><code>numFrontPanelTextDisplays</code></td>
+<td>int</td>
+<td>Platform-specific</td>
+<td>Number of text display modules on the front panel. Loaded from <code>frontPanelConfig_t</code>.</td>
+</tr>
+<tr>
+<td><code>supportedDFCModes</code></td>
+<td>Array of DFC modes</td>
+<td>Platform-specific</td>
+<td>List of Digital Format Conversion (zoom) modes supported by video decoders. Loaded from <code>videoDeviceConfig_t</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="runtime-configuration">Runtime Configuration</h3>
+<p>No runtime configuration changes supported. All configuration is loaded at initialization time from HAL library symbols and remains static for the lifetime of the initialization session. To change configuration, the HAL library must be updated and the system must reinitialize Device Settings (typically requiring a device reboot or service restart).</p>
+<h3 id="configuration-persistence">Configuration Persistence</h3>
+<p>Configuration changes are not persisted across reboots by Device Settings. The component operates as a stateless hardware abstraction layer. Any persistent settings (such as user-selected volume levels, preferred resolutions, or audio modes) must be managed by higher-layer components (Thunder plugins, RDK Services) using separate persistence mechanisms (such as persistent storage APIs or configuration databases).</p>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<div class="bottom-banner compact-footer">
+<!-- Left Section: Logo and Copyright -->
+<div class="footer-left">
+<img alt="RDK Logo" class="rdk-logo" src="../../../assets/logo.png"/>
+<p class="copyright">Copyright © 2025 RDK Management, LLC. For more information, please visit:<a href="https://rdkcentral.com/"> www.rdkcentral.com.</a></p>
+</div>
+<!-- Right Section: Links and Support -->
+<div class="footer-right">
+<!-- Explore RDK -->
+<div class="banner-group">
+<h3>Explore RDK</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../preview-rdk/docs/getting-started">Getting Started</a></li>
+<li><a href="../../../devices/docs/">Devices</a></li>
+<li><a href="../../../preview-rdk/docs/getting-started">Tools</a></li>
+<li><a href="../../../entertainment/docs/sample_home1">Entsample1</a></li>
+<li><a href="../../../entertainment/docs/sample_home3">Entsample3</a></li>
+</ul>
+</div>
+</div>
+<!-- Device Management -->
+<div class="banner-group">
+<h3>Device Management</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../device-management/docs/XConf">XConf</a></li>
+<li><a href="../../../device-management/docs/Telemetry">Telemetry</a></li>
+<li><a href="../../../device-management/docs/Webpa">Web PA</a></li>
+<li><a href="../../../device-management/docs/TR369">TR 369</a></li>
+</ul>
+</div>
+</div>
+<!-- Explore RDK -->
+<div class="banner-group">
+<h3>Test &amp; Certification</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="https://wiki.rdkcentral.com/pages/viewpage.action?pageId=131729119">RDK Certification</a></li>
+<li><a href="../../../rdkv_template/">Video Template</a></li>
+<li><a href="../../../tools/docs/Automatics/">Automatics</a></li>
+</ul>
+</div>
+</div>
+<!-- Resources-->
+<div class="banner-group">
+<h3>Resources</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../kavia/ ">Kavia</a></li>
+<li><a href="../../../sitemap">Quick Links</a></li>
+<li><a href="../../../sitemap.xml">Site Map</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.tabs", "toc.follow", "navigation.top", "content.code.copy", "content.code.annotate", "content.action.edit", "content.tabs.link", "content.tabs", "content.width"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../../assets/javascripts/extra.js"></script>
+</div></body>
+</html>

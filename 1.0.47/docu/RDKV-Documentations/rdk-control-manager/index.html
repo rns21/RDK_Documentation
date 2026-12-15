@@ -1,0 +1,5427 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://github.com/docu/RDKV-Documentations/rdk-control-manager/" rel="canonical"/>
+<link href="../rdk-apparmor-profiles/" rel="prev"/>
+<link href="../rdkFwupdateMgr/" rel="next"/>
+<link href="../../../assets/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>RDK Control Manager - Developer Portal</title>
+<link href="../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Fira Code"}</style>
+<link href="../../../assets/stylesheets/extra.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/home.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/entertainment.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/getting-started.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/connectivity.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/devices.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/footer.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/header.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sidepanes.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sitemap.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sample_home1.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sample_home3.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="custom" data-md-color-primary="custom" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#control-manager">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<input autocomplete="off" class="md-toggle" data-md-toggle="actions" id="__actions" type="checkbox"/>
+<div aria-hidden="true" class="mobile-actions-backdrop"></div>
+<aside aria-label="Quick actions" class="mobile-actions-panel">
+<div class="section">
+<div class="palette-slot"></div>
+</div>
+<div class="section">
+<div class="buttons-slot">
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Source Code</strong>
+</div>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg></div>
+<div class="text">Source Code</div>
+</button>
+</a>
+</div>
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Contribute</strong>
+</div>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5m0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3 6h-2c0-1.2-.75-2.28-1.87-2.7L8.97 11H1v11h6v-1.44l7 1.94 8-2.5v-1c0-1.66-1.34-3-3-3M5 20H3v-7h2zm8.97.41L7 18.5V13h1.61l5.82 2.17c.34.13.57.46.57.83 0 0-2-.05-2.3-.15l-2.38-.79-.63 1.9 2.38.79c.51.17 1.04.25 1.58.25H19c.39 0 .74.24.9.57z"></path></svg></div>
+<div class="text">Contribute</div>
+</button>
+</a>
+</div>
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Get help</strong>
+</div>
+<a href="mailto:support@rdkcentral.com">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 19h3v3h-3zm2-17c5.35.22 7.68 5.62 4.5 9.67-.83 1-2.17 1.66-2.83 2.5C13 15 13 16 13 17h-3c0-1.67 0-3.08.67-4.08.66-1 2-1.59 2.83-2.25C15.92 8.43 15.32 5.26 12 5a3 3 0 0 0-3 3H6a6 6 0 0 1 6-6"></path></svg></div>
+<div class="text">Get Help</div>
+</button>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="Developer Portal" class="md-header__button md-logo" data-md-component="logo" href="../../.." title="Developer Portal">
+<img alt="logo" src="../../../assets/logo.png"/>
+</a>
+<label class="md-header__button md-icon md-hamburger--desktop" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10M6 10l6 6 6-6-1.4-1.4-4.6 4.6-4.6-4.6z"></path></svg>
+</label>
+<label class="md-header__button md-icon md-hamburger--mobile" for="__actions">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 8H3V6h18M9 13h12v-2H9m0 7h12v-2H9"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">Developer Portal</span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              RDK Control Manager
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="custom" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="custom" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="header_buttons">
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg></div>
+<div class="text">Source Code</div>
+</button>
+</a>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5m0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3 6h-2c0-1.2-.75-2.28-1.87-2.7L8.97 11H1v11h6v-1.44l7 1.94 8-2.5v-1c0-1.66-1.34-3-3-3M5 20H3v-7h2zm8.97.41L7 18.5V13h1.61l5.82 2.17c.34.13.57.46.57.83 0 0-2-.05-2.3-.15l-2.38-.79-.63 1.9 2.38.79c.51.17 1.04.25 1.58.25H19c.39 0 .74.24.9.57z"></path></svg>
+</div>
+<div class="text">Contribute</div>
+</button>
+</a>
+<a href="mailto:support@rdkcentral.com">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 19h3v3h-3zm2-17c5.35.22 7.68 5.62 4.5 9.67-.83 1-2.17 1.66-2.83 2.5C13 15 13 16 13 17h-3c0-1.67 0-3.08.67-4.08.66-1 2-1.59 2.83-2.25C15.92 8.43 15.32 5.26 12 5a3 3 0 0 0-3 3H6a6 6 0 0 1 6-6"></path></svg></div>
+<div class="text">Get Help</div>
+</button>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../../../entertainment/docs/">
+          
+  
+  
+  Video
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../connectivity/docs/">
+          
+  
+  
+  Broadband
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../preview-rdk/docs/getting-started/">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../devices/docs/">
+        
+  
+  
+    
+  
+  Devices
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../tools/docs/TDK/">
+          
+  
+  
+  Tools
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../Broadband/">
+          
+  
+  
+  Broadband
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../device-management/docs/">
+          
+  
+  
+  Device Management
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../doc_template_orig_rama.md">
+          
+  
+  
+  Comparison
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Developer Portal" class="md-nav__button md-logo" data-md-component="logo" href="../../.." title="Developer Portal">
+<img alt="logo" src="../../../assets/logo.png"/>
+</a>
+    Developer Portal
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/rdkcentral" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    Source Code
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Video
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Video
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/sample_home1/">
+<span class="md-ellipsis">
+    
+  
+    sampleHome1
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/sample_home3/">
+<span class="md-ellipsis">
+    
+  
+    sampleHome3
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdk7-architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/Apps.md">
+<span class="md-ellipsis">
+    
+  
+    Apps
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/tryout_rdkv_rdk7/">
+<span class="md-ellipsis">
+    
+  
+    Try Out RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdk7-vendor-porting-guide/">
+<span class="md-ellipsis">
+    
+  
+    Porting Kit
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_2_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Core Components
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_2_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Components
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdkv_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../audiocapturemgr/">
+<span class="md-ellipsis">
+    
+  
+    audiocapturemgr
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bluetooth-core/">
+<span class="md-ellipsis">
+    
+  
+    bluetooth-core
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bluetooth-mgr/">
+<span class="md-ellipsis">
+    
+  
+    bluetooth-manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../breakpad-wrapper/">
+<span class="md-ellipsis">
+    
+  
+    Breakpad Wrapper
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../common-utilities/">
+<span class="md-ellipsis">
+    
+  
+    Common Utilities
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../device-settings/">
+<span class="md-ellipsis">
+    
+  
+    Device Settings
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../essos/">
+<span class="md-ellipsis">
+    
+  
+    Essos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-cpp-client/">
+<span class="md-ellipsis">
+    
+  
+    firebolt-cpp-client
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-cpp-transport/">
+<span class="md-ellipsis">
+    
+  
+    firebolt-cpp-transport
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-js-client/">
+<span class="md-ellipsis">
+    
+  
+    Firebolt JavaScript Client
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../gst-plugins-rdk/">
+<span class="md-ellipsis">
+    
+  
+    gst-plugins-rdk
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hdmi-cec/">
+<span class="md-ellipsis">
+    
+  
+    HDMI CEC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iarmbus/">
+<span class="md-ellipsis">
+    
+  
+    IARM Bus
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iarmmgrs/">
+<span class="md-ellipsis">
+    
+  
+    IARM Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../libpackage/">
+<span class="md-ellipsis">
+    
+  
+    libpackage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../libsyscallwrapper/">
+<span class="md-ellipsis">
+    
+  
+    libSyscallWrapper
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../media_utils/">
+<span class="md-ellipsis">
+    
+  
+    media-utils
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../middleware-player-interface/">
+<span class="md-ellipsis">
+    
+  
+    middleware-player-interface
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../playready-ocdm/">
+<span class="md-ellipsis">
+    
+  
+    PlayReady OCDM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk-apparmor-profiles/">
+<span class="md-ellipsis">
+    
+  
+    rdk-apparmor-profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    RDK Control Manager
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    RDK Control Manager
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#design">
+<span class="md-ellipsis">
+      
+        Design
+      
+    </span>
+</a>
+<nav aria-label="Design" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#threading-model">
+<span class="md-ellipsis">
+      
+        Threading Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites-and-dependencies">
+<span class="md-ellipsis">
+      
+        Prerequisites and Dependencies
+      
+    </span>
+</a>
+<nav aria-label="Prerequisites and Dependencies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#platform-and-integration-requirements">
+<span class="md-ellipsis">
+      
+        Platform and Integration Requirements
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-state-flow">
+<span class="md-ellipsis">
+      
+        Component State Flow
+      
+    </span>
+</a>
+<nav aria-label="Component State Flow" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-to-active-state">
+<span class="md-ellipsis">
+      
+        Initialization to Active State
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-state-changes">
+<span class="md-ellipsis">
+      
+        Runtime State Changes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#call-flows">
+<span class="md-ellipsis">
+      
+        Call Flows
+      
+    </span>
+</a>
+<nav aria-label="Call Flows" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-call-flow">
+<span class="md-ellipsis">
+      
+        Initialization Call Flow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#request-processing-call-flow">
+<span class="md-ellipsis">
+      
+        Request Processing Call Flow
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#internal-modules">
+<span class="md-ellipsis">
+      
+        Internal Modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-interactions">
+<span class="md-ellipsis">
+      
+        Component Interactions
+      
+    </span>
+</a>
+<nav aria-label="Component Interactions" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#interaction-matrix">
+<span class="md-ellipsis">
+      
+        Interaction Matrix
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#events-published">
+<span class="md-ellipsis">
+      
+        Events Published
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ipc-flow-patterns">
+<span class="md-ellipsis">
+      
+        IPC Flow Patterns
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#implementation-details">
+<span class="md-ellipsis">
+      
+        Implementation Details
+      
+    </span>
+</a>
+<nav aria-label="Implementation Details" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#major-hal-apis-integration">
+<span class="md-ellipsis">
+      
+        Major HAL APIs Integration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-implementation-logic">
+<span class="md-ellipsis">
+      
+        Key Implementation Logic
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration">
+<span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+</a>
+<nav aria-label="Configuration" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-configuration-files">
+<span class="md-ellipsis">
+      
+        Key Configuration Files
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-configuration-parameters">
+<span class="md-ellipsis">
+      
+        Key Configuration Parameters
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-configuration">
+<span class="md-ellipsis">
+      
+        Runtime Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-persistence">
+<span class="md-ellipsis">
+      
+        Configuration Persistence
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdkFwupdateMgr/">
+<span class="md-ellipsis">
+    
+  
+    rdkfwupdater
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk_logger/">
+<span class="md-ellipsis">
+    
+  
+    RDK Logger
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdkNativescript/">
+<span class="md-ellipsis">
+    
+  
+    rdkNativeScript
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk-window-manager/">
+<span class="md-ellipsis">
+    
+  
+    RDK Window Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rialto/">
+<span class="md-ellipsis">
+    
+  
+    Rialto
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rialto-gstreamer/">
+<span class="md-ellipsis">
+    
+  
+    rialto-gstreamer
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rialto-ocdm/">
+<span class="md-ellipsis">
+    
+  
+    Rialto-OCDM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rmf-tools.md">
+<span class="md-ellipsis">
+    
+  
+    RMF_Tools
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rtremote/">
+<span class="md-ellipsis">
+    
+  
+    rtRemote
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sceneset/">
+<span class="md-ellipsis">
+    
+  
+    SceneSet
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sysint/">
+<span class="md-ellipsis">
+    
+  
+    Sysint
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sysmontools/">
+<span class="md-ellipsis">
+    
+  
+    sys_mon_tools
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderClientlibraries/">
+<span class="md-ellipsis">
+    
+  
+    ThunderClientLibraries
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderPluginActivator.md">
+<span class="md-ellipsis">
+    
+  
+    ThunderPluginActivator
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderui/">
+<span class="md-ellipsis">
+    
+  
+    ThunderUI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../webconfigframework/">
+<span class="md-ellipsis">
+    
+  
+    WebconfigFramework
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../westeros/">
+<span class="md-ellipsis">
+    
+  
+    Westeros
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../widevine-rdk/">
+<span class="md-ellipsis">
+    
+  
+    Widevine-RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../xr-voice-sdk-product-overview/">
+<span class="md-ellipsis">
+    
+  
+    xr-voice-sdk – Product Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/video_profiles/">
+<span class="md-ellipsis">
+    
+  
+    Device Profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://wiki.rdkcentral.com/display/RDK/RDK7+Release+Notes">
+<span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Broadband
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Broadband
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/features/">
+<span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/tryout_rdkb/">
+<span class="md-ellipsis">
+    
+  
+    Try Out RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/profiles/">
+<span class="md-ellipsis">
+    
+  
+    Device Profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Core Components
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Components
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/rdkb_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_Oldprompt/">
+<span class="md-ellipsis">
+    
+  
+    PSM OldPrompt
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_GPT5/">
+<span class="md-ellipsis">
+    
+  
+    PSM GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_Claude/">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/WANMgr Rama.md">
+<span class="md-ellipsis">
+    
+  
+    WAN Mgr Rama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/WANMgr%20GPT5/">
+<span class="md-ellipsis">
+    
+  
+    WAN Mgr GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://wiki.rdkcentral.com/display/CMF/RDK-B+Code+Releases">
+<span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../preview-rdk/docs/getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../devices/docs/">
+<span class="md-ellipsis">
+    
+  
+    Devices
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tools/docs/TDK/">
+<span class="md-ellipsis">
+    
+  
+    TDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tools/docs/Automatics/">
+<span class="md-ellipsis">
+    
+  
+    Automatics
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Broadband
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Broadband
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/AdvancedSecurity/">
+<span class="md-ellipsis">
+    
+  
+    Advanced Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CableModemAgent/">
+<span class="md-ellipsis">
+    
+  
+    Cable Modem Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/LMLite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LM Lite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CCSPPandM/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PandM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CCSPPSM/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CellularManager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CellularModemManager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Modem Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CommonLibrary/">
+<span class="md-ellipsis">
+    
+  
+    Common Library
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/ComponentRegistry/">
+<span class="md-ellipsis">
+    
+  
+    Component Registry
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CoreNetLibrary/">
+<span class="md-ellipsis">
+    
+  
+    Core Net Library
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/DataModelCLI/">
+<span class="md-ellipsis">
+    
+  
+    Data Model CLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/EthernetAgent/">
+<span class="md-ellipsis">
+    
+  
+    Ethernet Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/GPONManager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/GwProvisioningApplication/">
+<span class="md-ellipsis">
+    
+  
+    GW Provisioning Application
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Harvester/">
+<span class="md-ellipsis">
+    
+  
+    Harvester
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/HomeSecurity/">
+<span class="md-ellipsis">
+    
+  
+    Home Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Hotspot/">
+<span class="md-ellipsis">
+    
+  
+    Hotspot
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MTAAgent/">
+<span class="md-ellipsis">
+    
+  
+    Media Terminal Adapter Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MiscellaneousBroadband/">
+<span class="md-ellipsis">
+    
+  
+    Miscellaneous Broadband
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MoCAAgent/">
+<span class="md-ellipsis">
+    
+  
+    MoCA Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/NotifyComponent/">
+<span class="md-ellipsis">
+    
+  
+    Notify Component
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/OneWifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/OpenVirtualSwitchAgent/">
+<span class="md-ellipsis">
+    
+  
+    Open Virtual Switch Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/PowerManager/">
+<span class="md-ellipsis">
+    
+  
+    Power Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/PPPManager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/RBus/">
+<span class="md-ellipsis">
+    
+  
+    RBus
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/RDKLogger/">
+<span class="md-ellipsis">
+    
+  
+    RDK Logger
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/SNMPProtocolAgent/">
+<span class="md-ellipsis">
+    
+  
+    SNMP Protocol Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TelcoVoiceManager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TestAndDiagnostic/">
+<span class="md-ellipsis">
+    
+  
+    Test and Diagnostic
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TR069ProtocolAgent/">
+<span class="md-ellipsis">
+    
+  
+    TR-069 Protocol Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/VLANManager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/WANManager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/WebUI/">
+<span class="md-ellipsis">
+    
+  
+    WebUI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/XDNS/">
+<span class="md-ellipsis">
+    
+  
+    XDNS
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Device Management
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Device Management
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/XConf/">
+<span class="md-ellipsis">
+    
+  
+    XConf
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/Telemetry/">
+<span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/Webpa/">
+<span class="md-ellipsis">
+    
+  
+    Web PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/TR369/">
+<span class="md-ellipsis">
+    
+  
+    TR 369
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/LogUpload/">
+<span class="md-ellipsis">
+    
+  
+    Log Upload
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Comparison
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Comparison
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../doc_template_orig_rama.md">
+<span class="md-ellipsis">
+    
+  
+    Template_Rama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Backup
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1" id="__nav_9_2_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    26Sep
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    26Sep
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1_1" id="__nav_9_2_1_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Claude
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_1_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_1_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Claude
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/pnm_claude/">
+<span class="md-ellipsis">
+    
+  
+    PNM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_claude/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/wanmgr_claude/">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_claude/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/cl_claude/">
+<span class="md-ellipsis">
+    
+  
+    CL_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/lmlite_claude/">
+<span class="md-ellipsis">
+    
+  
+    LMLite_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/psm_claude/">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1_2" id="__nav_9_2_1_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    GPT5
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_1_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    GPT5
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/pnm_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    PNM_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/wanmgr_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/cl_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    CL_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/lmlite_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    LMLite_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/psm_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    PSM_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2" id="__nav_9_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    30Sep
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    30Sep
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../doc_template_mod_2609.md">
+<span class="md-ellipsis">
+    
+  
+    Template_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2_2" id="__nav_9_2_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Claude
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Claude
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/WANMgr_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/LMLite_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    LMLite_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/PSM_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/RBUS_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    RBUS_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2_3" id="__nav_9_2_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    GPT5
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_3_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_2_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    GPT5
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/WANMgr_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/LMLite_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    LMLite_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/PSM_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    PSM_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/RBUS_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    RBUS_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_3" id="__nav_9_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct10
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct10
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_4" id="__nav_9_2_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct21
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_4_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct21
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_5" id="__nav_9_2_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct22
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_5_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct22
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/doc_template_22/">
+<span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/lmlite/">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_6" id="__nav_9_2_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct27
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_6_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct27
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/doc_template_22/">
+<span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_7" id="__nav_9_2_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct28
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct28
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8" id="__nav_9_2_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Chunked
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Chunked
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_1" id="__nav_9_2_8_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_1_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    CCSP PNM
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_2" id="__nav_9_2_8_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    WAN Manager
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_3" id="__nav_9_2_8_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_3_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    LMLite
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_4" id="__nav_9_2_8_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_4_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Utopia
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_9" id="__nav_9_2_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Dec02
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_9_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Dec02
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/tnd/">
+<span class="md-ellipsis">
+    
+  
+    TestnDiagnostics
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/ccspcr/">
+<span class="md-ellipsis">
+    
+  
+    CcspCR
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/faq/">
+<span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_3" id="__nav_9_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct29
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct29
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct31
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct31
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_5" id="__nav_9_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Nov04
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Nov04
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspcommonlibrary/">
+<span class="md-ellipsis">
+    
+  
+    CCSP Common Lib
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspdmcli/">
+<span class="md-ellipsis">
+    
+  
+    CCSP DMCLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsptr69pa/">
+<span class="md-ellipsis">
+    
+  
+    CCSP TR69PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspwifiagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP WiFiAgent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gwprovapp/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gwprovapp_epon/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp EPON
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/pppmanager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/telcovoicemanager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_6" id="__nav_9_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Nov05
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Nov05
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/rdkb_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspcommonlibrary/">
+<span class="md-ellipsis">
+    
+  
+    CCSP Common Lib
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspdmcli/">
+<span class="md-ellipsis">
+    
+  
+    CCSP DMCLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsptr69pa/">
+<span class="md-ellipsis">
+    
+  
+    CCSP TR69PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspwifiagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP WiFiAgent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gwprovapp/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gwprovapp_epon/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp EPON
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/pppmanager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/telcovoicemanager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7" id="__nav_9_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Kavia
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Kavia
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7_2" id="__nav_9_7_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_7_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    LMLite
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_kavia_freeflow.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia Freeflow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_kavia_template.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia with Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_copilot_template.md">
+<span class="md-ellipsis">
+    
+  
+    Copilot with Template
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7_3" id="__nav_9_7_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    WanManager
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_7_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    WanManager
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_kavia_freeflow.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia Freeflow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_kavia_template.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia with Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_copilot_template.md">
+<span class="md-ellipsis">
+    
+  
+    Copilot with Template
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#design">
+<span class="md-ellipsis">
+      
+        Design
+      
+    </span>
+</a>
+<nav aria-label="Design" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#threading-model">
+<span class="md-ellipsis">
+      
+        Threading Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites-and-dependencies">
+<span class="md-ellipsis">
+      
+        Prerequisites and Dependencies
+      
+    </span>
+</a>
+<nav aria-label="Prerequisites and Dependencies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#platform-and-integration-requirements">
+<span class="md-ellipsis">
+      
+        Platform and Integration Requirements
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-state-flow">
+<span class="md-ellipsis">
+      
+        Component State Flow
+      
+    </span>
+</a>
+<nav aria-label="Component State Flow" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-to-active-state">
+<span class="md-ellipsis">
+      
+        Initialization to Active State
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-state-changes">
+<span class="md-ellipsis">
+      
+        Runtime State Changes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#call-flows">
+<span class="md-ellipsis">
+      
+        Call Flows
+      
+    </span>
+</a>
+<nav aria-label="Call Flows" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-call-flow">
+<span class="md-ellipsis">
+      
+        Initialization Call Flow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#request-processing-call-flow">
+<span class="md-ellipsis">
+      
+        Request Processing Call Flow
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#internal-modules">
+<span class="md-ellipsis">
+      
+        Internal Modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-interactions">
+<span class="md-ellipsis">
+      
+        Component Interactions
+      
+    </span>
+</a>
+<nav aria-label="Component Interactions" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#interaction-matrix">
+<span class="md-ellipsis">
+      
+        Interaction Matrix
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#events-published">
+<span class="md-ellipsis">
+      
+        Events Published
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ipc-flow-patterns">
+<span class="md-ellipsis">
+      
+        IPC Flow Patterns
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#implementation-details">
+<span class="md-ellipsis">
+      
+        Implementation Details
+      
+    </span>
+</a>
+<nav aria-label="Implementation Details" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#major-hal-apis-integration">
+<span class="md-ellipsis">
+      
+        Major HAL APIs Integration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-implementation-logic">
+<span class="md-ellipsis">
+      
+        Key Implementation Logic
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration">
+<span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+</a>
+<nav aria-label="Configuration" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-configuration-files">
+<span class="md-ellipsis">
+      
+        Key Configuration Files
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-configuration-parameters">
+<span class="md-ellipsis">
+      
+        Key Configuration Parameters
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-configuration">
+<span class="md-ellipsis">
+      
+        Runtime Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-persistence">
+<span class="md-ellipsis">
+      
+        Configuration Persistence
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<a class="md-content__button md-icon" href="https://github.com/rdkcentral/edit/master/docs/docu/RDKV-Documentations/rdk-control-manager.md" rel="edit" title="Edit this page">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+</a>
+<h1 id="control-manager">Control Manager</h1>
+<p>Control Manager (<code>controlMgr</code>) is an RDK middleware daemon that manages all remote control devices connected to the set-top box. It operates as the central point for remote control pairing, key event distribution, voice session management, IR code handling, and controller firmware updates. The daemon exposes its services to the rest of the platform through an IPC bus under the namespace <code>Ctrlm</code>, and integrates with WPEFramework/Thunder for platform plugin access.</p>
+<p>Control Manager abstracts multiple wireless network transports — RF4CE and BLE — behind a uniform network object model. Each transport is managed by a distinct network object that communicates with a platform-specific HAL loaded at runtime. The daemon provides the application layer and other middleware components with a single, consistent IPC surface for all remote control operations, regardless of the underlying radio technology.</p>
+<p>At the device product level, Control Manager enables the user experience around remote controls: it drives the pairing flow between the set-top box and physical remotes, forwards key presses to the system, manages voice interaction sessions initiated from the remote, and handles over-the-air firmware delivery to paired controllers. It also maintains a persistent database of controller state and exposes telemetry metrics for platform diagnostics.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    subgraph Apps["Apps &amp; Runtimes"]
+        RDKUI["UI"]
+        FBApps["Firebolt Apps"]
+        WPE_RT["WPE Runtime"]
+    end
+
+    subgraph RDKMW["RDK Core Middleware"]
+        AM["App Manager"]
+        Thunder["WPEFramework (Thunder)"]
+        CtrlM["Control Manager\n(controlMgr)"]
+        VoiceSDK["Voice SDK\n(xr-voice-sdk)"]
+        IRDB["IR Database"]
+    end
+
+    subgraph VL["Vendor Layer"]
+        RF4CE_HAL["RF4CE HAL\n(ctrlm_hal_rf4ce)"]
+        BLE_HAL["BLE HAL\n(BTMgr)"]
+    end
+
+    Apps --&gt;|Firebolt APIs| Thunder
+    Thunder --&gt;|Plugin API| CtrlM
+    CtrlM --&gt;|HAL APIs| RF4CE_HAL
+    CtrlM --&gt;|HAL APIs| BLE_HAL
+    CtrlM --&gt;|Voice sessions| VoiceSDK
+    CtrlM --&gt;|IR code lookup| IRDB</code></pre>
+<p><strong>Key Features &amp; Responsibilities:</strong></p>
+<ul>
+<li><strong>Multi-network remote control management</strong>: Manages simultaneous RF4CE and BLE remote control networks through a network-type-agnostic object model. Each network is assigned a numeric identifier and handled by a distinct network object backed by a platform HAL.</li>
+<li><strong>Remote pairing and validation</strong>: Implements all supported pairing modes — line-of-sight, autobind, binding button, screen bind, and one-touch autobind — including a multi-attempt validation flow with configurable timeouts and maximum attempt limits.</li>
+<li><strong>Key event distribution</strong>: Receives key events from paired controllers and forwards them through transport-specific input handling; the RF4CE implementation injects Linux input events through <code>uinput</code>. Control Manager also distributes ghost codes and function key events over the IPC bus.</li>
+<li><strong>Voice session lifecycle management</strong>: Manages voice streaming sessions initiated from RF4CE or BLE remotes, interfacing with the voice SDK for push-to-talk and far-field voice modes.</li>
+<li><strong>Controller firmware update</strong>: Orchestrates over-the-air firmware updates for paired controllers, including background download, load scheduling, and update status reporting.</li>
+<li><strong>IR database and code management</strong>: Maintains and queries an IR code database. Supports automatic IR code lookup using EDID, InfoFrame, and CEC data, and programs IR codes into BLE remotes.</li>
+<li><strong>Persistent state storage</strong>: Uses an SQLite database (<code>/opt/ctrlm.sql</code>) to persist controller bindings, battery state, IR remote usage, pairing metrics, voice settings, and other controller attributes across reboots.</li>
+<li><strong>RFC-based startup configuration</strong>: Reads TR-181 RFC parameters for subsystem-specific settings during startup, allowing platform-level configuration of telemetry, voice, RF4CE, and BLE subsystems.</li>
+<li><strong>Power state coordination</strong>: Monitors power state transitions through a Thunder PowerManager plugin abstraction and applies appropriate behavior changes (for example, enabling networked standby when allowed).</li>
+<li><strong>Telemetry reporting</strong>: Collects and reports operational metrics covering global state, RF4CE, BLE, IP, and voice subsystems on a configurable interval using Telemetry 2.0.</li>
+<li><strong>Crash recovery</strong>: Maintains a crash counter and backs up the SQLite database and HAL NVM. On recovery threshold breach, restores from backup or performs a factory reset.</li>
+</ul>
+<hr/>
+<h2 id="design">Design</h2>
+<p>Control Manager is structured as a single long-running daemon process (<code>controlMgr</code>) with a GLib event loop on the process thread and a separate <code>Ctrlm Main</code> worker that serializes many network and global state transitions through a <code>GAsyncQueue</code>. Dedicated subsystem threads and Voice SDK callbacks also manage subsystem state, so not every internal mutation passes through the main queue.</p>
+<p>Northbound IPC is handled by the IPC bus layer. Many call handlers enqueue typed messages for the <code>ctrlm_main</code> worker and, when a synchronous response is required, wait on a semaphore; subsystem-specific handlers may instead execute directly against their thread-safe subsystem APIs. Events are broadcast through the IPC wrapper as state changes occur.</p>
+<p>The southbound interface toward radio hardware is a dynamically loaded HAL plugin model. The RF4CE HAL shared library is loaded at startup via <code>dlopen</code>. When present, it enables the RF4CE network at runtime. The BLE network delegates to the BTMgr library. Both HAL paths present a uniform <code>ctrlm_obj_network_t</code> interface to the core so that network-type-specific behavior is encapsulated in the network object subclasses.</p>
+<p>Persistence is backed by SQLite. Reads execute synchronously in the caller, while writes and maintenance requests are queued to the dedicated database thread (<code>Ctrlm Database</code>). Deep-sleep power transitions close and reopen the database; backups to <code>/opt/ctrlm.back</code> are refreshed after successful initialization.</p>
+<p>The voice subsystem integrates with callbacks from the dedicated Voice SDK thread. These callbacks update voice-session state and publish lifecycle IPC events directly, while selected follow-up operations are posted to the <code>Ctrlm Main</code> queue.</p>
+<pre class="mermaid"><code>graph TD
+    subgraph CtrlMDaemon["controlMgr Daemon"]
+        IARM_IN["IPC Bus Calls\nctrlm_main_iarm / ctrlm_rcu_iarm"]
+        MQ["Main Thread\nGAsyncQueue"]
+        NM["Network Manager\nctrlm_obj_network_t"]
+        VM["Voice Manager\nctrlm_voice_t"]
+        VAL["Pairing / Validation\nctrlm_validation"]
+        RCP_IPC["Thunder IPC Adapter\nctrlm_rcp_ipc_iarm_thunder_t"]
+        VSDK["Voice SDK Thread\nxr-voice-sdk"]
+        IRC["IR Controller Thread\nctrlm_ir_controller_t"]
+        DU["Device Update Thread\nctrlm_device_update"]
+        DB["Database Thread\nSQLite /opt/ctrlm.sql"]
+        IARM_OUT["IPC Bus Events\nBroadcastEvent"]
+    end
+
+    subgraph ThunderPlugins["WPEFramework / Thunder"]
+        TH_DEV["DeviceInfo"]
+        TH_SYS["System"]
+        TH_PWR["PowerManager"]
+        TH_SAP["SystemAudioPlayer"]
+    end
+
+    subgraph HALPlatform["HAL / Platform"]
+        RF4CE_HAL["RF4CE HAL\ndlopen"]
+        BLE_HAL["BLE HAL\nBTMgr"]
+    end
+
+    IARM_IN --&gt;|enqueue| MQ
+    MQ --&gt; NM
+    MQ --&gt; VM
+    MQ --&gt; VAL
+    MQ --&gt; RCP_IPC
+    NM --&gt; DB
+    DU --&gt; DB
+    NM --&gt; RF4CE_HAL
+    NM --&gt; BLE_HAL
+    VM --&gt; VSDK
+    IRC --&gt; MQ
+    VSDK --&gt; IARM_OUT
+    NM --&gt; IARM_OUT
+    RCP_IPC --&gt; TH_DEV
+    RCP_IPC --&gt; TH_SYS
+    RCP_IPC --&gt; TH_PWR
+    RCP_IPC --&gt; TH_SAP</code></pre>
+<h4 id="threading-model">Threading Model</h4>
+<ul>
+<li><strong>Threading Architecture</strong>: Multi-threaded, with a GLib event loop on the process thread and a <code>Ctrlm Main</code> queue worker that serializes most network and global transitions.</li>
+<li><strong>Main Worker</strong> (<code>Ctrlm Main</code>): Processes inbound <code>GAsyncQueue</code> messages, performs queued global/network state transitions, dispatches IPC call responses, and fires IPC broadcast events.</li>
+<li><strong>Worker Threads</strong>:</li>
+<li><em>Ctrlm Database</em>: Executes queued SQLite writes and maintenance operations asynchronously relative to the callers; reads execute synchronously in the calling thread. Receives queued work via its own <code>GAsyncQueue</code>.</li>
+<li><em>Ctrlm Device Update</em>: Manages the controller firmware download and load scheduling flow.</li>
+<li><em>Voice SDK</em>: Runs the voice SDK event loop and audio processing pipeline. Publishes lifecycle IPC events directly from callbacks and posts selected follow-up operations to the main thread.</li>
+<li><em>IR Controller</em>: Monitors input device events for IR remote key input and forwards them to the main thread.</li>
+<li><em>RF4CE</em> / <em>BLE</em>: Network-specific threads created by the HAL or network object during initialization.</li>
+<li><strong>Synchronization</strong>: Semaphores (<code>sem_t</code>) are used for synchronous IPC call patterns where the calling bus thread must wait for the main thread to process the operation and produce a result. The <code>GAsyncQueue</code> is the primary thread-safe producer–consumer mechanism between threads.</li>
+<li><strong>Async / Event Dispatch</strong>: IPC bus events are broadcast directly from the main thread after state is updated. Voice SDK callbacks update voice-session state and publish lifecycle IPC events directly from the callback thread, posting only selected follow-up operations to the main thread queue.</li>
+</ul>
+<h3 id="prerequisites-and-dependencies">Prerequisites and Dependencies</h3>
+<h4 id="platform-and-integration-requirements">Platform and Integration Requirements</h4>
+<ul>
+<li><strong>Build Dependencies</strong>: <code>xr-voice-sdk</code>, <code>sqlite3</code>, <code>curl</code>, <code>glib-2.0</code>, <code>gio-2.0</code>, <code>dbus-1</code>, <code>jansson</code>, <code>nopoll</code>, <code>openssl</code>, <code>libarchive</code>, <code>rfcapi</code>, <code>secure_wrapper</code>, <code>libevdev</code>, <code>systemd</code>, <code>uuid</code>. Optional: <code>BTMgr</code> (BLE), <code>WPEFrameworkCore</code>/<code>WPEFrameworkPlugins</code> (Thunder), <code>telemetry_msgsender</code> (Telemetry 2.0), <code>breakpadwrapper</code> (crash dumps), <code>RdkCertSelector</code> (auth).</li>
+<li><strong>Plugin Dependencies</strong>: With <code>THUNDER</code> enabled, the <code>DeviceInfo</code> plugin supplies the device type and the <code>System</code> plugin supplies the device MAC address. The <code>AuthService</code> plugin supplies device ID, account ID, and partner ID. The <code>PowerManager</code> plugin provides power state coordination.</li>
+<li><strong>HAL</strong>: The RF4CE HAL shared library is loaded at runtime via <code>dlopen</code>, enabling the RF4CE network when present. BLE support is provided by the <code>BTMgr</code> shared library. Device Settings APIs (<code>dsDisplay</code>, <code>dsRpc</code>) are used for display-related queries at initialization.</li>
+<li><strong>IPC Bus</strong>: Registers on the <code>Ctrlm</code> IPC bus namespace and requires the IPC bus daemon to be active before initialization.</li>
+<li><strong>Systemd Services</strong>: Signals readiness to systemd with <code>sd_notify(0, "READY=1")</code> after successful initialization. Relies on the IPC bus daemon being started before <code>controlMgr</code>.</li>
+<li><strong>Configuration Files</strong>: Build-time defaults are generated from <code>ctrlm_config.json</code> and compiled into <code>ctrlm_config_default.h</code>. At runtime, <code>ctrlm_load_config()</code> applies <code>/etc/vendor/input/ctrlm_config.json</code> and, on non-production builds, <code>/opt/ctrlm_config.json</code> overrides.</li>
+<li><strong>Startup Order</strong>: Must start after the IPC bus daemon and, when Thunder is enabled, after WPEFramework is reachable.</li>
+</ul>
+<hr/>
+<h3 id="component-state-flow">Component State Flow</h3>
+<h4 id="initialization-to-active-state">Initialization to Active State</h4>
+<p>Control Manager first connects to IARM, creates the GLib loop and core subsystem objects, loads runtime overrides, creates networks (RF4CE directly and BLE/vendor networks via <code>ctrlm_vendor_network_factory()</code>), and initializes recovery, the database, validation, RCU, and device update. It then starts the queue-processing <code>Ctrlm Main</code> thread, initializes network HALs and IR/voice integration, and enqueues startup actions that register IPC handlers, notify systemd, fetch RFC attributes, and start the networks.</p>
+<p>The component transitions through the following states during its lifecycle: <strong>Initializing</strong> (IPC bus connect, GLib loop creation, config load, DB open) → <strong>NetworkInit</strong> (HAL load, network object creation, per-network HAL init) → <strong>Registering</strong> (IPC bus call handler registration) → <strong>Active</strong> (handling IPC bus calls and events, managing controllers) → <strong>Shutdown</strong> (network teardown, queued DB work drain and close, IPC bus disconnect).</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant System as systemd
+    participant Main as controlMgr (main)
+    participant IPC as IPC Bus
+    participant DB as Database Thread
+    participant NW as Network Objects
+    participant Thunder as WPEFramework
+
+    System-&gt;&gt;Main: execve / service start
+    Main-&gt;&gt;IPC: ctrlm_iarm_init() - connect to bus
+    IPC--&gt;&gt;Main: Connected
+
+    Main-&gt;&gt;Main: Create GLib loop, load RF4CE HAL, initialize core objects
+    Main-&gt;&gt;Main: ctrlm_load_config() - apply OEM/local overrides
+    Main-&gt;&gt;NW: ctrlm_networks_pre_init() - create RF4CE and vendor networks
+    Main-&gt;&gt;DB: ctrlm_db_init() - open SQLite database
+    DB--&gt;&gt;Main: DB ready
+    Main-&gt;&gt;Main: Init validation, RCU, device update; spawn Ctrlm Main queue thread
+    Main-&gt;&gt;NW: ctrlm_networks_init() - initialize HALs
+
+    Main-&gt;&gt;Main: Initialize IR controller
+    Main-&gt;&gt;Thunder: Initialize Thunder-facing adapters
+    Main-&gt;&gt;Main: Configure voice subsystem
+    Main-&gt;&gt;Main: Enqueue startup actions
+    Main-&gt;&gt;IPC: ctrlm_main_iarm_init() - register IPC call handlers
+    IPC--&gt;&gt;Main: Handlers registered
+    Main-&gt;&gt;System: sd_notify READY=1
+    Main-&gt;&gt;Main: Fetch RFC attributes and start networks
+
+    loop Runtime
+        IPC-&gt;&gt;Main: IPC call dispatch (enqueue msg)
+        NW-&gt;&gt;Main: HAL event (enqueue msg)
+        Main-&gt;&gt;IPC: BroadcastEvent (key press, binding, voice, etc.)
+    end
+
+    System-&gt;&gt;Main: SIGTERM
+    Main-&gt;&gt;NW: ctrlm_networks_terminate()
+    Main-&gt;&gt;DB: ctrlm_db_terminate() - drain queued work and close
+    Main-&gt;&gt;IPC: ctrlm_iarm_terminate()
+    Main--&gt;&gt;System: exit</code></pre>
+<h4 id="runtime-state-changes">Runtime State Changes</h4>
+<p><strong>State Change Triggers:</strong></p>
+<ul>
+<li>A power state transition received from the PowerManager plugin causes Control Manager to update <code>g_ctrlm.power_state</code>, notify the voice subsystem, and adjust networked standby behavior if supported by the platform.</li>
+<li>A pairing mode activation (binding button press, line-of-sight signal, screen bind, or autobind) starts a timed pairing window. On window expiry, the pairing window closes and the appropriate IPC bus event is broadcast.</li>
+<li>A controller unbind operation (received through <code>Main_Unpair</code> or <code>Main_FactoryReset</code>, or initiated internally) removes the controller's persistent database entry and network record and publishes updated RCU status.</li>
+<li>RFC attribute fetch completion triggers registered listeners in the RF4CE, BLE, voice, and global subsystems so they can apply updated runtime configuration values.</li>
+</ul>
+<p><strong>Context Switching Scenarios:</strong></p>
+<ul>
+<li>On networked standby entry, the daemon adjusts which network operations remain active while in standby to support wake-with-voice scenarios.</li>
+<li>When the RFC fetch completes after startup, the daemon applies the updated configuration values over the in-use defaults.</li>
+<li>When the crash count reaches <code>crash_recovery_threshold</code>, the daemon attempts to restore its backups before normal initialization. If recovery continues to fail and the count reaches twice the threshold with invalid HAL NVM or Control Manager DB state, it resets that invalid state.</li>
+</ul>
+<hr/>
+<h3 id="call-flows">Call Flows</h3>
+<h4 id="initialization-call-flow">Initialization Call Flow</h4>
+<pre class="mermaid"><code>sequenceDiagram
+    participant OS as systemd
+    participant CtrlM as controlMgr
+    participant Config as ctrlm_config.json
+    participant NW as Network HAL
+    participant DB as SQLite Database
+    participant IPC as IPC Bus
+
+    OS-&gt;&gt;CtrlM: Start process
+    CtrlM-&gt;&gt;IPC: ctrlm_iarm_init()
+    IPC--&gt;&gt;CtrlM: Connected
+    CtrlM-&gt;&gt;Config: ctrlm_load_config()
+    Config--&gt;&gt;CtrlM: JSON config loaded
+    CtrlM-&gt;&gt;NW: ctrlm_networks_pre_init() - create RF4CE and vendor networks
+    NW--&gt;&gt;CtrlM: Networks created
+    CtrlM-&gt;&gt;DB: ctrlm_db_init(g_ctrlm.db_path.c_str())
+    DB--&gt;&gt;CtrlM: Database ready
+    CtrlM-&gt;&gt;IPC: Register call handlers (Main_*, Rcu_*, Voice_*)
+    IPC--&gt;&gt;CtrlM: Registered
+    CtrlM-&gt;&gt;OS: sd_notify READY=1</code></pre>
+<h4 id="request-processing-call-flow">Request Processing Call Flow</h4>
+<p>A caller on the IPC bus invokes a named call (for example, <code>Main_StartPairing</code>). The IPC call handler validates the API revision and input parameters, allocates a message struct on the heap, and pushes it to the main thread queue. The main thread dequeues the message, dispatches to the appropriate handler function which modifies state and broadcasts any resulting IPC events, and then signals the semaphore embedded in the message struct. The calling thread — which was sleeping on <code>sem_wait</code> — wakes up, reads the result fields populated by the main thread, and returns <code>IARM_RESULT_SUCCESS</code> to the IPC bus framework.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client as IPC Bus Client
+    participant IPCBus as IPC Bus
+    participant Handler as IPC Call Handler
+    participant Queue as GAsyncQueue
+    participant MainThread as Main Thread
+    participant NW as Network Object
+
+    Client-&gt;&gt;IPCBus: IPC call Main_StartPairing(params)
+    IPCBus-&gt;&gt;Handler: ctrlm_rcp_ipc_iarm_thunder_t::start_pairing()
+    Handler-&gt;&gt;Handler: Validate API revision and parameters
+    Handler-&gt;&gt;Queue: Enqueue ctrlm_main_queue_msg_start_pairing_t
+    Handler-&gt;&gt;Handler: sem_wait(semaphore)
+    Queue-&gt;&gt;MainThread: Dequeue message
+    MainThread-&gt;&gt;NW: Open pairing window on all networks
+    NW--&gt;&gt;MainThread: Result
+    MainThread-&gt;&gt;IPCBus: BroadcastEvent CTRLM_RCU_IARM_EVENT_RCU_STATUS (RF4CE pairing state)
+    MainThread-&gt;&gt;Handler: sem_post(semaphore)
+    Handler--&gt;&gt;IPCBus: IARM_RESULT_SUCCESS
+    IPCBus--&gt;&gt;Client: Response with result</code></pre>
+<hr/>
+<h2 id="internal-modules">Internal Modules</h2>
+<table>
+<thead>
+<tr>
+<th>Module / Class</th>
+<th>Description</th>
+<th>Key Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctrlm_global_t</code></td>
+<td>Core process state struct holding the network map, voice-session pointer, power state, pairing-window state, and subsystem handles. Most runtime transitions are serialized by the <code>Ctrlm Main</code> worker, with selected GLib and subsystem callbacks running in other contexts.</td>
+<td><code>ctrlm_main.cpp</code>, <code>ctrlm.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_obj_network_t</code></td>
+<td>Abstract base class for all network transports. Subclassed by RF4CE and BLE network implementations. Owns the collection of bound controller objects for its transport.</td>
+<td><code>ctrlm_network.cpp</code>, <code>ctrlm_network.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_obj_controller_t</code></td>
+<td>Abstract base class for a paired remote controller. Holds identity, version, battery, IR database, and last-key state. Serializes itself to/from the SQLite database.</td>
+<td><code>ctrlm_controller.cpp</code>, <code>ctrlm_controller.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_voice_t</code></td>
+<td>Manages the voice session lifecycle. Interfaces with the voice SDK for audio routing, session begin/end, stream control, and keyword verification. Dispatches JSON-payload IPC events for each session phase.</td>
+<td><code>ctrlm_voice_obj.cpp</code>, <code>ctrlm_voice_obj.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_ir_controller_t</code></td>
+<td>Class managing IR input device events from the local input subsystem. Runs in a dedicated thread and forwards key events to the main thread.</td>
+<td><code>ctrlm_ir_controller.cpp</code>, <code>ctrlm_ir_controller.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_database</code></td>
+<td>SQLite-backed persistence layer. Provides typed read/write functions for all persisted attributes. Runs on a dedicated database thread.</td>
+<td><code>ctrlm_database.cpp</code>, <code>ctrlm_database.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_rfc_t</code></td>
+<td>Class that fetches RFC (Remote Feature Control) attribute values from TR-181 parameters via the <code>rfcapi</code> library. Notifies registered listeners on fetch completion or attribute change.</td>
+<td><code>ctrlm_rfc.cpp</code>, <code>ctrlm_rfc.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_telemetry_t</code></td>
+<td>Class that collects telemetry events and fires periodic reports to the Telemetry 2.0 infrastructure via <code>telemetry_msgsender</code>. Covers global, RF4CE, BLE, IP, and voice report categories.</td>
+<td><code>ctrlm_telemetry.cpp</code>, <code>ctrlm_telemetry.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_validation</code></td>
+<td>Implements the controller pairing validation state machine. Manages validation timeouts, key sequence checking, and binding-type-specific flows.</td>
+<td><code>ctrlm_validation.cpp</code>, <code>ctrlm_validation.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_recovery</code></td>
+<td>Manages crash detection, backup creation (<code>/opt/ctrlm.back</code>, <code>/opt/hal_nvm.back</code>), and recovery type selection (restore from backup vs. factory reset).</td>
+<td><code>ctrlm_recovery.cpp</code>, <code>ctrlm_recovery.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_device_update</code></td>
+<td>Processes controller firmware archives supplied by the update service or local filesystem, selects compatible images, and coordinates controller download and load phases.</td>
+<td><code>ctrlm_device_update.cpp</code>, <code>ctrlm_device_update.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_rcp_ipc_iarm_thunder_t</code></td>
+<td>IPC adapter that registers the Thunder-facing IPC calls (<code>Main_StartPairing</code>, <code>Main_FindMyRemote</code>, etc.) and publishes RCU status and validation events as JSON-formatted IPC events consumable by Thunder plugins.</td>
+<td><code>ctrlm_rcp_ipc_iarm_thunder.cpp</code>, <code>ctrlm_rcp_ipc_iarm_thunder.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_thunder_plugin_t</code></td>
+<td>Base class for all WPEFramework plugin adapters used within Control Manager. Handles plugin activation polling, state change callbacks, and JSON-RPC call dispatch toward Thunder.</td>
+<td><code>ctrlm_thunder_plugin.cpp</code>, <code>ctrlm_thunder_plugin.h</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_powermanager_t</code></td>
+<td>Abstract class for power state queries. Concrete implementation is created at runtime by <code>ctrlm_powermanager_factory</code> based on platform capability.</td>
+<td><code>ctrlm_powermanager.h</code>, <code>ctrlm_powermanager_factory.cpp</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_auth_t</code></td>
+<td>Abstract base for the authentication service client. Provides device ID, account ID, partner ID, and SAT token retrieval. Enabled conditionally via <code>AUTH_ENABLED</code> build option.</td>
+<td><code>ctrlm_auth.cpp</code>, <code>ctrlm_auth.h</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="component-interactions">Component Interactions</h2>
+<h3 id="interaction-matrix">Interaction Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Target Component / Layer</th>
+<th>Interaction Purpose</th>
+<th>Key APIs / Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plugins</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>DeviceInfo</code></td>
+<td>Retrieve the device type used to initialize device-specific behavior and IRDB mode</td>
+<td><code>ctrlm_thunder_plugin_device_info_t</code></td>
+</tr>
+<tr>
+<td><code>System</code></td>
+<td>Retrieve the device MAC address and monitor firmware-update state changes</td>
+<td><code>ctrlm_thunder_plugin_system_t</code></td>
+</tr>
+<tr>
+<td><code>PowerManager</code></td>
+<td>Query current power state and receive power state change events</td>
+<td><code>ctrlm_thunder_plugin_powermanager_t</code>, <code>ctrlm_thunder_powermanager.cpp</code></td>
+</tr>
+<tr>
+<td><code>SystemAudioPlayer</code></td>
+<td>Play the wake-word feedback beep before audio ducking when supported and enabled</td>
+<td><code>ctrlm_thunder_plugin_system_audio_player_t</code></td>
+</tr>
+<tr>
+<td><strong>Device Services /HAL</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RF4CE HAL</td>
+<td>Wireless RF4CE radio control: discovery, binding, key event receive (delivered to the system via <code>uinput</code>), firmware delivery</td>
+<td><code>ctrlm_hal_rf4ce_main_t</code> (loaded via <code>dlopen</code>), <code>ctrlm_hal_rf4ce.h</code></td>
+</tr>
+<tr>
+<td>BLE HAL</td>
+<td>BLE remote control management via BTMgr library</td>
+<td><code>ctrlm_hal_ble.h</code>, <code>BTMgr</code> library</td>
+</tr>
+<tr>
+<td>Device Settings (Display)</td>
+<td>Display-related queries used during initialization</td>
+<td><code>dsDisplay.h</code>, <code>dsRpc.h</code></td>
+</tr>
+<tr>
+<td><strong>IPC Bus</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>IPC Bus (<code>Ctrlm</code> namespace)</td>
+<td>Exposes all remote control services; distributes key press, binding, voice, and firmware update events to system bus participants</td>
+<td><code>IARM_Bus_RegisterCall</code>, <code>IARM_Bus_BroadcastEvent</code></td>
+</tr>
+<tr>
+<td><strong>External Systems</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RFC / TR-181</td>
+<td>Runtime feature flag delivery for voice, RF4CE, BLE, telemetry, and global subsystem configuration</td>
+<td><code>rfcapi</code>, TR-181 parameters under <code>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.*</code></td>
+</tr>
+<tr>
+<td>Auth Service</td>
+<td>SAT token, device ID, account ID, and partner ID retrieval for voice session authorization</td>
+<td><code>ctrlm_auth_service_create()</code>, Thunder <code>AuthService</code> plugin via <code>ctrlm_thunder_plugin_authservice_t</code></td>
+</tr>
+<tr>
+<td>Voice Server</td>
+<td>Receives audio streams and returns voice recognition results</td>
+<td><code>xr-voice-sdk</code> (xrsr), HTTP and/or SDT transport endpoints</td>
+</tr>
+<tr>
+<td>Firmware Update Server</td>
+<td>Supplies local firmware archive paths via the <code>DeviceUpdate_UpdateAvail</code> IARM call</td>
+<td><code>xconf</code>-compatible update manager, delivered to <code>ctrlm_device_update</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-published">Events Published</h3>
+<table>
+<thead>
+<tr>
+<th>Event Name</th>
+<th>IPC Bus Topic</th>
+<th>Trigger Condition</th>
+<th>Subscriber Components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CTRLM_MAIN_IARM_EVENT_BINDING_BUTTON</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Front panel binding button state change</td>
+<td>UI, control service clients</td>
+</tr>
+<tr>
+<td><code>CTRLM_MAIN_IARM_EVENT_BINDING_LINE_OF_SIGHT</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Line-of-sight pairing signal received or window expired</td>
+<td>UI, control service clients</td>
+</tr>
+<tr>
+<td><code>CTRLM_MAIN_IARM_EVENT_AUTOBIND_LINE_OF_SIGHT</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Autobind line-of-sight signal received or window expired</td>
+<td>UI, control service clients</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_KEY_PRESS</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Key down, repeat, or up event received from any paired controller</td>
+<td>Input event consumers, app manager</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_FUNCTION</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>A setup-key function sequence executed on a controller</td>
+<td>Diagnostic clients</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_KEY_GHOST</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>A ghost key code received from a controller</td>
+<td>Input event consumers</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_RIB_ACCESS_CONTROLLER</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>A controller reads or writes a RIB attribute entry</td>
+<td>Diagnostic clients</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_BATTERY_MILESTONE</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Battery level crosses a low/critical threshold</td>
+<td>UI battery warning</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_REMOTE_REBOOT</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>A paired remote reboots</td>
+<td>Diagnostic clients</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_RCU_REVERSE_CMD_BEGIN/END</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Find My Remote audible/visual alarm starts or stops</td>
+<td>UI</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_CONTROL</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Control event received from a controller</td>
+<td>Input event consumers</td>
+</tr>
+<tr>
+<td><code>CTRLM_RCU_IARM_EVENT_RCU_STATUS</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Network or controller status changes, including pairing state, IR programming state, firmware/battery status, or unbind</td>
+<td>Thunder RCU plugin</td>
+</tr>
+<tr>
+<td><code>CTRLM_VOICE_IARM_EVENT_JSON_SESSION_BEGIN</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Voice session initiated</td>
+<td>Thunder Voice plugin</td>
+</tr>
+<tr>
+<td><code>CTRLM_VOICE_IARM_EVENT_JSON_STREAM_BEGIN</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Audio stream started within a voice session</td>
+<td>Thunder Voice plugin</td>
+</tr>
+<tr>
+<td><code>CTRLM_VOICE_IARM_EVENT_JSON_KEYWORD_VERIFICATION</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Wake word detected and verified</td>
+<td>Thunder Voice plugin</td>
+</tr>
+<tr>
+<td><code>CTRLM_VOICE_IARM_EVENT_JSON_SERVER_MESSAGE</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Message received from voice server</td>
+<td>Thunder Voice plugin</td>
+</tr>
+<tr>
+<td><code>CTRLM_VOICE_IARM_EVENT_JSON_STREAM_END</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Audio stream ended</td>
+<td>Thunder Voice plugin</td>
+</tr>
+<tr>
+<td><code>CTRLM_VOICE_IARM_EVENT_JSON_SESSION_END</code></td>
+<td><code>Ctrlm</code> bus</td>
+<td>Voice session ended</td>
+<td>Thunder Voice plugin</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ipc-flow-patterns">IPC Flow Patterns</h3>
+<p><strong>Primary Request / Response Flow:</strong></p>
+<p>Inbound IPC calls are received by registered handler functions. Network-oriented handlers such as <code>Main_StartPairing</code> marshal work to the <code>Ctrlm Main</code> queue and may wait synchronously for completion, while subsystem handlers such as voice status and configuration execute directly against their thread-safe APIs. Each handler returns either an IARM transport error or a response payload according to its API contract.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client as IPC Bus Client
+    participant IPCBus as IPC Bus
+    participant CtrlM as Control Manager (call handler)
+    participant Queue as GAsyncQueue
+    participant Main as Main Thread
+
+    Client-&gt;&gt;IPCBus: IPC call (e.g., Main_GetRcuStatus)
+    IPCBus-&gt;&gt;CtrlM: Dispatch to registered handler
+    CtrlM-&gt;&gt;CtrlM: Validate params and API revision
+    CtrlM-&gt;&gt;Queue: Enqueue message struct with embedded semaphore
+    CtrlM-&gt;&gt;CtrlM: sem_wait()
+    Queue-&gt;&gt;Main: Dequeue and process
+    Main-&gt;&gt;Main: Populate result fields in message struct
+    Main-&gt;&gt;CtrlM: sem_post()
+    CtrlM--&gt;&gt;IPCBus: IARM_RESULT_SUCCESS with result payload
+    IPCBus--&gt;&gt;Client: Response</code></pre>
+<p><strong>Event Notification Flow:</strong></p>
+<p>Hardware events from network-specific HAL threads are forwarded to the main thread as message structs via the GLib queue, which processes them and calls <code>IARM_Bus_BroadcastEvent</code> to distribute the event to all registered IPC bus subscribers. Voice SDK callbacks instead publish their lifecycle IPC events directly from the callback thread, posting only selected follow-up operations to the main queue.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant HAL as HAL Thread
+    participant Voice as Voice SDK Thread
+    participant Queue as GAsyncQueue
+    participant Main as Main Thread
+    participant IPCBus as IPC Bus
+    participant Sub1 as Subscriber (UI / App Manager)
+    participant Sub2 as Subscriber (Thunder Plugin)
+
+    HAL-&gt;&gt;Queue: Enqueue event message (key press, binding, etc.)
+    Queue-&gt;&gt;Main: Dequeue message
+    Main-&gt;&gt;Main: Update internal state
+    Main-&gt;&gt;IPCBus: IARM_Bus_BroadcastEvent(event_id, payload)
+    Voice-&gt;&gt;IPCBus: Publish lifecycle IPC event directly
+    IPCBus-&gt;&gt;Sub1: Event callback
+    IPCBus-&gt;&gt;Sub2: Event callback</code></pre>
+<hr/>
+<h2 id="implementation-details">Implementation Details</h2>
+<h3 id="major-hal-apis-integration">Major HAL APIs Integration</h3>
+<table>
+<thead>
+<tr>
+<th>HAL / DS API</th>
+<th>Purpose</th>
+<th>Implementation File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctrlm_hal_rf4ce_main_t</code> (function pointer)</td>
+<td>RF4CE HAL thread entry point loaded via <code>dlopen</code>. It receives initialization callbacks; the HAL confirms initialization asynchronously and supplies separate function pointers for subsequent operations.</td>
+<td><code>ctrlm_main.cpp</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_hal_rf4ce_asb_init_t</code></td>
+<td>Initializes the Advanced Secure Binding (ASB) HAL module for RF4CE key derivation. Loaded via a separate <code>dlopen</code> call.</td>
+<td><code>ctrlm_main.cpp</code></td>
+</tr>
+<tr>
+<td><code>ctrlm_hal_rf4ce_asb_key_derive_t</code></td>
+<td>Derives a link key using the ASB algorithm for a controller during the binding security exchange.</td>
+<td>RF4CE network object</td>
+</tr>
+<tr>
+<td>BLE HAL (<code>ctrlm_hal_ble.h</code>)</td>
+<td>Provides BLE remote management operations through BTMgr: discovery, connection, GATT attribute access, firmware update initiation.</td>
+<td><code>ctrlm_ble_network.cpp</code></td>
+</tr>
+<tr>
+<td><code>dsDisplay</code> / <code>dsRpc</code></td>
+<td>Display information queries at initialization time.</td>
+<td><code>ctrlm_main.cpp</code>, <code>ctrlm_main_iarm.cpp</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-implementation-logic">Key Implementation Logic</h3>
+<ul>
+<li><strong>State / Lifecycle Management</strong>: The <code>ctrlm_global_t</code> struct holds core process state (network map, voice-session pointer, power state, pairing-window state, and subsystem handles). Most transitions are serialized by the <code>Ctrlm Main</code> worker, though GLib timeout callbacks and subsystem modules (database, validation, device update, voice) also mutate their own state outside the queue.</li>
+<li>Core implementation: <code>ctrlm_main.cpp</code></li>
+<li>
+<p>State transition handlers: <code>ctrlm_main.cpp</code>, <code>ctrlm_validation.cpp</code></p>
+</li>
+<li>
+<p><strong>Event Processing</strong>: HAL event callbacks from the RF4CE and BLE HALs post typed message structs to the main thread <code>GAsyncQueue</code>. The main loop dequeues them and dispatches to the appropriate handler via a message type switch. The HAL layer handles hardware-level debounce before delivering events to Control Manager.</p>
+</li>
+<li>
+<p><strong>Error Handling Strategy</strong>: Error reporting depends on the IPC handler family. Legacy typed handlers generally place <code>CTRLM_IARM_CALL_RESULT_*</code> values in the response payload, while Thunder-facing JSON handlers may return <code>IARM_RESULT_INVALID_PARAM</code> or <code>IARM_RESULT_INVALID_STATE</code> directly and use a JSON <code>success</code> field for operation results. HAL errors are logged and recovery is attempted where supported.</p>
+</li>
+<li>
+<p>Timeout handling: Each pairing mode has a configurable timeout. On expiration, the pairing window closes and an appropriate IPC event is broadcast.</p>
+</li>
+<li>
+<p><strong>Logging &amp; Diagnostics</strong>: Uses the <code>rdkx_logger</code> framework with a dedicated Control Manager module identifier. Standard info, error, and fatal log levels are used throughout. PII masking (key code values) is enabled for production builds via the <code>mask_pii</code> configuration field.</p>
+</li>
+<li>Key log points: startup version line, HAL load success/failure, IPC bus registration, network initialization, pairing events, voice session transitions, crash recovery decisions.</li>
+</ul>
+<hr/>
+<h2 id="configuration">Configuration</h2>
+<h3 id="key-configuration-files">Key Configuration Files</h3>
+<table>
+<thead>
+<tr>
+<th>Configuration File</th>
+<th>Purpose</th>
+<th>Override Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/vendor/input/ctrlm_config.json</code> and, on non-production builds, <code>/opt/ctrlm_config.json</code></td>
+<td>Runtime configuration overrides applied by <code>ctrlm_load_config()</code> on top of build-time defaults compiled into <code>ctrlm_config_default.h</code>. Contains settings for all subsystems.</td>
+<td><code>/opt/ctrlm_config.json</code> is only applied on non-production builds, appended on top of or in place of the OEM file</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-configuration-parameters">Key Configuration Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctrlm_global.db_path</code></td>
+<td>string</td>
+<td><code>/opt/ctrlm.sql</code></td>
+<td>Filesystem path for the SQLite controller database.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.minidump_path</code></td>
+<td>string</td>
+<td><code>/opt/minidumps</code></td>
+<td>Directory where crash minidumps are written (when breakpad is enabled).</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.thread_monitor_period</code></td>
+<td>int</td>
+<td><code>60</code></td>
+<td>Interval in seconds between watchdog polls of worker threads.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.crash_recovery_threshold</code></td>
+<td>int</td>
+<td><code>2</code></td>
+<td>Number of successive crashes before recovery action is taken.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.mask_pii</code></td>
+<td>bool (array)</td>
+<td><code>[true, false]</code></td>
+<td>PII masking for production and development builds respectively.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.telemetry_report_interval</code></td>
+<td>int</td>
+<td><code>900000</code></td>
+<td>Telemetry report period in milliseconds (default 15 minutes).</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.timeout_line_of_sight</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Line-of-sight pairing window duration in milliseconds.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.timeout_autobind</code></td>
+<td>int</td>
+<td><code>1200</code></td>
+<td>Autobind pairing window duration in milliseconds.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.timeout_button_binding</code></td>
+<td>int</td>
+<td><code>600000</code></td>
+<td>Button binding window duration in milliseconds.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.timeout_screen_bind</code></td>
+<td>int</td>
+<td><code>600000</code></td>
+<td>Screen bind pairing window duration in milliseconds.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.validation_config.ctrlm.max_attempts</code></td>
+<td>int</td>
+<td><code>5</code></td>
+<td>Maximum number of pairing validation attempts.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.validation_config.ctrlm.timeout_initial</code></td>
+<td>int</td>
+<td><code>30000</code></td>
+<td>Initial validation period timeout in milliseconds.</td>
+</tr>
+<tr>
+<td><code>ctrlm_global.validation_config.ctrlm.timeout_subsequent</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Subsequent validation attempt timeout in milliseconds.</td>
+</tr>
+<tr>
+<td><code>network_rf4ce.autobind_config.enable</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Enables automatic binding mode for RF4CE.</td>
+</tr>
+<tr>
+<td><code>network_rf4ce.discovery_config.require_line_of_sight</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>When true, restricts RF4CE discovery to line-of-sight remotes.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="runtime-configuration">Runtime Configuration</h3>
+<p>RFC TR-181 parameters can override subsystem-level defaults. The <code>ctrlm_rfc_t</code> module fetches these parameters once at startup; periodic re-fetching is not currently implemented:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Example: read an RFC parameter via the rfcapi CLI</span>
+rfcapi<span class="w"> </span>get<span class="w"> </span>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.global
+</code></pre></div>
+<p>Relevant TR-181 paths:</p>
+<table>
+<thead>
+<tr>
+<th>TR-181 Parameter</th>
+<th>Subsystem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.global</code></td>
+<td>Global configuration</td>
+</tr>
+<tr>
+<td><code>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.network_rf4ce</code></td>
+<td>RF4CE configuration</td>
+</tr>
+<tr>
+<td><code>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.network_ble</code></td>
+<td>BLE configuration</td>
+</tr>
+<tr>
+<td><code>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.network_ip</code></td>
+<td>IP configuration</td>
+</tr>
+<tr>
+<td><code>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.voice</code></td>
+<td>Voice configuration</td>
+</tr>
+<tr>
+<td><code>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.vsdk</code></td>
+<td>Voice SDK configuration</td>
+</tr>
+<tr>
+<td><code>Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ctrlm.device_update</code></td>
+<td>Device update configuration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuration-persistence">Configuration Persistence</h3>
+<p>Controller binding state, battery milestones, IR remote usage statistics, pairing metrics, last key press information, voice settings, IR code selections, chime settings, and conversational mode are all persisted to the SQLite database at <code>/opt/ctrlm.sql</code>. A backup of the database is written to <code>/opt/ctrlm.back</code> after successful initialization and is used for restoration during crash recovery. Runtime IPC persistence is API-specific; for example, the voice configuration call stores the <code>wwFeedback</code> preference in the database.</p>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<div class="bottom-banner compact-footer">
+<!-- Left Section: Logo and Copyright -->
+<div class="footer-left">
+<img alt="RDK Logo" class="rdk-logo" src="../../../assets/logo.png"/>
+<p class="copyright">Copyright © 2025 RDK Management, LLC. For more information, please visit:<a href="https://rdkcentral.com/"> www.rdkcentral.com.</a></p>
+</div>
+<!-- Right Section: Links and Support -->
+<div class="footer-right">
+<!-- Explore RDK -->
+<div class="banner-group">
+<h3>Explore RDK</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../preview-rdk/docs/getting-started">Getting Started</a></li>
+<li><a href="../../../devices/docs/">Devices</a></li>
+<li><a href="../../../preview-rdk/docs/getting-started">Tools</a></li>
+<li><a href="../../../entertainment/docs/sample_home1">Entsample1</a></li>
+<li><a href="../../../entertainment/docs/sample_home3">Entsample3</a></li>
+</ul>
+</div>
+</div>
+<!-- Device Management -->
+<div class="banner-group">
+<h3>Device Management</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../device-management/docs/XConf">XConf</a></li>
+<li><a href="../../../device-management/docs/Telemetry">Telemetry</a></li>
+<li><a href="../../../device-management/docs/Webpa">Web PA</a></li>
+<li><a href="../../../device-management/docs/TR369">TR 369</a></li>
+</ul>
+</div>
+</div>
+<!-- Explore RDK -->
+<div class="banner-group">
+<h3>Test &amp; Certification</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="https://wiki.rdkcentral.com/pages/viewpage.action?pageId=131729119">RDK Certification</a></li>
+<li><a href="../../../rdkv_template/">Video Template</a></li>
+<li><a href="../../../tools/docs/Automatics/">Automatics</a></li>
+</ul>
+</div>
+</div>
+<!-- Resources-->
+<div class="banner-group">
+<h3>Resources</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../kavia/ ">Kavia</a></li>
+<li><a href="../../../sitemap">Quick Links</a></li>
+<li><a href="../../../sitemap.xml">Site Map</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.tabs", "toc.follow", "navigation.top", "content.code.copy", "content.code.annotate", "content.action.edit", "content.tabs.link", "content.tabs", "content.width"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../../assets/javascripts/extra.js"></script>
+</div></body>
+</html>

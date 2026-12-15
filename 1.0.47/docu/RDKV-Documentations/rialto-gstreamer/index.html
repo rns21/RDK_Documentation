@@ -1,0 +1,5586 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://github.com/docu/RDKV-Documentations/rialto-gstreamer/" rel="canonical"/>
+<link href="../rialto/" rel="prev"/>
+<link href="../rialto-ocdm/" rel="next"/>
+<link href="../../../assets/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>rialto-gstreamer - Developer Portal</title>
+<link href="../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Fira Code"}</style>
+<link href="../../../assets/stylesheets/extra.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/home.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/entertainment.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/getting-started.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/connectivity.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/devices.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/footer.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/header.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sidepanes.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sitemap.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sample_home1.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/sample_home3.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="custom" data-md-color-primary="custom" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#rialto-gstreamer">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<input autocomplete="off" class="md-toggle" data-md-toggle="actions" id="__actions" type="checkbox"/>
+<div aria-hidden="true" class="mobile-actions-backdrop"></div>
+<aside aria-label="Quick actions" class="mobile-actions-panel">
+<div class="section">
+<div class="palette-slot"></div>
+</div>
+<div class="section">
+<div class="buttons-slot">
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Source Code</strong>
+</div>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg></div>
+<div class="text">Source Code</div>
+</button>
+</a>
+</div>
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Contribute</strong>
+</div>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5m0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3 6h-2c0-1.2-.75-2.28-1.87-2.7L8.97 11H1v11h6v-1.44l7 1.94 8-2.5v-1c0-1.66-1.34-3-3-3M5 20H3v-7h2zm8.97.41L7 18.5V13h1.61l5.82 2.17c.34.13.57.46.57.83 0 0-2-.05-2.3-.15l-2.38-.79-.63 1.9 2.38.79c.51.17 1.04.25 1.58.25H19c.39 0 .74.24.9.57z"></path></svg></div>
+<div class="text">Contribute</div>
+</button>
+</a>
+</div>
+<div aria-hidden="true" class="tooltip" role="tooltip">
+<div class="tooltip-content">
+<strong>Get help</strong>
+</div>
+<a href="mailto:support@rdkcentral.com">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 19h3v3h-3zm2-17c5.35.22 7.68 5.62 4.5 9.67-.83 1-2.17 1.66-2.83 2.5C13 15 13 16 13 17h-3c0-1.67 0-3.08.67-4.08.66-1 2-1.59 2.83-2.25C15.92 8.43 15.32 5.26 12 5a3 3 0 0 0-3 3H6a6 6 0 0 1 6-6"></path></svg></div>
+<div class="text">Get Help</div>
+</button>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="Developer Portal" class="md-header__button md-logo" data-md-component="logo" href="../../.." title="Developer Portal">
+<img alt="logo" src="../../../assets/logo.png"/>
+</a>
+<label class="md-header__button md-icon md-hamburger--desktop" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10M6 10l6 6 6-6-1.4-1.4-4.6 4.6-4.6-4.6z"></path></svg>
+</label>
+<label class="md-header__button md-icon md-hamburger--mobile" for="__actions">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 8H3V6h18M9 13h12v-2H9m0 7h12v-2H9"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">Developer Portal</span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              rialto-gstreamer
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="custom" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="custom" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="header_buttons">
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg></div>
+<div class="text">Source Code</div>
+</button>
+</a>
+<a href="https://github.com/rdkcentral">
+<button class="Btn" type="button">
+<div class="sign">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5m0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3 6h-2c0-1.2-.75-2.28-1.87-2.7L8.97 11H1v11h6v-1.44l7 1.94 8-2.5v-1c0-1.66-1.34-3-3-3M5 20H3v-7h2zm8.97.41L7 18.5V13h1.61l5.82 2.17c.34.13.57.46.57.83 0 0-2-.05-2.3-.15l-2.38-.79-.63 1.9 2.38.79c.51.17 1.04.25 1.58.25H19c.39 0 .74.24.9.57z"></path></svg>
+</div>
+<div class="text">Contribute</div>
+</button>
+</a>
+<a href="mailto:support@rdkcentral.com">
+<button class="Btn" type="button">
+<div class="sign"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 19h3v3h-3zm2-17c5.35.22 7.68 5.62 4.5 9.67-.83 1-2.17 1.66-2.83 2.5C13 15 13 16 13 17h-3c0-1.67 0-3.08.67-4.08.66-1 2-1.59 2.83-2.25C15.92 8.43 15.32 5.26 12 5a3 3 0 0 0-3 3H6a6 6 0 0 1 6-6"></path></svg></div>
+<div class="text">Get Help</div>
+</button>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../../../entertainment/docs/">
+          
+  
+  
+  Video
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../connectivity/docs/">
+          
+  
+  
+  Broadband
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../preview-rdk/docs/getting-started/">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../devices/docs/">
+        
+  
+  
+    
+  
+  Devices
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../tools/docs/TDK/">
+          
+  
+  
+  Tools
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../Broadband/">
+          
+  
+  
+  Broadband
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../device-management/docs/">
+          
+  
+  
+  Device Management
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../doc_template_orig_rama.md">
+          
+  
+  
+  Comparison
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Developer Portal" class="md-nav__button md-logo" data-md-component="logo" href="../../.." title="Developer Portal">
+<img alt="logo" src="../../../assets/logo.png"/>
+</a>
+    Developer Portal
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/rdkcentral" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    Source Code
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Video
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Video
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/sample_home1/">
+<span class="md-ellipsis">
+    
+  
+    sampleHome1
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/sample_home3/">
+<span class="md-ellipsis">
+    
+  
+    sampleHome3
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdk7-architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/Apps.md">
+<span class="md-ellipsis">
+    
+  
+    Apps
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/tryout_rdkv_rdk7/">
+<span class="md-ellipsis">
+    
+  
+    Try Out RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdk7-vendor-porting-guide/">
+<span class="md-ellipsis">
+    
+  
+    Porting Kit
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_2_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Core Components
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_2_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Components
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/rdkv_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../audiocapturemgr/">
+<span class="md-ellipsis">
+    
+  
+    audiocapturemgr
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bluetooth-core/">
+<span class="md-ellipsis">
+    
+  
+    bluetooth-core
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bluetooth-mgr/">
+<span class="md-ellipsis">
+    
+  
+    bluetooth-manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../breakpad-wrapper/">
+<span class="md-ellipsis">
+    
+  
+    Breakpad Wrapper
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../common-utilities/">
+<span class="md-ellipsis">
+    
+  
+    Common Utilities
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../device-settings/">
+<span class="md-ellipsis">
+    
+  
+    Device Settings
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../essos/">
+<span class="md-ellipsis">
+    
+  
+    Essos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-cpp-client/">
+<span class="md-ellipsis">
+    
+  
+    firebolt-cpp-client
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-cpp-transport/">
+<span class="md-ellipsis">
+    
+  
+    firebolt-cpp-transport
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firebolt-js-client/">
+<span class="md-ellipsis">
+    
+  
+    Firebolt JavaScript Client
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../gst-plugins-rdk/">
+<span class="md-ellipsis">
+    
+  
+    gst-plugins-rdk
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hdmi-cec/">
+<span class="md-ellipsis">
+    
+  
+    HDMI CEC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iarmbus/">
+<span class="md-ellipsis">
+    
+  
+    IARM Bus
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iarmmgrs/">
+<span class="md-ellipsis">
+    
+  
+    IARM Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../libpackage/">
+<span class="md-ellipsis">
+    
+  
+    libpackage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../libsyscallwrapper/">
+<span class="md-ellipsis">
+    
+  
+    libSyscallWrapper
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../media_utils/">
+<span class="md-ellipsis">
+    
+  
+    media-utils
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../middleware-player-interface/">
+<span class="md-ellipsis">
+    
+  
+    middleware-player-interface
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../playready-ocdm/">
+<span class="md-ellipsis">
+    
+  
+    PlayReady OCDM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk-apparmor-profiles/">
+<span class="md-ellipsis">
+    
+  
+    rdk-apparmor-profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk-control-manager/">
+<span class="md-ellipsis">
+    
+  
+    RDK Control Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdkFwupdateMgr/">
+<span class="md-ellipsis">
+    
+  
+    rdkfwupdater
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk_logger/">
+<span class="md-ellipsis">
+    
+  
+    RDK Logger
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdkNativescript/">
+<span class="md-ellipsis">
+    
+  
+    rdkNativeScript
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rdk-window-manager/">
+<span class="md-ellipsis">
+    
+  
+    RDK Window Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rialto/">
+<span class="md-ellipsis">
+    
+  
+    Rialto
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    rialto-gstreamer
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    rialto-gstreamer
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#design">
+<span class="md-ellipsis">
+      
+        Design
+      
+    </span>
+</a>
+<nav aria-label="Design" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#threading-model">
+<span class="md-ellipsis">
+      
+        Threading Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites-and-dependencies">
+<span class="md-ellipsis">
+      
+        Prerequisites and Dependencies
+      
+    </span>
+</a>
+<nav aria-label="Prerequisites and Dependencies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#platform-and-integration-requirements">
+<span class="md-ellipsis">
+      
+        Platform and Integration Requirements
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-state-flow">
+<span class="md-ellipsis">
+      
+        Component State Flow
+      
+    </span>
+</a>
+<nav aria-label="Component State Flow" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-to-active-state">
+<span class="md-ellipsis">
+      
+        Initialization to Active State
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-state-changes">
+<span class="md-ellipsis">
+      
+        Runtime State Changes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#call-flows">
+<span class="md-ellipsis">
+      
+        Call Flows
+      
+    </span>
+</a>
+<nav aria-label="Call Flows" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-call-flow">
+<span class="md-ellipsis">
+      
+        Initialization Call Flow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#request-processing-call-flow">
+<span class="md-ellipsis">
+      
+        Request Processing Call Flow
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#internal-modules">
+<span class="md-ellipsis">
+      
+        Internal Modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-interactions">
+<span class="md-ellipsis">
+      
+        Component Interactions
+      
+    </span>
+</a>
+<nav aria-label="Component Interactions" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#interaction-matrix">
+<span class="md-ellipsis">
+      
+        Interaction Matrix
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#events-published">
+<span class="md-ellipsis">
+      
+        Events Published
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ipc-flow-patterns">
+<span class="md-ellipsis">
+      
+        IPC Flow Patterns
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#implementation-details">
+<span class="md-ellipsis">
+      
+        Implementation Details
+      
+    </span>
+</a>
+<nav aria-label="Implementation Details" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#major-hal-apis-integration">
+<span class="md-ellipsis">
+      
+        Major HAL APIs Integration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-implementation-logic">
+<span class="md-ellipsis">
+      
+        Key Implementation Logic
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration">
+<span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+</a>
+<nav aria-label="Configuration" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-configuration-parameters">
+<span class="md-ellipsis">
+      
+        Key Configuration Parameters
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-configuration">
+<span class="md-ellipsis">
+      
+        Runtime Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-persistence">
+<span class="md-ellipsis">
+      
+        Configuration Persistence
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rialto-ocdm/">
+<span class="md-ellipsis">
+    
+  
+    Rialto-OCDM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rmf-tools.md">
+<span class="md-ellipsis">
+    
+  
+    RMF_Tools
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rtremote/">
+<span class="md-ellipsis">
+    
+  
+    rtRemote
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sceneset/">
+<span class="md-ellipsis">
+    
+  
+    SceneSet
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sysint/">
+<span class="md-ellipsis">
+    
+  
+    Sysint
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sysmontools/">
+<span class="md-ellipsis">
+    
+  
+    sys_mon_tools
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderClientlibraries/">
+<span class="md-ellipsis">
+    
+  
+    ThunderClientLibraries
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderPluginActivator.md">
+<span class="md-ellipsis">
+    
+  
+    ThunderPluginActivator
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../thunderui/">
+<span class="md-ellipsis">
+    
+  
+    ThunderUI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../webconfigframework/">
+<span class="md-ellipsis">
+    
+  
+    WebconfigFramework
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../westeros/">
+<span class="md-ellipsis">
+    
+  
+    Westeros
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../widevine-rdk/">
+<span class="md-ellipsis">
+    
+  
+    Widevine-RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../xr-voice-sdk-product-overview/">
+<span class="md-ellipsis">
+    
+  
+    xr-voice-sdk – Product Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../entertainment/docs/video_profiles/">
+<span class="md-ellipsis">
+    
+  
+    Device Profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://wiki.rdkcentral.com/display/RDK/RDK7+Release+Notes">
+<span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Broadband
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Broadband
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/features/">
+<span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/tryout_rdkb/">
+<span class="md-ellipsis">
+    
+  
+    Try Out RDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/profiles/">
+<span class="md-ellipsis">
+    
+  
+    Device Profiles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Core Components
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Components
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/rdkb_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_Oldprompt/">
+<span class="md-ellipsis">
+    
+  
+    PSM OldPrompt
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_GPT5/">
+<span class="md-ellipsis">
+    
+  
+    PSM GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/PSM_Claude/">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/WANMgr Rama.md">
+<span class="md-ellipsis">
+    
+  
+    WAN Mgr Rama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../connectivity/docs/components/WANMgr%20GPT5/">
+<span class="md-ellipsis">
+    
+  
+    WAN Mgr GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://wiki.rdkcentral.com/display/CMF/RDK-B+Code+Releases">
+<span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../preview-rdk/docs/getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../devices/docs/">
+<span class="md-ellipsis">
+    
+  
+    Devices
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tools/docs/TDK/">
+<span class="md-ellipsis">
+    
+  
+    TDK
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tools/docs/Automatics/">
+<span class="md-ellipsis">
+    
+  
+    Automatics
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Broadband
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Broadband
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/AdvancedSecurity/">
+<span class="md-ellipsis">
+    
+  
+    Advanced Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CableModemAgent/">
+<span class="md-ellipsis">
+    
+  
+    Cable Modem Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/LMLite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LM Lite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CCSPPandM/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PandM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CCSPPSM/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CellularManager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CellularModemManager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Modem Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CommonLibrary/">
+<span class="md-ellipsis">
+    
+  
+    Common Library
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/ComponentRegistry/">
+<span class="md-ellipsis">
+    
+  
+    Component Registry
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/CoreNetLibrary/">
+<span class="md-ellipsis">
+    
+  
+    Core Net Library
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/DataModelCLI/">
+<span class="md-ellipsis">
+    
+  
+    Data Model CLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/EthernetAgent/">
+<span class="md-ellipsis">
+    
+  
+    Ethernet Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/GPONManager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/GwProvisioningApplication/">
+<span class="md-ellipsis">
+    
+  
+    GW Provisioning Application
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Harvester/">
+<span class="md-ellipsis">
+    
+  
+    Harvester
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/HomeSecurity/">
+<span class="md-ellipsis">
+    
+  
+    Home Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Hotspot/">
+<span class="md-ellipsis">
+    
+  
+    Hotspot
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MTAAgent/">
+<span class="md-ellipsis">
+    
+  
+    Media Terminal Adapter Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MiscellaneousBroadband/">
+<span class="md-ellipsis">
+    
+  
+    Miscellaneous Broadband
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/MoCAAgent/">
+<span class="md-ellipsis">
+    
+  
+    MoCA Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/NotifyComponent/">
+<span class="md-ellipsis">
+    
+  
+    Notify Component
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/OneWifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/OpenVirtualSwitchAgent/">
+<span class="md-ellipsis">
+    
+  
+    Open Virtual Switch Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/PowerManager/">
+<span class="md-ellipsis">
+    
+  
+    Power Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/PPPManager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/RBus/">
+<span class="md-ellipsis">
+    
+  
+    RBus
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/RDKLogger/">
+<span class="md-ellipsis">
+    
+  
+    RDK Logger
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/SNMPProtocolAgent/">
+<span class="md-ellipsis">
+    
+  
+    SNMP Protocol Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TelcoVoiceManager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TestAndDiagnostic/">
+<span class="md-ellipsis">
+    
+  
+    Test and Diagnostic
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/TR069ProtocolAgent/">
+<span class="md-ellipsis">
+    
+  
+    TR-069 Protocol Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/Utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/VLANManager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/WANManager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/WebUI/">
+<span class="md-ellipsis">
+    
+  
+    WebUI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Broadband/XDNS/">
+<span class="md-ellipsis">
+    
+  
+    XDNS
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Device Management
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Device Management
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/XConf/">
+<span class="md-ellipsis">
+    
+  
+    XConf
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/Telemetry/">
+<span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/Webpa/">
+<span class="md-ellipsis">
+    
+  
+    Web PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/TR369/">
+<span class="md-ellipsis">
+    
+  
+    TR 369
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../device-management/docs/LogUpload/">
+<span class="md-ellipsis">
+    
+  
+    Log Upload
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Comparison
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Comparison
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../doc_template_orig_rama.md">
+<span class="md-ellipsis">
+    
+  
+    Template_Rama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Backup
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1" id="__nav_9_2_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    26Sep
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    26Sep
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1_1" id="__nav_9_2_1_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Claude
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_1_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_1_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Claude
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/pnm_claude/">
+<span class="md-ellipsis">
+    
+  
+    PNM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_claude/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/wanmgr_claude/">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_claude/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/cl_claude/">
+<span class="md-ellipsis">
+    
+  
+    CL_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/lmlite_claude/">
+<span class="md-ellipsis">
+    
+  
+    LMLite_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/psm_claude/">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_1_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_1_2" id="__nav_9_2_1_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    GPT5
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_1_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_1_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    GPT5
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/pnm_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    PNM_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/wanmgr_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bhanu/utopia_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    Utopia_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/cl_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    CL_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/lmlite_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    LMLite_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../raheen/psm_gpt5/">
+<span class="md-ellipsis">
+    
+  
+    PSM_GPT5
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2" id="__nav_9_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    30Sep
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    30Sep
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../doc_template_mod_2609.md">
+<span class="md-ellipsis">
+    
+  
+    Template_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2_2" id="__nav_9_2_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Claude
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Claude
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/WANMgr_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/LMLite_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    LMLite_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/PSM_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    PSM_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/RBUS_Claude_2609.md">
+<span class="md-ellipsis">
+    
+  
+    RBUS_Claude_2609
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_2_3" id="__nav_9_2_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    GPT5
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_2_3_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_2_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    GPT5
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/WANMgr_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    WANMGr_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/LMLite_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    LMLite_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/PSM_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    PSM_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sep26/RBUS_GPT5_2609.md">
+<span class="md-ellipsis">
+    
+  
+    RBUS_GPT5_2609
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_3" id="__nav_9_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct10
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct10
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../templateOct10/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_4" id="__nav_9_2_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct21
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_4_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct21
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct21/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_5" id="__nav_9_2_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct22
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_5_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct22
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/doc_template_22/">
+<span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/lmlite/">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_6" id="__nav_9_2_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct27
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_6_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct27
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct22/doc_template_22/">
+<span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct27/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_7" id="__nav_9_2_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct28
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct28
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct28/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8" id="__nav_9_2_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Chunked
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Chunked
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_1" id="__nav_9_2_8_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_1_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    CCSP PNM
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/pnm/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_2" id="__nav_9_2_8_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_2_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    WAN Manager
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/wanmanager/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_3" id="__nav_9_2_8_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_3_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    LMLite
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/lanmanager/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_8_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_8_4" id="__nav_9_2_8_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_8_4_label" class="md-nav" data-md-level="4">
+<label class="md-nav__title" for="__nav_9_2_8_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Utopia
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Design/">
+<span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../chunked/utopia/Interactions/">
+<span class="md-ellipsis">
+    
+  
+    Interactions
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_2_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_2_9" id="__nav_9_2_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Dec02
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_2_9_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Dec02
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/tnd/">
+<span class="md-ellipsis">
+    
+  
+    TestnDiagnostics
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/ccspcr/">
+<span class="md-ellipsis">
+    
+  
+    CcspCR
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dec02/faq/">
+<span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_3" id="__nav_9_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct29
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct29
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct29/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Oct31
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Oct31
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../oct31/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_5" id="__nav_9_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Nov04
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Nov04
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspcommonlibrary/">
+<span class="md-ellipsis">
+    
+  
+    CCSP Common Lib
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspdmcli/">
+<span class="md-ellipsis">
+    
+  
+    CCSP DMCLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccsptr69pa/">
+<span class="md-ellipsis">
+    
+  
+    CCSP TR69PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/ccspwifiagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP WiFiAgent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gwprovapp/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/gwprovapp_epon/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp EPON
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/pppmanager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/telcovoicemanager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov04/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_6" id="__nav_9_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Nov05
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Nov05
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/rdkb_components/">
+<span class="md-ellipsis">
+    
+  
+    Component List
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/wanmanager/">
+<span class="md-ellipsis">
+    
+  
+    WAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsplmlite/">
+<span class="md-ellipsis">
+    
+  
+    CCSP LMLite
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/utopia/">
+<span class="md-ellipsis">
+    
+  
+    Utopia
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gponmanager/">
+<span class="md-ellipsis">
+    
+  
+    GPON Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspcmagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP CM Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspcommonlibrary/">
+<span class="md-ellipsis">
+    
+  
+    CCSP Common Lib
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspdmcli/">
+<span class="md-ellipsis">
+    
+  
+    CCSP DMCLI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsppsm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PSM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsppnm/">
+<span class="md-ellipsis">
+    
+  
+    CCSP PNM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccsptr69pa/">
+<span class="md-ellipsis">
+    
+  
+    CCSP TR69PA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/ccspwifiagent/">
+<span class="md-ellipsis">
+    
+  
+    CCSP WiFiAgent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/cellularmanager/">
+<span class="md-ellipsis">
+    
+  
+    Cellular Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gwprovapp/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/gwprovapp_epon/">
+<span class="md-ellipsis">
+    
+  
+    GW ProvApp EPON
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/onewifi/">
+<span class="md-ellipsis">
+    
+  
+    One WiFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/pppmanager/">
+<span class="md-ellipsis">
+    
+  
+    PPP Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/rbus/">
+<span class="md-ellipsis">
+    
+  
+    RBUS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/telcovoicemanager/">
+<span class="md-ellipsis">
+    
+  
+    Telco Voice Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../nov05/vlanmanager/">
+<span class="md-ellipsis">
+    
+  
+    VLAN Manager
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7" id="__nav_9_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Kavia
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_9_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Kavia
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7_2" id="__nav_9_7_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    LMLite
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_7_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    LMLite
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_kavia_freeflow.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia Freeflow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_kavia_template.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia with Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../lmlite_copilot_template.md">
+<span class="md-ellipsis">
+    
+  
+    Copilot with Template
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9_7_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9_7_3" id="__nav_9_7_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    WanManager
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_7_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_9_7_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    WanManager
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_kavia_freeflow.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia Freeflow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_kavia_template.md">
+<span class="md-ellipsis">
+    
+  
+    Kavia with Template
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../wm_copilot_template.md">
+<span class="md-ellipsis">
+    
+  
+    Copilot with Template
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#design">
+<span class="md-ellipsis">
+      
+        Design
+      
+    </span>
+</a>
+<nav aria-label="Design" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#threading-model">
+<span class="md-ellipsis">
+      
+        Threading Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites-and-dependencies">
+<span class="md-ellipsis">
+      
+        Prerequisites and Dependencies
+      
+    </span>
+</a>
+<nav aria-label="Prerequisites and Dependencies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#platform-and-integration-requirements">
+<span class="md-ellipsis">
+      
+        Platform and Integration Requirements
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-state-flow">
+<span class="md-ellipsis">
+      
+        Component State Flow
+      
+    </span>
+</a>
+<nav aria-label="Component State Flow" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-to-active-state">
+<span class="md-ellipsis">
+      
+        Initialization to Active State
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-state-changes">
+<span class="md-ellipsis">
+      
+        Runtime State Changes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#call-flows">
+<span class="md-ellipsis">
+      
+        Call Flows
+      
+    </span>
+</a>
+<nav aria-label="Call Flows" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#initialization-call-flow">
+<span class="md-ellipsis">
+      
+        Initialization Call Flow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#request-processing-call-flow">
+<span class="md-ellipsis">
+      
+        Request Processing Call Flow
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#internal-modules">
+<span class="md-ellipsis">
+      
+        Internal Modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#component-interactions">
+<span class="md-ellipsis">
+      
+        Component Interactions
+      
+    </span>
+</a>
+<nav aria-label="Component Interactions" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#interaction-matrix">
+<span class="md-ellipsis">
+      
+        Interaction Matrix
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#events-published">
+<span class="md-ellipsis">
+      
+        Events Published
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ipc-flow-patterns">
+<span class="md-ellipsis">
+      
+        IPC Flow Patterns
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#implementation-details">
+<span class="md-ellipsis">
+      
+        Implementation Details
+      
+    </span>
+</a>
+<nav aria-label="Implementation Details" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#major-hal-apis-integration">
+<span class="md-ellipsis">
+      
+        Major HAL APIs Integration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-implementation-logic">
+<span class="md-ellipsis">
+      
+        Key Implementation Logic
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration">
+<span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+</a>
+<nav aria-label="Configuration" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-configuration-parameters">
+<span class="md-ellipsis">
+      
+        Key Configuration Parameters
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runtime-configuration">
+<span class="md-ellipsis">
+      
+        Runtime Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-persistence">
+<span class="md-ellipsis">
+      
+        Configuration Persistence
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<a class="md-content__button md-icon" href="https://github.com/rdkcentral/edit/master/docs/docu/RDKV-Documentations/rialto-gstreamer.md" rel="edit" title="Edit this page">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+</a>
+<h1 id="rialto-gstreamer">rialto-gstreamer</h1>
+<p>rialto-gstreamer is a GStreamer plugin that provides custom sink elements enabling media pipelines within containerized applications to offload audio, video, and subtitle rendering to the Rialto server. It acts as the GStreamer-side adapter in the Rialto framework, translating standard GStreamer pipeline events, state transitions, and media buffers into Rialto Client API calls over IPC. The plugin registers four sink elements — a video sink, an audio sink, a subtitle sink, and a web audio sink — each targeting a distinct media type. By running inside the application process while the actual media processing occurs in the Rialto server, the plugin ensures that hardware-specific resources and DRM handles are never exposed to the application container.</p>
+<p>From the device perspective, rialto-gstreamer allows browsers and native application runtimes using GStreamer-based media stacks to deliver protected and unprotected AV content without modifications to the playback engine. The plugin intercepts GStreamer pipeline control and data flows and routes them transparently to the Rialto server, which manages the actual hardware-accelerated decode and render pipeline. This decoupling enables robust isolation between application containers and platform media resources.</p>
+<p>At the module level, rialto-gstreamer manages the full lifecycle of a media session: sink element construction and capability negotiation, GStreamer state machine transitions mapped to Rialto pipeline state transitions, media buffer parsing and submission (in both pull and push modes), playback control forwarding, EME-based content protection metadata extraction, and event propagation back to the GStreamer pipeline. A shared <code>MediaPlayerManager</code> allows multiple sink elements belonging to the same GStreamer pipeline to share a single <code>GStreamerMSEMediaPlayerClient</code> instance, coordinating their interactions with one Rialto media pipeline session.</p>
+<pre class="mermaid"><code>flowchart LR
+
+%% Styles
+classDef Apps stroke:#00B9F1,fill:#E6F7FD,stroke-width:2px
+classDef RDKMW stroke:#75D701,fill:#F1FFE6,stroke-width:2px
+classDef VL stroke:#808080,fill:#F2F2F2,stroke-width:2px
+
+    subgraph Apps["Apps and Runtimes"]
+        WPE_RT["WPE Runtime / Browser"]
+        GST["GStreamer Pipeline"]
+        RGS["rialto-gstreamer Plugin\n(rialtomsevideosink\nrialtomseaudiosink\nrialtomsesubtitlesink\nrialtowebaudiosink)"]
+    end
+
+    subgraph RDKMW["RDK Core Middleware"]
+        Rialto["Rialto Server\n(Media Pipeline)"]
+        Thunder["WPEFramework (Thunder)"]
+        AM["App Manager"]
+    end
+
+    subgraph VL["Vendor Layer"]
+        HAL["Media HAL / DRM Libraries"]
+        BSP["BSP"]
+    end
+
+    WPE_RT --&gt; GST
+    GST --&gt; RGS
+    RGS --&gt;|"Rialto Client IPC\n(RIALTO_SOCKET_PATH)"| Rialto
+    RDKMW --&gt;|HAL APIs| VL
+
+class Apps Apps
+class RDKMW RDKMW
+class VL VL</code></pre>
+<p><strong>Key Features &amp; Responsibilities:</strong></p>
+<ul>
+<li><strong>GStreamer sink element registration</strong>: Registers four GStreamer sink elements (<code>rialtomsevideosink</code>, <code>rialtomseaudiosink</code>, <code>rialtomsesubtitlesink</code>, <code>rialtowebaudiosink</code>) at a configurable rank so the GStreamer element selection mechanism routes media data through the Rialto path.</li>
+<li><strong>Pull-mode media data feeding</strong>: Responds to <code>notifyNeedMediaData</code> requests from the Rialto server by dequeuing buffered <code>GstSample</code> objects from <code>PullModePlaybackDelegate</code>, parsing them through <code>BufferParser</code>, and submitting them as <code>IMediaPipeline::MediaSegment</code> objects via <code>addSegment</code>.</li>
+<li><strong>Push-mode web audio delivery</strong>: Delivers web audio streams via <code>GStreamerWebAudioPlayerClient</code>, queuing incoming GStreamer buffers and pushing PCM audio data to the Rialto web audio backend using <code>writeBuffer()</code> as buffer space becomes available.</li>
+<li><strong>EME / content protection handling</strong>: Extracts per-buffer DRM protection metadata (key ID, IV, subsamples, cipher mode) from GStreamer buffer protection metadata and attaches it to each submitted media segment.</li>
+<li><strong>Playback lifecycle management</strong>: Maps GStreamer element state transitions (NULL→READY→PAUSED→PLAYING and reverse) to the corresponding Rialto pipeline operations (load, attach source, play, pause, stop, flush).</li>
+<li><strong>Multi-sink coordination</strong>: Coordinates audio and video sinks sharing the same parent GstBin so that a single Rialto media pipeline session is created and managed jointly by all active sinks through <code>MediaPlayerManager</code>.</li>
+<li><strong>Flush and data synchronization</strong>: Uses <code>FlushAndDataSynchronizer</code> to guard against race conditions between flush operations and data submissions across multiple media sources.</li>
+<li><strong>Rialto log bridging</strong>: Forwards internal Rialto client library log messages into the GStreamer debug log system via <code>LogToGstHandler</code>; when built with <code>USE_ETHANLOG</code>, the logging macros instead route exclusively to EthanLog (not both outputs).</li>
+</ul>
+<hr/>
+<h2 id="design">Design</h2>
+<p>The plugin is designed around a delegate pattern layered over standard GStreamer element infrastructure. The four MSE sink element types (<code>RialtoMSEBaseSink</code>, <code>RialtoGStreamerMSEVideoSink</code>, <code>RialtoGStreamerMSEAudioSink</code>, <code>RialtoGStreamerMSESubtitleSink</code>) inherit the low-level GStreamer element boilerplate from a common base while delegating all media pipeline logic to a <code>IPlaybackDelegate</code> implementation; on these sinks delegates are created at the NULL→READY state transition and destroyed at READY→NULL, cleanly separating GStreamer element lifecycle from Rialto session lifecycle. The web audio sink (<code>RialtoGStreamerWebAudioSink</code>) is a separate implementation deriving directly from <code>GST_TYPE_ELEMENT</code> — it creates its <code>PushModeAudioPlaybackDelegate</code> at NULL→READY but does not reset the delegate on READY→NULL, so MSE lifecycle assumptions do not apply to the web audio path. The base sink element routes all GStreamer callbacks — <code>chain</code>, <code>event</code>, <code>query</code>, <code>change_state</code>, <code>send_event</code> — through the delegate, keeping the GStreamer element code minimal and testable.</p>
+<p>The design separates two distinct data-flow modes. In pull mode, used by MSE video, audio, and subtitle sinks, <code>PullModePlaybackDelegate</code> maintains a local queue of incoming GStreamer samples and satisfies Rialto server <code>NeedData</code> requests by dequeuing, parsing, and submitting samples asynchronously. In push mode, used by the web audio path, <code>PushModeAudioPlaybackDelegate</code> drives the <code>GStreamerWebAudioPlayerClient</code> which opens a Rialto web audio session and feeds audio frames directly.</p>
+<p>Northbound integration with the GStreamer pipeline is handled entirely through standard GStreamer APIs: caps negotiation, pad events, buffer chains, state change notifications, and GObject properties. The sink elements advertise supported capabilities queried dynamically from <code>IMediaPipelineCapabilities</code> at element registration time. Southbound integration is entirely through the Rialto Client library interfaces <code>IMediaPipeline</code>, <code>IMediaPipelineClient</code>, <code>IWebAudioPlayer</code>, <code>IWebAudioPlayerClient</code>, and <code>IControl</code>, which abstract all IPC with the Rialto server.</p>
+<p>IPC with the Rialto server is performed entirely by the Rialto Client library using a Unix domain socket identified by the <code>RIALTO_SOCKET_PATH</code> environment variable. The <code>ControlBackend</code> registers the plugin as a Rialto control client and waits for the server to signal the <code>RUNNING</code> application state before allowing state transitions to proceed.</p>
+<p>All playback state, position, and configuration are maintained in memory for the duration of the media session and re-established when a new GStreamer pipeline is created.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    subgraph Sinks["GStreamer Sink Elements"]
+        VSink["RialtoGStreamerMSEVideoSink"]
+        ASink["RialtoGStreamerMSEAudioSink"]
+        SSink["RialtoGStreamerMSESubtitleSink"]
+        WASink["RialtoGStreamerWebAudioSink"]
+        BaseSink["RialtoMSEBaseSink"]
+    end
+
+    subgraph Delegates["Playback Delegates"]
+        PullVideo["PullModeVideoPlaybackDelegate"]
+        PullAudio["PullModeAudioPlaybackDelegate"]
+        PullSubtitle["PullModeSubtitlePlaybackDelegate"]
+        PushAudio["PushModeAudioPlaybackDelegate"]
+    end
+
+    subgraph Clients["Media Client Layer"]
+        MPMgr["MediaPlayerManager"]
+        MPClient["GStreamerMSEMediaPlayerClient"]
+        WAClient["GStreamerWebAudioPlayerClient"]
+        CtrlBackend["ControlBackend"]
+    end
+
+    subgraph Support["Support Components"]
+        BufParser["BufferParser"]
+        MsgQueue["MessageQueue"]
+        FlushSync["FlushAndDataSynchronizer"]
+        LogHandler["LogToGstHandler"]
+        Timer["Timer"]
+    end
+
+    subgraph RialtoLib["Rialto Client Library"]
+        IMP["IMediaPipeline"]
+        IWA["IWebAudioPlayer"]
+        ICtrl["IControl"]
+    end
+
+    VSink --&gt;|delegates to| PullVideo
+    ASink --&gt;|delegates to| PullAudio
+    ASink --&gt;|or delegates to| PushAudio
+    SSink --&gt;|delegates to| PullSubtitle
+    WASink --&gt;|delegates to| PushAudio
+
+    PullVideo --&gt; MPMgr
+    PullAudio --&gt; MPMgr
+    PullSubtitle --&gt; MPMgr
+    MPMgr --&gt; MPClient
+    PushAudio --&gt; WAClient
+
+    MPClient --&gt; BufParser
+    MPClient --&gt; MsgQueue
+    MPClient --&gt; FlushSync
+    PullVideo --&gt; CtrlBackend
+    PullAudio --&gt; CtrlBackend
+    PullSubtitle --&gt; CtrlBackend
+
+    MPClient --&gt;|IMediaPipeline calls| IMP
+    WAClient --&gt;|IWebAudioPlayer calls| IWA
+    CtrlBackend --&gt;|IControl registration| ICtrl</code></pre>
+<h4 id="threading-model">Threading Model</h4>
+<ul>
+<li><strong>Threading Architecture</strong>: Multi-threaded with one dedicated worker thread per <code>MessageQueue</code> instance, plus per-source <code>BufferPuller</code> threads in pull mode.</li>
+<li><strong>Main Thread</strong>: GStreamer state-change dispatching, property get/set, and pad event handling execute on the calling GStreamer thread (typically a streaming thread or the application thread).</li>
+<li><strong>Worker Threads</strong>:</li>
+<li><em>MessageQueue worker thread</em>: Owned by <code>GStreamerMSEMediaPlayerClient</code>. Processes all messages posted from Rialto server callbacks (<code>NeedDataMessage</code>, <code>PlaybackStateMessage</code>, <code>SetPositionMessage</code>, <code>QosMessage</code>, <code>BufferUnderflowMessage</code>, <code>SourceFlushedMessage</code>, etc.) serially to prevent concurrent access to pipeline state.</li>
+<li><em>BufferPuller queue thread</em>: One per attached source in pull mode. Receives <code>PullBufferMessage</code> requests, dequeues buffered <code>GstSample</code> objects from <code>PullModePlaybackDelegate</code>, parses them with <code>BufferParser</code>, and submits segments via <code>addSegment</code>.</li>
+<li><em>Timer thread</em>: Used by <code>Timer</code> for one-shot or periodic callbacks, primarily in the web audio path.</li>
+<li><strong>Synchronization</strong>: <code>m_sinkMutex</code> (per sink) protects the delegate pointer and queued properties. <code>m_mediaPlayerClientsMutex</code> (static on <code>MediaPlayerManager</code>) protects the shared media player client map. <code>m_playbackInfoMutex</code> protects the <code>PlaybackInfo</code> struct updated by the Rialto server notification. <code>FlushAndDataSynchronizer</code> uses a <code>std::condition_variable</code> in <code>waitIfRequired()</code> to delay the start of a new flush until the source is neither mid-flush nor holding post-flush data; sample pulling during a server flush is suppressed separately by the delegate.</li>
+<li><strong>Async / Event Dispatch</strong>: Most Rialto server callbacks (e.g., <code>notifyPlaybackState</code>, <code>notifyNeedMediaData</code>) are received on the Rialto client IPC thread and immediately posted as <code>Message</code> objects to the <code>MessageQueue</code>, which processes them on the worker thread. This prevents IPC callback threads from blocking on GStreamer pipeline operations. Exceptions: <code>notifyPlaybackInfo</code> updates a mutex-protected <code>PlaybackInfo</code> cache directly, and web audio <code>notifyState</code> invokes delegate EOS/error handlers synchronously — neither goes through the <code>MessageQueue</code>.</li>
+</ul>
+<h3 id="prerequisites-and-dependencies">Prerequisites and Dependencies</h3>
+<h4 id="platform-and-integration-requirements">Platform and Integration Requirements</h4>
+<ul>
+<li><strong>Build Dependencies</strong>: <code>gstreamer1.0</code>, <code>gstreamer1.0-plugins-base</code> (<code>gstreamer-app-1.0</code>, <code>gstreamer-audio-1.0</code>, <code>gstreamer-pbutils-1.0</code>), <code>glib-2.0</code>, <code>openssl</code>, <code>jsoncpp</code>, <code>protobuf</code>, <code>rialto</code> (RialtoClient), <code>rialto-ocdm</code>. Requires <code>enable_rialto</code> Yocto distro feature flag.</li>
+<li><strong>HAL</strong>: Hardware abstraction is fully handled by the Rialto server; this component operates exclusively through the Rialto Client library interfaces.</li>
+<li><strong>Systemd Services</strong>: The Rialto server daemon must be running and have signaled the <code>RUNNING</code> application state before sink elements can reach READY at all. <code>ControlBackend::waitForRunning</code> runs during the NULL→READY transition in both <code>PullModePlaybackDelegate::changeState()</code> and <code>PushModeAudioPlaybackDelegate::changeState()</code>; if its 1-second wait expires, NULL→READY itself returns <code>GST_STATE_CHANGE_FAILURE</code>, so the sink never enters READY.</li>
+<li><strong>Runtime Configuration</strong>: Runtime behavior is governed by the <code>RIALTO_SOCKET_PATH</code> and <code>RIALTO_SINKS_RANK</code> environment variables.</li>
+<li><strong>Startup Order</strong>: The Rialto server process must be active and its Unix domain socket available at <code>RIALTO_SOCKET_PATH</code> before any sink element transitions from NULL to READY.</li>
+</ul>
+<hr/>
+<h3 id="component-state-flow">Component State Flow</h3>
+<h4 id="initialization-to-active-state">Initialization to Active State</h4>
+<p>The plugin is loaded by the GStreamer plugin registry when the runtime process starts a GStreamer pipeline. Sink registration occurs inside <code>rialto_mse_sinks_init</code>, which checks the <code>RIALTO_SOCKET_PATH</code> and <code>RIALTO_SINKS_RANK</code> environment variables to determine the element rank. When the rank resolves to zero, <code>rialto_mse_sinks_init</code> returns before any <code>gst_element_register</code> call, so the sink factories are not registered at all — automatic selection falls back to standard elements and even explicit <code>gst_element_factory_make("rialtomsevideosink", ...)</code> fails.</p>
+<p>Each MSE sink element transitions through the following states: <strong>NULL</strong> (element constructed, no resources allocated) → <strong>READY</strong> (delegate created, <code>ControlBackend</code> initialized, Rialto server <code>RUNNING</code> state awaited) → <strong>PAUSED</strong> (shared media player client attached via <code>MediaPlayerManager</code>; sources attached later when <code>GST_EVENT_CAPS</code> arrives) → <strong>PLAYING</strong> (Rialto pipeline play issued) → <strong>PAUSED</strong> → <strong>READY</strong> → <strong>NULL</strong> (flush, stop, source removal, delegate destroyed, media player client released).</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant GSTPipeline as GStreamer Pipeline
+    participant Sink as RialtoMSEBaseSink
+    participant Delegate as PullModePlaybackDelegate
+    participant CtrlBackend as ControlBackend
+    participant MPMgr as MediaPlayerManager
+    participant MPClient as GStreamerMSEMediaPlayerClient
+    participant BufPuller as BufferPuller
+    participant RialtoClient as Rialto Client IPC
+
+    GSTPipeline-&gt;&gt;Sink: NULL_TO_READY state change
+    Sink-&gt;&gt;Delegate: Create delegate (PullModeVideoPlaybackDelegate etc.)
+    Delegate-&gt;&gt;CtrlBackend: createControlBackend()
+    CtrlBackend-&gt;&gt;RialtoClient: IControl::registerClient()
+    RialtoClient--&gt;&gt;CtrlBackend: notifyApplicationState(RUNNING)
+    Sink--&gt;&gt;GSTPipeline: READY
+
+    GSTPipeline-&gt;&gt;Sink: READY_TO_PAUSED state change
+    Delegate-&gt;&gt;MPMgr: attachMediaPlayerClient()
+    MPMgr-&gt;&gt;MPClient: create GStreamerMSEMediaPlayerClient
+    MPClient-&gt;&gt;RialtoClient: createMediaPlayerBackend() + load(MSE)
+    RialtoClient--&gt;&gt;MPClient: Backend created
+    GSTPipeline-&gt;&gt;Sink: GST_EVENT_CAPS
+    Delegate-&gt;&gt;RialtoClient: attachSource(MediaSource)
+    RialtoClient--&gt;&gt;Delegate: sourceId assigned
+    GSTPipeline-&gt;&gt;Sink: chain() - push GstBuffer
+    Sink-&gt;&gt;Delegate: handleBuffer() - queue GstSample
+    RialtoClient-&gt;&gt;MPClient: notifyNeedMediaData(sourceId, frameCount, requestId)
+    MPClient-&gt;&gt;BufPuller: postMessage(NeedDataMessage / PullBufferMessage)
+    BufPuller-&gt;&gt;Delegate: getFrontSample() - dequeue buffered sample
+    BufPuller-&gt;&gt;RialtoClient: addSegment(requestId, mediaSegment)
+    BufPuller-&gt;&gt;MPClient: postMessage(HaveDataMessage)
+    MPClient-&gt;&gt;RialtoClient: haveData(status, requestId)
+
+    GSTPipeline-&gt;&gt;Sink: PAUSED_TO_PLAYING state change
+    Delegate-&gt;&gt;RialtoClient: play()
+    RialtoClient--&gt;&gt;Delegate: notifyPlaybackState(PLAYING)
+    Sink--&gt;&gt;GSTPipeline: PLAYING
+
+    loop Runtime - data feeding
+        GSTPipeline-&gt;&gt;Sink: chain() - push GstBuffer
+        Sink-&gt;&gt;Delegate: handleBuffer() - queue GstSample
+        RialtoClient-&gt;&gt;MPClient: notifyNeedMediaData(sourceId, frameCount, requestId)
+        MPClient-&gt;&gt;BufPuller: postMessage(NeedDataMessage / PullBufferMessage)
+        BufPuller-&gt;&gt;Delegate: getFrontSample() - dequeue buffered sample
+        BufPuller-&gt;&gt;RialtoClient: addSegment(requestId, mediaSegment)
+        BufPuller-&gt;&gt;MPClient: postMessage(HaveDataMessage)
+        MPClient-&gt;&gt;RialtoClient: haveData(status, requestId)
+    end
+
+    GSTPipeline-&gt;&gt;Sink: PLAYING_TO_PAUSED / PAUSED_TO_READY / READY_TO_NULL
+    Delegate-&gt;&gt;RialtoClient: stop() / removeSource()
+    MPMgr-&gt;&gt;MPClient: destroyClientBackend()
+    Sink--&gt;&gt;GSTPipeline: NULL</code></pre>
+<h4 id="runtime-state-changes">Runtime State Changes</h4>
+<p>During normal playback, the Rialto server periodically sends <code>notifyNeedMediaData</code> to request more frames. The delegate responds by dequeuing buffered samples already queued from the GStreamer pipeline and submitting them. Position and duration updates arrive via <code>notifyPosition</code> and <code>notifyDuration</code>, which post backend-queue messages that update internal caches (per-source position, <code>m_duration</code>) — they do not update the GStreamer segment or emit bus notifications. Position queries instead read the <code>PlaybackInfo</code> snapshot refreshed by <code>notifyPlaybackInfo</code>, while duration queries consult upstream first and then the backend cache.</p>
+<p><strong>State Change Triggers:</strong></p>
+<ul>
+<li><code>notifyPlaybackState(PLAYING/PAUSED/STOPPED/END_OF_STREAM)</code> posted to the MessageQueue triggers corresponding GStreamer state or EOS message propagation upstream.</li>
+<li>A flush event from the GStreamer pipeline (<code>GST_EVENT_FLUSH_START/STOP</code>) triggers <code>flush()</code> on the Rialto pipeline via <code>MediaPlayerClientBackendInterface::flush()</code>, and <code>FlushAndDataSynchronizer::waitIfRequired()</code> delays starting a new flush while the source is mid-flush; separately, the delegate suppresses sample pulling while the server flush is ongoing.</li>
+<li><code>notifyBufferUnderflow</code> emits the <code>buffer-underflow-callback</code> GObject signal on the sink element, which the parent pipeline can handle to adjust buffering.</li>
+<li><code>notifyPlaybackError(DECRYPTION)</code> posts a GStreamer error message to the pipeline bus; <code>OUTPUT_PROTECTION</code> instead posts an <code>HDCPProtectionFailure</code> application message.</li>
+</ul>
+<p><strong>Context Switching Scenarios:</strong></p>
+<ul>
+<li><code>PullModePlaybackDelegate::notifyApplicationState()</code> ignores <code>INACTIVE</code>; only <code>UNKNOWN</code> posts an error via <code>handleError()</code>. (<code>gst_element_lost_state</code> is invoked on a different path — during asynchronous source flushing, not on an INACTIVE notification.)</li>
+<li>A seek event (<code>GST_EVENT_SEEK</code>) updates the local segment and forwards a flushing seek upstream; the subsequent <code>FLUSH_STOP</code> invokes <code>flushServer()</code>, and the following <code>SEGMENT</code> event invokes <code>setSourcePosition()</code> to realign the server-side pipeline to the new position.</li>
+<li>Rate change events trigger <code>setPlaybackRate</code> on the media player backend.</li>
+</ul>
+<hr/>
+<h3 id="call-flows">Call Flows</h3>
+<h4 id="initialization-call-flow">Initialization Call Flow</h4>
+<pre class="mermaid"><code>sequenceDiagram
+    participant GSTPipeline as GStreamer Pipeline
+    participant Sink as RialtoMSEVideoSink
+    participant Delegate as PullModeVideoPlaybackDelegate
+    participant MPMgr as MediaPlayerManager
+    participant MPClient as GStreamerMSEMediaPlayerClient
+    participant RialtoClient as Rialto Client Library
+
+    GSTPipeline-&gt;&gt;Sink: NULL_TO_READY
+    Sink-&gt;&gt;Delegate: new PullModeVideoPlaybackDelegate(element)
+    Delegate-&gt;&gt;Delegate: createControlBackend()
+    Sink--&gt;&gt;GSTPipeline: READY
+    GSTPipeline-&gt;&gt;Sink: READY_TO_PAUSED
+    Delegate-&gt;&gt;MPMgr: attachMediaPlayerClient(gstBinParent, maxW, maxH)
+    MPMgr-&gt;&gt;MPClient: new GStreamerMSEMediaPlayerClient(backend)
+    MPClient-&gt;&gt;RialtoClient: createMediaPlayerBackend(maxW, maxH)
+    MPClient-&gt;&gt;RialtoClient: load(MSE, url)
+    RialtoClient--&gt;&gt;MPClient: load acknowledged
+    MPMgr--&gt;&gt;Delegate: client attached
+    Note over Delegate: attachSource() occurs on GST_EVENT_CAPS</code></pre>
+<h4 id="request-processing-call-flow">Request Processing Call Flow</h4>
+<p>Video buffers are pushed into the sink by the upstream GStreamer element through the pad chain function, and <code>PullModePlaybackDelegate</code> queues each buffer as a <code>GstSample</code>. When the video sink receives a <code>notifyNeedMediaData</code> callback from the Rialto server, it is enqueued on the <code>MessageQueue</code>. The worker thread dequeues it, posts a <code>PullBufferMessage</code> to the <code>BufferPuller</code> queue, which dequeues a buffered <code>GstSample</code> from the delegate, parses it using <code>VideoBufferParser</code>, and calls <code>addSegment</code> followed by <code>haveData</code> on the Rialto pipeline backend.</p>
+<p>For video with <code>immediate-output=true</code>, empty requests are parked by default once the stream segment is available. Registering the wake callback and checking the sample queue happen under the same mutex. Frame arrival, EOS, or disabling immediate output posts the saved message directly to the puller queue. Neither queue thread waits for a frame, and waking a request adds no backend queue hop.</p>
+<p>Create <code>/opt/rialto-disable-video-park</code> to disable parking, or remove it to enable parking. Only the marker's presence matters. The marker is checked when each video source is attached; restart playback to apply a change. <code>RIALTO_VIDEO_PARK</code> is no longer used. Audio and video without immediate output keep the ordinary pull behavior.</p>
+<p>Each tracked request has an identity and cancellation token. Duplicate requests are coalesced, replacements invalidate older work, and cancellation, successful flush, source removal, stop and shutdown disarm pending work. Queued pull and completion messages check their token so they cannot act on a replacement source. Sample removal checks both cancellation and sample identity under the sink mutex. A failed server flush preserves a valid pending request, or answers it with <code>NO_AVAILABLE_SAMPLES</code> if the sink already invalidated it. Ordinary PAUSED and PLAYING transitions preserve pending requests for preroll.</p>
+<p><code>PullModeRequestPark</code> owns the tracked request for each attached source on the backend queue. It registers the wake callback with the delegate and posts ready work to the puller queue. The callback retains the request and message and refers to the queue through a weak pointer. The delegate owns the samples and uses the parking module's wakeup state under the sink mutex. The module's progress guard publishes tracked progress from the puller thread.</p>
+<p>The flush synchronizer assigns a new generation on source attachment and at the start of each flush. A tracked pull records its generation when the request is created and reports progress when it consumes a frame or observes EOS, even if cancellation suppresses its IPC completion. Progress applies only to a matching source and generation after the flush has ended. A rejected flush releases its synchronization barrier and leaves any valid pending request armed.</p>
+<p>Cancellation regression validation (based on rebased PR head <code>25c6008</code>): both consumed-frame cancellation tests reproduced an audio synchronization wait timeout before the fix. With the fix, all 476 focused tests passed, the native plugin built, and <code>gst-inspect-1.0</code> loaded its four sink factories. Coverage includes cancellation after consumption and EOS, cancellation during a partial batch, stale flush generations, source ID reuse, failed flushes, and requests that make no progress. Device playback and Netflix validation have not been rerun for this fix.</p>
+<p>Original parking validation: the native plugin built and 314 focused tests passed, including marker control, direct wakeup, cancellation during delivery, source reuse, conditional sample removal, EOS, flush failure and shutdown. One fresh 10-second 720p60 jitter comparison (seed 1, first second excluded, fakesinks) measured p95 arrival-to-server-appsrc latency of 2.049 ms for the original park implementation and 2.099 ms for this implementation. Both delivered all 600 frames with no empty polls or reported drops. These are native VM submission measurements; target presentation and concurrent lifecycle behavior still require device validation.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant GSTPipeline as GStreamer Pipeline
+    participant Delegate as PullModePlaybackDelegate
+    participant RialtoServer as Rialto Server (IPC)
+    participant MPClient as GStreamerMSEMediaPlayerClient
+    participant MsgQueue as MessageQueue (Worker Thread)
+    participant BufPuller as BufferPuller Thread
+    participant BufParser as VideoBufferParser
+    participant RialtoBackend as MediaPlayerClientBackend
+
+    GSTPipeline-&gt;&gt;Delegate: chain() - push GstBuffer
+    Delegate-&gt;&gt;Delegate: handleBuffer() - queue GstSample
+
+    RialtoServer-&gt;&gt;MPClient: notifyNeedMediaData(sourceId, frameCount, requestId)
+    MPClient-&gt;&gt;MsgQueue: postMessage(NeedDataMessage)
+    MsgQueue-&gt;&gt;MsgQueue: dequeue and handle
+    MsgQueue-&gt;&gt;BufPuller: requestPullBuffer(sourceId, frameCount, requestId)
+    BufPuller-&gt;&gt;Delegate: getFrontSample() - dequeue buffered sample
+    Delegate--&gt;&gt;BufPuller: GstSample
+    BufPuller-&gt;&gt;BufParser: parseBuffer(sample, buffer, map, streamId)
+    BufParser--&gt;&gt;BufPuller: MediaSegment (with timestamps, codec data, protection metadata)
+    BufPuller-&gt;&gt;RialtoBackend: addSegment(requestId, mediaSegment)
+    BufPuller-&gt;&gt;MsgQueue: postMessage(HaveDataMessage)
+    MsgQueue-&gt;&gt;RialtoBackend: haveData(HAVE_DATA, requestId)
+    RialtoBackend--&gt;&gt;RialtoServer: segment submitted</code></pre>
+<hr/>
+<h2 id="internal-modules">Internal Modules</h2>
+<table>
+<thead>
+<tr>
+<th>Module / Class</th>
+<th>Description</th>
+<th>Key Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RialtoGStreamerMSEVideoSink</code></td>
+<td>GStreamer sink element for video streams. Registers the <code>rialtomsevideosink</code> element. On NULL→READY creates a <code>PullModeVideoPlaybackDelegate</code>. Exposes GObject properties for window geometry, max resolution, immediate output, sync mode, and decode error reporting. Emits <code>first-video-frame-callback</code> signal.</td>
+<td><code>RialtoGStreamerMSEVideoSink.cpp</code>, <code>RialtoGStreamerMSEVideoSink.h</code></td>
+</tr>
+<tr>
+<td><code>RialtoGStreamerMSEAudioSink</code></td>
+<td>GStreamer sink element for audio streams. Registers the <code>rialtomseaudiosink</code> element. Selects between <code>PullModeAudioPlaybackDelegate</code> and <code>PushModeAudioPlaybackDelegate</code> at NULL→READY based on the <code>web-audio</code> GObject property (push mode when set). Implements <code>GstStreamVolume</code> interface. Exposes volume, mute, sync, low-latency, buffering, and audio-fade properties. Emits <code>first-audio-frame-callback</code> signal.</td>
+<td><code>RialtoGStreamerMSEAudioSink.cpp</code>, <code>RialtoGStreamerMSEAudioSink.h</code></td>
+</tr>
+<tr>
+<td><code>RialtoGStreamerMSESubtitleSink</code></td>
+<td>GStreamer sink element for subtitle streams. Registers the <code>rialtomsesubtitlesink</code> element. Creates a <code>PullModeSubtitlePlaybackDelegate</code> on NULL→READY. Exposes mute, text-track-identifier, and window-id properties.</td>
+<td><code>RialtoGStreamerMSESubtitleSink.cpp</code>, <code>RialtoGStreamerMSESubtitleSink.h</code></td>
+</tr>
+<tr>
+<td><code>RialtoGStreamerWebAudioSink</code></td>
+<td>GStreamer sink element for web audio streams. Registers the <code>rialtowebaudiosink</code> element. Uses <code>PushModeAudioPlaybackDelegate</code> backed by <code>GStreamerWebAudioPlayerClient</code>. Exposes volume and ts-offset properties.</td>
+<td><code>RialtoGStreamerWebAudioSink.cpp</code>, <code>RialtoGStreamerWebAudioSink.h</code></td>
+</tr>
+<tr>
+<td><code>RialtoMSEBaseSink</code></td>
+<td>Common base GStreamer element for all MSE sinks. Owns the sink pad and routes all GStreamer callbacks (chain, event, query, send_event, change_state) to the active <code>IPlaybackDelegate</code>. Manages queued properties before the delegate is initialized.</td>
+<td><code>RialtoGStreamerMSEBaseSink.cpp</code>, <code>RialtoGStreamerMSEBaseSink.h</code>, <code>RialtoGStreamerMSEBaseSinkPrivate.h</code></td>
+</tr>
+<tr>
+<td><code>PullModePlaybackDelegate</code></td>
+<td>Base class for pull-mode delegates. Manages the GStreamer sample queue, handles upstream pad events (EOS, flush, segment, caps), drives the <code>MediaPlayerManager</code> attachment, and orchestrates the flush sequence with the Rialto server.</td>
+<td><code>PullModePlaybackDelegate.cpp</code>, <code>PullModePlaybackDelegate.h</code></td>
+</tr>
+<tr>
+<td><code>PullModeVideoPlaybackDelegate</code></td>
+<td>Extends <code>PullModePlaybackDelegate</code> for video. Constructs a <code>MediaSourceVideo</code> from negotiated GstCaps. Manages video window rectangle, max resolution, immediate output, syncmode-streaming, and render-frame-step-on-preroll properties.</td>
+<td><code>PullModeVideoPlaybackDelegate.cpp</code>, <code>PullModeVideoPlaybackDelegate.h</code></td>
+</tr>
+<tr>
+<td><code>PullModeAudioPlaybackDelegate</code></td>
+<td>Extends <code>PullModePlaybackDelegate</code> for audio. Constructs a <code>MediaSourceAudio</code> from negotiated GstCaps. Manages volume, mute, low-latency, sync, sync-off, stream-sync-mode, audio-fade, buffering-limit, and use-buffering properties.</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code>, <code>PullModeAudioPlaybackDelegate.h</code></td>
+</tr>
+<tr>
+<td><code>PullModeSubtitlePlaybackDelegate</code></td>
+<td>Extends <code>PullModePlaybackDelegate</code> for subtitles. Constructs a <code>MediaSourceSubtitle</code> from negotiated GstCaps. Manages text-track-identifier, window-id, and mute properties.</td>
+<td><code>PullModeSubtitlePlaybackDelegate.cpp</code>, <code>PullModeSubtitlePlaybackDelegate.h</code></td>
+</tr>
+<tr>
+<td><code>PushModeAudioPlaybackDelegate</code></td>
+<td>Handles push-mode audio (web audio). Owns a <code>GStreamerWebAudioPlayerClient</code> and a <code>ControlBackend</code>. Responds to GStreamer buffer chain calls by writing audio data to the Rialto web audio pipeline.</td>
+<td><code>PushModeAudioPlaybackDelegate.cpp</code>, <code>PushModeAudioPlaybackDelegate.h</code></td>
+</tr>
+<tr>
+<td><code>GStreamerMSEMediaPlayerClient</code></td>
+<td>Implements <code>IMediaPipelineClient</code>. Receives Rialto server callbacks (position, duration, playback state, need-data, QoS, underflow, flush) and dispatches them as messages on the <code>MessageQueue</code> worker thread. Owns the <code>MediaPlayerClientBackendInterface</code> and manages the set of <code>AttachedSource</code> entries.</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code>, <code>GStreamerMSEMediaPlayerClient.h</code></td>
+</tr>
+<tr>
+<td><code>GStreamerWebAudioPlayerClient</code></td>
+<td>Implements <code>IWebAudioPlayerClient</code>. Opens and closes the Rialto web audio session and feeds PCM audio data by calling <code>writeBuffer()</code> on the Rialto web audio backend as incoming GStreamer buffers are queued and drained. Uses a timer to schedule periodic write attempts when the backend buffer is temporarily full.</td>
+<td><code>GStreamerWebAudioPlayerClient.cpp</code>, <code>GStreamerWebAudioPlayerClient.h</code></td>
+</tr>
+<tr>
+<td><code>MediaPlayerManager</code></td>
+<td>Manages the lifecycle of shared <code>GStreamerMSEMediaPlayerClient</code> instances, keyed by the top-level <code>GstBin</code> parent. Allows multiple sink elements in the same pipeline to share a single Rialto media pipeline session and coordinates control acquisition.</td>
+<td><code>MediaPlayerManager.cpp</code>, <code>MediaPlayerManager.h</code></td>
+</tr>
+<tr>
+<td><code>BufferParser</code></td>
+<td>Abstract base for per-media-type GstBuffer parsing. Extracts timestamp, duration, codec data, display offset, and DRM protection metadata from a <code>GstSample</code>, producing an <code>IMediaPipeline::MediaSegment</code>. Concrete subclasses: <code>AudioBufferParser</code>, <code>VideoBufferParser</code>, <code>SubtitleBufferParser</code>.</td>
+<td><code>BufferParser.cpp</code>, <code>BufferParser.h</code></td>
+</tr>
+<tr>
+<td><code>MessageQueue</code></td>
+<td>Thread-safe FIFO queue backed by a dedicated <code>std::thread</code>. Supports <code>postMessage</code> (asynchronous), <code>callInEventLoop</code> (synchronous, caller blocks until processed), and <code>scheduleInEventLoop</code> (asynchronous dispatch).</td>
+<td><code>MessageQueue.cpp</code>, <code>MessageQueue.h</code></td>
+</tr>
+<tr>
+<td><code>FlushAndDataSynchronizer</code></td>
+<td>Tracks per-source flush and data states. <code>waitIfRequired()</code> delays starting a new flush while the source is mid-flush or holding post-flush data; suppression of sample pulling during a server flush is handled separately by the delegate.</td>
+<td><code>FlushAndDataSynchronizer.cpp</code>, <code>FlushAndDataSynchronizer.h</code></td>
+</tr>
+<tr>
+<td><code>ControlBackend</code></td>
+<td>Wraps the Rialto <code>IControl</code> interface. Registers the sink as a control client, receives <code>notifyApplicationState</code> transitions from the Rialto server, and exposes a <code>waitForRunning()</code> method that blocks until the server is active.</td>
+<td><code>ControlBackend.h</code></td>
+</tr>
+<tr>
+<td><code>GStreamerEMEUtils</code></td>
+<td>Reads GStreamer protection metadata from a <code>GstBuffer</code> (CENC and WebM encryption formats) and populates a <code>BufferProtectionMetadata</code> struct with key ID, IV, subsample map, and cipher mode for downstream attachment to media segments.</td>
+<td><code>GStreamerEMEUtils.cpp</code>, <code>GStreamerEMEUtils.h</code></td>
+</tr>
+<tr>
+<td><code>GStreamerMSEUtils</code></td>
+<td>Utility functions for capabilities setup: translates GstCaps structures into Rialto-native types (<code>Layout</code>, <code>Format</code>, <code>StreamFormat</code>, <code>SegmentAlignment</code>, codec data, Dolby Vision profile). Also sets supported caps on element classes using <code>IMediaPipelineCapabilities</code>.</td>
+<td><code>GStreamerMSEUtils.cpp</code>, <code>GStreamerMSEUtils.h</code></td>
+</tr>
+<tr>
+<td><code>LogToGstHandler</code></td>
+<td>Implements <code>IClientLogHandler</code> to redirect Rialto client library internal log messages to the GStreamer debug logging system.</td>
+<td><code>LogToGstHandler.cpp</code>, <code>LogToGstHandler.h</code></td>
+</tr>
+<tr>
+<td><code>Timer</code> / <code>TimerFactory</code></td>
+<td>Provides one-shot and periodic timer functionality used by the web audio client to schedule periodic data writes. Each <code>Timer</code> runs its own <code>std::thread</code>.</td>
+<td><code>Timer.cpp</code>, <code>Timer.h</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="component-interactions">Component Interactions</h2>
+<p>rialto-gstreamer communicates upward with the GStreamer pipeline through standard GStreamer pad and element APIs, and downward with the Rialto server through the Rialto Client library interfaces over IPC.</p>
+<h3 id="interaction-matrix">Interaction Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Target Component / Layer</th>
+<th>Interaction Purpose</th>
+<th>Key APIs / Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rialto Client Library</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>IMediaPipeline</code></td>
+<td>Load, play, pause, stop, seek, rate change, window set, and source management for MSE playback</td>
+<td><code>load()</code>, <code>play()</code>, <code>pause()</code>, <code>stop()</code>, <code>attachSource()</code>, <code>removeSource()</code>, <code>allSourcesAttached()</code>, <code>addSegment()</code>, <code>haveData()</code>, <code>flush()</code>, <code>setSourcePosition()</code>, <code>setPlaybackRate()</code>, <code>setVideoWindow()</code>, <code>renderFrame()</code>, <code>switchSource()</code></td>
+</tr>
+<tr>
+<td><code>IMediaPipelineClient</code></td>
+<td>Receive server-driven notifications for playback state, position, duration, data requests, QoS, underflow, errors, and flush completion</td>
+<td><code>notifyPlaybackState()</code>, <code>notifyPosition()</code>, <code>notifyDuration()</code>, <code>notifyNeedMediaData()</code>, <code>notifyQos()</code>, <code>notifyBufferUnderflow()</code>, <code>notifyPlaybackError()</code>, <code>notifySourceFlushed()</code>, <code>notifyFirstFrameReceived()</code>, <code>notifyPlaybackInfo()</code></td>
+</tr>
+<tr>
+<td><code>IWebAudioPlayer</code></td>
+<td>Open, write, play, pause, and close web audio sessions</td>
+<td><code>open()</code>, <code>writeBuffer()</code>, <code>play()</code>, <code>pause()</code>, <code>setVolume()</code>, <code>getVolume()</code></td>
+</tr>
+<tr>
+<td><code>IWebAudioPlayerClient</code></td>
+<td>Receive server-driven notifications for web audio playback state transitions</td>
+<td><code>notifyState()</code></td>
+</tr>
+<tr>
+<td><code>IControl</code></td>
+<td>Register as a Rialto control client to receive application state transitions</td>
+<td><code>IControl::registerClient()</code>, <code>notifyApplicationState()</code></td>
+</tr>
+<tr>
+<td><code>IMediaPipelineCapabilities</code></td>
+<td>Query supported MIME types at sink element class initialization to populate GstCaps; query supported audio-source properties to decide which conditional GObject properties to install</td>
+<td><code>getSupportedMimeTypes()</code>, <code>getSupportedProperties()</code></td>
+</tr>
+<tr>
+<td><strong>GStreamer Pipeline</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GStreamer upstream</td>
+<td>Receive media buffers pushed via the pad chain function and queue them for on-demand delegate consumption</td>
+<td><code>gst_pad_set_chain_function()</code>, <code>handleBuffer()</code></td>
+</tr>
+<tr>
+<td>GStreamer bus</td>
+<td>Post EOS, error, state-change, and QoS messages upstream</td>
+<td><code>gst_element_post_message()</code>, <code>gst_message_new_eos()</code>, <code>gst_message_new_error()</code></td>
+</tr>
+<tr>
+<td>GStreamer pad events</td>
+<td>Handle CAPS, SEGMENT, EOS, FLUSH_START, FLUSH_STOP, SEEK events</td>
+<td><code>gst_pad_event_default()</code>, <code>GST_EVENT_*</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-published">Events Published</h3>
+<table>
+<thead>
+<tr>
+<th>Event Name</th>
+<th>GStreamer Signal / Message</th>
+<th>Trigger Condition</th>
+<th>Subscriber Components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>first-video-frame-callback</code></td>
+<td>GObject signal on <code>RialtoGStreamerMSEVideoSink</code></td>
+<td><code>notifyFirstFrameReceived</code> received from Rialto server for video source</td>
+<td>GStreamer pipeline / application</td>
+</tr>
+<tr>
+<td><code>first-audio-frame-callback</code></td>
+<td>GObject signal on <code>RialtoGStreamerMSEAudioSink</code></td>
+<td><code>notifyFirstFrameReceived</code> received from Rialto server for audio source</td>
+<td>GStreamer pipeline / application</td>
+</tr>
+<tr>
+<td><code>buffer-underflow-callback</code></td>
+<td>GObject signal on <code>RialtoMSEBaseSink</code></td>
+<td><code>notifyBufferUnderflow</code> received from Rialto server</td>
+<td>GStreamer pipeline / application</td>
+</tr>
+<tr>
+<td>EOS message</td>
+<td><code>GstMessageEOS</code> on pipeline bus</td>
+<td><code>notifyPlaybackState(END_OF_STREAM)</code> from Rialto server</td>
+<td>GStreamer pipeline</td>
+</tr>
+<tr>
+<td>Error message</td>
+<td><code>GstMessageError</code> on pipeline bus</td>
+<td><code>notifyPlaybackError(DECRYPTION)</code> from Rialto server</td>
+<td>GStreamer pipeline</td>
+</tr>
+<tr>
+<td>Application message</td>
+<td><code>GstMessageApplication</code> (<code>HDCPProtectionFailure</code>) on pipeline bus</td>
+<td><code>notifyPlaybackError(OUTPUT_PROTECTION)</code> from Rialto server</td>
+<td>GStreamer pipeline</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ipc-flow-patterns">IPC Flow Patterns</h3>
+<p><strong>Primary Request / Response Flow:</strong></p>
+<p>GStreamer state transitions, property changes, and playback control operations are forwarded synchronously (via <code>callInEventLoop</code>) or asynchronously (via <code>postMessage</code>) through the <code>MessageQueue</code> worker thread to the Rialto Client library, which serializes them over IPC to the Rialto server.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant GSTPipeline as GStreamer Pipeline
+    participant Delegate as PullModePlaybackDelegate
+    participant MsgQueue as MessageQueue Worker
+    participant RialtoBackend as MediaPlayerClientBackend
+    participant RialtoServer as Rialto Server
+
+    GSTPipeline-&gt;&gt;Delegate: PAUSED_TO_PLAYING state change
+    Delegate-&gt;&gt;MsgQueue: callInEventLoop(play)
+    MsgQueue-&gt;&gt;RialtoBackend: play()
+    RialtoBackend-&gt;&gt;RialtoServer: IPC play request
+    RialtoServer--&gt;&gt;RialtoBackend: acknowledged
+    RialtoBackend--&gt;&gt;MsgQueue: result
+    MsgQueue--&gt;&gt;Delegate: play result
+    Delegate--&gt;&gt;GSTPipeline: GST_STATE_CHANGE_ASYNC / SUCCESS</code></pre>
+<p><strong>Event Notification Flow:</strong></p>
+<p>Most Rialto server callbacks arrive on the IPC receiver thread, are immediately wrapped as <code>Message</code> objects and posted to the backend <code>MessageQueue</code>, then processed on the worker thread to update pipeline state or propagate events into the GStreamer pipeline. Two exceptions bypass the queue: <code>notifyPlaybackInfo</code> updates a mutex-protected <code>PlaybackInfo</code> cache directly, and web audio <code>notifyState</code> calls delegate EOS/error/state handlers synchronously on the IPC thread. Data-request notifications (<code>notifyNeedMediaData</code>) additionally hand off to a per-source <code>BufferPuller</code> queue, which dequeues the buffered sample, parses it, and calls <code>addSegment</code> directly from its own thread, before the backend queue sends <code>haveData</code> back to the Rialto server.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant RialtoServer as Rialto Server IPC Thread
+    participant MPClient as GStreamerMSEMediaPlayerClient
+    participant MsgQueue as MessageQueue Worker
+    participant Delegate as PullModePlaybackDelegate
+    participant GSTPipeline as GStreamer Pipeline
+
+    RialtoServer-&gt;&gt;MPClient: notifyPlaybackState(END_OF_STREAM)
+    MPClient-&gt;&gt;MsgQueue: postMessage(PlaybackStateMessage)
+    MsgQueue-&gt;&gt;MPClient: handle PlaybackStateMessage
+    MPClient-&gt;&gt;Delegate: handleEos()
+    Delegate-&gt;&gt;GSTPipeline: gst_element_post_message(EOS)</code></pre>
+<hr/>
+<h2 id="implementation-details">Implementation Details</h2>
+<h3 id="major-hal-apis-integration">Major HAL APIs Integration</h3>
+<p>Hardware-level operations are handled by the Rialto server. The Rialto Client APIs listed below represent the full southbound API surface of this component.</p>
+<table>
+<thead>
+<tr>
+<th>Rialto Client API</th>
+<th>Purpose</th>
+<th>Implementation File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createMediaPlayerBackend()</code></td>
+<td>Creates a media player session on the Rialto server with max video resolution constraints</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>load(MSE, url)</code></td>
+<td>Loads the MSE media type into the Rialto pipeline</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>attachSource()</code></td>
+<td>Registers an audio, video, or subtitle source with the Rialto pipeline</td>
+<td><code>PullModePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>removeSource()</code></td>
+<td>Detaches a source from the Rialto pipeline</td>
+<td><code>PullModePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>allSourcesAttached()</code></td>
+<td>Signals that all sources have been attached and the pipeline may proceed</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>addSegment()</code></td>
+<td>Submits a parsed media segment (with timestamps and optional encryption metadata) to the Rialto pipeline</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>haveData()</code></td>
+<td>Notifies the Rialto server of the data submission status for a given <code>NeedData</code> request ID</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>play()</code></td>
+<td>Starts or resumes playback</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>pause()</code></td>
+<td>Pauses playback</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>stop()</code></td>
+<td>Stops playback and resets the pipeline</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>flush()</code></td>
+<td>Issues a flush for a specific source, with optional time reset</td>
+<td><code>PullModePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setSourcePosition()</code></td>
+<td>Sets the decode position for a source after a seek or discontinuity</td>
+<td><code>PullModePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setPlaybackRate()</code></td>
+<td>Changes the playback rate for trick-play</td>
+<td><code>PullModePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setVideoWindow()</code></td>
+<td>Sets the video output rectangle</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>renderFrame()</code></td>
+<td>Requests a single frame render (frame-step on preroll)</td>
+<td><code>PullModeVideoPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setVolume()</code></td>
+<td>Sets audio volume with optional fade duration and ease type</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>getVolume()</code></td>
+<td>Queries current audio volume</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setMute()</code></td>
+<td>Sets mute state per source</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code>, <code>PullModeSubtitlePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>getMute()</code></td>
+<td>Queries mute state</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setLowLatency()</code></td>
+<td>Enables or disables low-latency audio mode</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setSync()</code> / <code>setSyncOff()</code></td>
+<td>Controls audio/video synchronization behavior</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setStreamSyncMode()</code></td>
+<td>Sets the stream synchronization mode per source</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setBufferingLimit()</code> / <code>setUseBuffering()</code></td>
+<td>Controls media buffering limits and behavior</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setImmediateOutput()</code></td>
+<td>Enables or disables immediate output mode for the video decoder</td>
+<td><code>PullModeVideoPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setReportDecodeErrors()</code></td>
+<td>Enables or disables decode error reporting per source</td>
+<td><code>PullModeVideoPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>getStats()</code></td>
+<td>Retrieves rendered and dropped frame counts</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>getQueuedFrames()</code></td>
+<td>Retrieves the count of frames queued in the Rialto server pipeline</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>getDuration()</code></td>
+<td>Queries the current media duration</td>
+<td><code>GStreamerMSEMediaPlayerClient.cpp</code></td>
+</tr>
+<tr>
+<td><code>setTextTrackIdentifier()</code></td>
+<td>Sets the text track identifier for subtitle selection</td>
+<td><code>PullModeSubtitlePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>setSubtitleOffset()</code></td>
+<td>Sets a timing offset for subtitle streams</td>
+<td><code>PullModeSubtitlePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>processAudioGap()</code></td>
+<td>Notifies the server of an audio gap or discontinuity</td>
+<td><code>PullModeAudioPlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>switchSource()</code></td>
+<td>Switches the codec or format of an attached source without tearing down the pipeline</td>
+<td><code>PullModePlaybackDelegate.cpp</code></td>
+</tr>
+<tr>
+<td><code>IControl::registerClient()</code></td>
+<td>Registers the sink as a Rialto control client to receive application state notifications</td>
+<td><code>ControlBackend.h</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-implementation-logic">Key Implementation Logic</h3>
+<ul>
+<li><strong>State / Lifecycle Management</strong>: GStreamer state transition handling is split between the sink element (<code>change_state</code> virtual) and the delegate. The delegate's <code>changeState</code> method executes the Rialto-side transition (create backend, attach source, play, pause, stop) and returns a <code>GstStateChangeReturn</code> value. READY→NULL resets the delegate pointer in the base sink, releasing all Rialto session resources.</li>
+<li>Sink element state dispatch: <code>RialtoGStreamerMSEBaseSink.cpp</code></li>
+<li>
+<p>Rialto session lifecycle: <code>PullModePlaybackDelegate.cpp</code>, <code>GStreamerMSEMediaPlayerClient.cpp</code></p>
+</li>
+<li>
+<p><strong>Event Processing</strong>: Most Rialto server callbacks are received on the IPC thread and posted immediately to the backend <code>MessageQueue</code> as typed <code>Message</code> subclasses (<code>notifyPlaybackInfo</code> and web audio <code>notifyState</code> are exceptions — they update state or invoke delegate handlers directly on the IPC thread). For data requests, the backend worker thread hands off to the attached source's <code>BufferPuller</code>, whose own <code>IMessageQueue</code> dequeues the buffered sample, parses it, and calls <code>addSegment</code> directly from the <code>BufferPuller</code> thread; the outcome is then posted back to the backend queue, which sends <code>haveData</code> to the Rialto server. Other server callbacks (playback state, position, QoS, underflow) are processed serially on the backend worker thread without this additional hop.</p>
+</li>
+<li>Message dispatch: <code>GStreamerMSEMediaPlayerClient.cpp</code></li>
+<li>
+<p>Buffer pull: <code>GStreamerMSEMediaPlayerClient.cpp</code> (<code>BufferPuller</code>, <code>PullBufferMessage</code>)</p>
+</li>
+<li>
+<p><strong>Error Handling Strategy</strong>: Errors from Rialto Client calls are checked for boolean return values; failures are logged with <code>GST_ERROR_OBJECT</code> and, where appropriate, propagated as <code>GstMessageError</code> on the pipeline bus. <code>notifyPlaybackError(DECRYPTION)</code> maps to a GStreamer error message via the delegate's <code>handleError()</code>, while <code>notifyPlaybackError(OUTPUT_PROTECTION)</code> instead posts an <code>HDCPProtectionFailure</code> application message rather than failing the pipeline. State change failures return <code>GST_STATE_CHANGE_FAILURE</code>, which propagates naturally through the GStreamer state machine.</p>
+</li>
+<li>
+<p><strong>Logging &amp; Diagnostics</strong>: GStreamer debug categories are defined per sink element (<code>RialtoMSEBaseSinkDebug</code>, <code>RialtoMSEVideoSinkDebug</code>, <code>RialtoMSEAudioSinkDebug</code>, <code>RialtoMSESubtitleSinkDebug</code>, <code>RialtoWebAudioSinkDebug</code>) and a shared plugin-level category (<code>rialtoGStreamerCat</code>). Internal Rialto client library logs are redirected to the GStreamer logging system via <code>LogToGstHandler</code>. When the <code>USE_ETHANLOG</code> compile-time flag is set, <code>LogToGstHandler</code> selects a mutually exclusive set of logging macros, so logs go to EthanLog instead of the GStreamer log — not to both.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="configuration">Configuration</h2>
+<h3 id="key-configuration-parameters">Key Configuration Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RIALTO_SOCKET_PATH</code></td>
+<td>Environment variable (string)</td>
+<td>Not set</td>
+<td>Path to the Rialto server Unix domain socket. When set, sink elements are registered at maximum GStreamer rank, enabling automatic selection by the pipeline. When unset, the rank resolves to zero and <code>rialto_mse_sinks_init</code> returns before any <code>gst_element_register</code> call — the sink factories are not registered at all, so even explicit <code>gst_element_factory_make</code> fails.</td>
+</tr>
+<tr>
+<td><code>RIALTO_SINKS_RANK</code></td>
+<td>Environment variable (unsigned integer)</td>
+<td>Not set</td>
+<td>Overrides the GStreamer element rank for all registered sink elements. When set, takes precedence over the rank derived from <code>RIALTO_SOCKET_PATH</code>.</td>
+</tr>
+<tr>
+<td><code>max-video-width</code></td>
+<td>GObject property (uint)</td>
+<td>3840</td>
+<td>Maximum video width constraint passed to the Rialto server when creating the media player backend.</td>
+</tr>
+<tr>
+<td><code>max-video-height</code></td>
+<td>GObject property (uint)</td>
+<td>2160</td>
+<td>Maximum video height constraint passed to the Rialto server when creating the media player backend.</td>
+</tr>
+<tr>
+<td><code>volume</code></td>
+<td>GObject property (double)</td>
+<td>1.0</td>
+<td>Audio volume level (0.0–1.0) forwarded to the Rialto audio pipeline.</td>
+</tr>
+<tr>
+<td><code>mute</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Audio or subtitle mute state forwarded to the Rialto pipeline.</td>
+</tr>
+<tr>
+<td><code>low-latency</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Audio sink. Enables low-latency audio mode for gaming (no audio decoding, no A/V sync). Installed only when reported by <code>IMediaPipelineCapabilities::getSupportedProperties(AUDIO)</code>.</td>
+</tr>
+<tr>
+<td><code>limit-buffering-ms</code></td>
+<td>GObject property (uint)</td>
+<td>750</td>
+<td>Audio sink. Buffering threshold in milliseconds (0-20000) used when <code>use-buffering</code> is enabled; forwarded via <code>setBufferingLimit()</code>. Installed unconditionally — its presence is not evidence of backend capability support.</td>
+</tr>
+<tr>
+<td><code>use-buffering</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Audio sink. Emit <code>GST_MESSAGE_BUFFERING</code> based on low-/high-percent thresholds; forwarded via <code>setUseBuffering()</code>.</td>
+</tr>
+<tr>
+<td><code>immediate-output</code></td>
+<td>GObject property (bool)</td>
+<td>true</td>
+<td>Enables immediate output mode for the video decoder in the Rialto server.</td>
+</tr>
+<tr>
+<td><code>syncmode-streaming</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Enables streaming sync mode for video playback.</td>
+</tr>
+<tr>
+<td><code>rectangle</code></td>
+<td>GObject property (string)</td>
+<td><code>"0,0,1920,1080"</code></td>
+<td>Video display rectangle as <code>"x,y,width,height"</code> forwarded to the Rialto server.</td>
+</tr>
+<tr>
+<td><code>frame-step-on-preroll</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Video sink. Allow frame stepping on preroll into pause (issues <code>renderFrame()</code>).</td>
+</tr>
+<tr>
+<td><code>report-decode-errors</code></td>
+<td>GObject property (bool, write-only)</td>
+<td>false</td>
+<td>Video sink. Enable reporting of decode errors via <code>setReportDecodeErrors()</code>.</td>
+</tr>
+<tr>
+<td><code>report-output-protection</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Audio and video sinks. Not forwarded to the Rialto server. <code>false</code>: output protection (HDCP) loss is not reported; protected frames are dropped silently. <code>true</code>: one <code>GST_STREAM_ERROR_DECRYPT</code> error per loss. In both cases restoring output protection posts the <code>HDCPProtectionFailure</code> application message.</td>
+</tr>
+<tr>
+<td><code>show-video-window</code></td>
+<td>GObject property (bool, write-only)</td>
+<td>true</td>
+<td>Video sink. Make the video window visible (<code>true</code>) or hidden (<code>false</code>).</td>
+</tr>
+<tr>
+<td><code>queued-frames</code></td>
+<td>GObject property (uint, read-only)</td>
+<td>0</td>
+<td>Video sink. Number of frames currently queued in the decoder.</td>
+</tr>
+<tr>
+<td><code>is-master</code></td>
+<td>GObject property (bool, read-only)</td>
+<td>true</td>
+<td>Video sink. Whether the platform is video master.</td>
+</tr>
+<tr>
+<td><code>video_pts</code></td>
+<td>GObject property (int64, read-only)</td>
+<td>0</td>
+<td>Video sink. Current video PTS value.</td>
+</tr>
+<tr>
+<td><code>maxVideoWidth</code> / <code>maxVideoHeight</code></td>
+<td>GObject property (uint)</td>
+<td>3840 / 2160</td>
+<td>Video sink. Deprecated aliases for <code>max-video-width</code> / <code>max-video-height</code>.</td>
+</tr>
+<tr>
+<td><code>web-audio</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Audio sink. Enable web-audio mode; must be set before NULL→READY. When set, the sink uses <code>PushModeAudioPlaybackDelegate</code> instead of <code>PullModeAudioPlaybackDelegate</code>.</td>
+</tr>
+<tr>
+<td><code>async</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Audio and subtitle sinks. Asynchronous mode.</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>GObject property (GstStructure, write-only)</td>
+<td>—</td>
+<td>Audio sink. Signals an audio gap/discontinuity via <code>processAudioGap()</code>.</td>
+</tr>
+<tr>
+<td><code>audio-fade</code></td>
+<td>GObject property (string, write-only)</td>
+<td><code>"100,0,L"</code></td>
+<td>Audio sink. Start audio fade: <code>vol[0-100],duration ms,easetype</code>.</td>
+</tr>
+<tr>
+<td><code>fade-volume</code></td>
+<td>GObject property (uint, read-only)</td>
+<td>0</td>
+<td>Audio sink. Current fade volume (0-100).</td>
+</tr>
+<tr>
+<td><code>sync</code> / <code>sync-off</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Audio sink. Clock sync / free-running audio. Installed only when reported by <code>IMediaPipelineCapabilities::getSupportedProperties(AUDIO)</code>. <code>sync-off</code> must be set before PLAYING.</td>
+</tr>
+<tr>
+<td><code>stream-sync-mode</code></td>
+<td>GObject property (int)</td>
+<td>0</td>
+<td>Audio sink. Stream sync mode (0 = no frame sync, 1 = next frame sync after decode). Capability-gated like <code>sync</code>/<code>sync-off</code>.</td>
+</tr>
+<tr>
+<td><code>single-path-stream</code></td>
+<td>GObject property (bool)</td>
+<td>false</td>
+<td>Base sink. Single-path stream flag forwarded to the Rialto source configuration.</td>
+</tr>
+<tr>
+<td><code>streams-number</code></td>
+<td>GObject property (int)</td>
+<td>1</td>
+<td>Base sink. Deprecated fallback stream count used when coordinating <code>allSourcesAttached()</code>. The <code>streams-info</code> context takes precedence, followed by parent (playbin) properties; this property only supplies counts when neither is available, so setting it does not override explicit stream information.</td>
+</tr>
+<tr>
+<td><code>has-drm</code></td>
+<td>GObject property (bool)</td>
+<td>true</td>
+<td>Base sink. Whether the source stream carries DRM; feeds the <code>hasDrm</code> flag in the media source configuration.</td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td>GObject property (pointer, read-only)</td>
+<td>—</td>
+<td>Base sink. Pointer to a <code>GstStructure</code> containing playback statistics.</td>
+</tr>
+<tr>
+<td><code>enable-last-sample</code> / <code>last-sample</code></td>
+<td>GObject property (bool / boxed)</td>
+<td>false / —</td>
+<td>Base sink. Enable the <code>last-sample</code> property; <code>last-sample</code> returns the most recent sample received by the sink.</td>
+</tr>
+<tr>
+<td><code>text-track-identifier</code></td>
+<td>GObject property (string)</td>
+<td>not set (valid: CC[1-4], TEXT[1-4], SERVICE[1-64])</td>
+<td>Subtitle sink. Text track identifier forwarded to the Rialto pipeline.</td>
+</tr>
+<tr>
+<td><code>window-id</code></td>
+<td>GObject property (uint)</td>
+<td>0</td>
+<td>Subtitle sink. Window ID placeholder (0-256).</td>
+</tr>
+<tr>
+<td><code>ts-offset</code></td>
+<td>GObject property (int64)</td>
+<td>0</td>
+<td>Web audio sink. Timestamp offset; marked not supported - the web audio sink does not require source synchronisation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="runtime-configuration">Runtime Configuration</h3>
+<p>Sink rank can be configured at runtime before the GStreamer pipeline is instantiated by setting environment variables:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Enable Rialto sinks with automatic maximum rank</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">RIALTO_SOCKET_PATH</span><span class="o">=</span>/tmp/rialto-0
+
+<span class="c1"># Override sink rank explicitly</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">RIALTO_SINKS_RANK</span><span class="o">=</span><span class="m">268435455</span>
+</code></pre></div>
+<h3 id="configuration-persistence">Configuration Persistence</h3>
+<p>Properties set before the NULL→READY transition are queued in <code>m_queuedProperties</code> and applied to the delegate once it is initialized.</p>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<div class="bottom-banner compact-footer">
+<!-- Left Section: Logo and Copyright -->
+<div class="footer-left">
+<img alt="RDK Logo" class="rdk-logo" src="../../../assets/logo.png"/>
+<p class="copyright">Copyright © 2025 RDK Management, LLC. For more information, please visit:<a href="https://rdkcentral.com/"> www.rdkcentral.com.</a></p>
+</div>
+<!-- Right Section: Links and Support -->
+<div class="footer-right">
+<!-- Explore RDK -->
+<div class="banner-group">
+<h3>Explore RDK</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../preview-rdk/docs/getting-started">Getting Started</a></li>
+<li><a href="../../../devices/docs/">Devices</a></li>
+<li><a href="../../../preview-rdk/docs/getting-started">Tools</a></li>
+<li><a href="../../../entertainment/docs/sample_home1">Entsample1</a></li>
+<li><a href="../../../entertainment/docs/sample_home3">Entsample3</a></li>
+</ul>
+</div>
+</div>
+<!-- Device Management -->
+<div class="banner-group">
+<h3>Device Management</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../device-management/docs/XConf">XConf</a></li>
+<li><a href="../../../device-management/docs/Telemetry">Telemetry</a></li>
+<li><a href="../../../device-management/docs/Webpa">Web PA</a></li>
+<li><a href="../../../device-management/docs/TR369">TR 369</a></li>
+</ul>
+</div>
+</div>
+<!-- Explore RDK -->
+<div class="banner-group">
+<h3>Test &amp; Certification</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="https://wiki.rdkcentral.com/pages/viewpage.action?pageId=131729119">RDK Certification</a></li>
+<li><a href="../../../rdkv_template/">Video Template</a></li>
+<li><a href="../../../tools/docs/Automatics/">Automatics</a></li>
+</ul>
+</div>
+</div>
+<!-- Resources-->
+<div class="banner-group">
+<h3>Resources</h3>
+<div class="sub-columns">
+<ul>
+<li><a href="../../../kavia/ ">Kavia</a></li>
+<li><a href="../../../sitemap">Quick Links</a></li>
+<li><a href="../../../sitemap.xml">Site Map</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.tabs", "toc.follow", "navigation.top", "content.code.copy", "content.code.annotate", "content.action.edit", "content.tabs.link", "content.tabs", "content.width"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../../assets/javascripts/extra.js"></script>
+</div></body>
+</html>
