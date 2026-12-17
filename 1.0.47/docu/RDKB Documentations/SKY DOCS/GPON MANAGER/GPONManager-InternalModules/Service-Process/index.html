@@ -4378,13 +4378,13 @@
 <hr/>
 <h2 id="architecture">Architecture</h2>
 <pre class="mermaid"><code>graph LR
-    OS["Operating System\n(POSIX signals, fork)"]
-    MAIN["ssp_main.c\nmain() / daemonize() / sig_handler()"]
+    OS["Operating System&lt;br/&gt;(POSIX signals, fork)"]
+    MAIN["ssp_main.c&lt;br/&gt;main() / daemonize() / sig_handler()"]
     DISPATCH["cmd_dispatch()"]
-    MBI["ssp_messagebus_interface.c\nssp_Mbi_MessageBusEngage()"]
-    ACTION["ssp_action.c\nssp_create() / ssp_engage() / ssp_cancel()"]
-    CPE["DSLH CPE Controller\n(CCSP Framework)"]
-    CCD["CCD Interface\n(Component health, logging, memory)"]
+    MBI["ssp_messagebus_interface.c&lt;br/&gt;ssp_Mbi_MessageBusEngage()"]
+    ACTION["ssp_action.c&lt;br/&gt;ssp_create() / ssp_engage() / ssp_cancel()"]
+    CPE["DSLH CPE Controller&lt;br/&gt;(CCSP Framework)"]
+    CCD["CCD Interface&lt;br/&gt;(Component health, logging, memory)"]
 
     OS --&gt; MAIN
     MAIN --&gt; DISPATCH
@@ -4456,8 +4456,8 @@
 <h4 id="outputs">Outputs</h4>
 <ul>
 <li>PID written to <code>/var/tmp/gponmanager.pid</code>.</li>
-<li>Sentinel file <code>/tmp/GponMgrDml_Initialized</code> created after DML init (via <code>system()</code> call).</li>
-<li>In daemon mode: enters <code>while(1) { sleep(30); }</code> loop.</li>
+<li>Sentinel file <code>/tmp/GponMgrDml_Initialized</code> created with <code>system("touch ...")</code> after <code>cmd_dispatch('e')</code> and <code>Cdm_Init()</code> succeed.</li>
+<li>In daemon mode: enters <code>while(1) { sleep(30); }</code>. With <code>-c</code>, reads commands from stdin until <code>q</code>.</li>
 </ul>
 <h4 id="processing">Processing</h4>
 <ol>
@@ -4476,7 +4476,7 @@
 <hr/>
 <h3 id="daemonize"><code>daemonize()</code></h3>
 <h4 id="purpose_1">Purpose</h4>
-<p>Forks the process to background, calls <code>setsid()</code> to create a new session, and redirects standard file descriptors to <code>/dev/null</code> in release builds.</p>
+<p>Forks the process to background and calls <code>setsid()</code> to create a new session. Unless <code>_DEBUG</code> is defined, it redirects stdin, stdout and stderr to <code>/dev/null</code>.</p>
 <hr/>
 <h3 id="cmd_dispatch"><code>cmd_dispatch()</code></h3>
 <h4 id="purpose_2">Purpose</h4>
@@ -4510,7 +4510,7 @@
 <hr/>
 <h3 id="ssp_create"><code>ssp_create()</code></h3>
 <h4 id="purpose_3">Purpose</h4>
-<p>Allocates and initialises the component data structures. Creates the CCD interface (<code>CCSP_CCD_INTERFACE</code>) and the library callback interface (<code>DSLH_LCB_INTERFACE</code>), and creates the DSLH CPE Controller object.</p>
+<p>Allocates and initialises the component data structures. Creates the CCD interface (<code>CCSP_CCD_INTERFACE</code>) and the library callback interface (<code>DSLH_LCB_INTERFACE</code>), and creates the DSLH CPE Controller object. Returns <code>ANSC_STATUS_RESOURCES</code> if an allocation fails.</p>
 <h4 id="processing_1">Processing</h4>
 <ol>
 <li>Allocates <code>COMPONENT_COMMON_GPON_MANAGER</code> and initialises it via <code>ComponentCommonDmInit</code>.</li>
@@ -4522,20 +4522,19 @@
 <hr/>
 <h3 id="ssp_engage"><code>ssp_engage()</code></h3>
 <h4 id="purpose_4">Purpose</h4>
-<p>Engages the DSLH CPE Controller and registers the GPON Manager data model with the CCSP Component Registry.</p>
+<p>Engages the DSLH CPE Controller and registers the GPON Manager data model with the CCSP Component Registry. Always returns <code>ANSC_STATUS_SUCCESS</code>; the registration result only controls the health value.</p>
 <h4 id="processing_2">Processing</h4>
 <ol>
 <li>Sets component health to Yellow.</li>
-<li>Adds <code>DSLH_LCB_INTERFACE</code>, <code>CCC_MBI_INTERFACE</code>, and <code>CCSP_CCD_INTERFACE</code> to the CPE Controller.</li>
-<li>Sets the D-Bus handle on the CPE Controller.</li>
-<li>Calls <code>pDslhCpeController-&gt;Engage()</code>, which in turn calls <code>GponMgrDml_Init()</code> (via the LCB interface).</li>
+<li>Adds <code>DSLH_LCB_INTERFACE</code>, <code>CCC_MBI_INTERFACE</code>, and <code>CCSP_CCD_INTERFACE</code> to the CPE Controller, and sets the D-Bus handle.</li>
+<li>Calls <code>pDslhCpeController-&gt;Engage()</code>. The controller uses the LCB interface to call <code>GponMgrDml_Init()</code> (<code>InitLibrary</code>).</li>
 <li>Calls <code>pDslhCpeController-&gt;RegisterCcspDataModel2()</code> with the CR name, <code>DMPackCreateDataModelXML</code>, component name, version, path, and subsystem prefix.</li>
 <li>On success, sets component health to Green.</li>
 </ol>
 <hr/>
 <h3 id="ssp_cancel"><code>ssp_cancel()</code></h3>
 <h4 id="purpose_5">Purpose</h4>
-<p>Deregisters the component from the CCSP Component Registry, cancels the CPE Controller, and frees all allocated resources.</p>
+<p>Deregisters the component from the CCSP Component Registry (<code>CcspBaseIf_unregisterComponent</code>), cancels the CPE Controller, and frees the CCD interface and component object. Returns immediately if the component object does not exist.</p>
 <hr/>
 <h3 id="ccd-interface-functions">CCD Interface Functions</h3>
 <p>Implement the <code>CCSP_CCD_INTERFACE</code> required by the CCSP framework for component health and logging management.</p>
@@ -4549,65 +4548,74 @@
 <tbody>
 <tr>
 <td><code>ssp_CcdIfGetComponentName()</code></td>
-<td>Returns <code>COMPONENT_NAME_GPON_MANAGER</code></td>
+<td>Returns the component name</td>
 </tr>
 <tr>
 <td><code>ssp_CcdIfGetComponentVersion()</code></td>
-<td>Returns component version (<code>1</code>)</td>
+<td>Returns the component version (<code>1</code>)</td>
+</tr>
+<tr>
+<td><code>ssp_CcdIfGetComponentAuthor()</code></td>
+<td>Returns the author string</td>
 </tr>
 <tr>
 <td><code>ssp_CcdIfGetComponentHealth()</code></td>
-<td>Returns current health: Red / Yellow / Green</td>
+<td>Returns the health value (Red / Yellow / Green)</td>
 </tr>
 <tr>
 <td><code>ssp_CcdIfGetComponentState()</code></td>
-<td>Returns current state: Initializing / Running / Blocked</td>
+<td>Returns the state field (always Running)</td>
 </tr>
 <tr>
 <td><code>ssp_CcdIfGetLoggingEnabled()</code> / <code>ssp_CcdIfSetLoggingEnabled()</code></td>
-<td>Controls RDK trace logging</td>
+<td>Reads or sets the logging flag; setting it updates the RDK trace level</td>
 </tr>
 <tr>
 <td><code>ssp_CcdIfGetLoggingLevel()</code> / <code>ssp_CcdIfSetLoggingLevel()</code></td>
-<td>Controls RDK trace level</td>
+<td>Reads or sets the trace level</td>
 </tr>
 <tr>
 <td><code>ssp_CcdIfGetMemConsumed()</code></td>
-<td>Returns live memory consumption via <code>AnscGetComponentMemorySize()</code></td>
+<td>Returns current memory consumption</td>
 </tr>
 <tr>
 <td><code>ssp_CcdIfGetMemMaxUsage()</code></td>
-<td>Returns peak memory usage from <code>g_ulAllocatedSizePeak</code></td>
+<td>Returns peak memory usage</td>
+</tr>
+<tr>
+<td><code>ssp_CcdIfGetMemMinUsage()</code></td>
+<td>Returns the stored minimum memory usage</td>
+</tr>
+<tr>
+<td><code>ssp_CcdIfApplyChanges()</code></td>
+<td>Returns success (settings take effect immediately)</td>
 </tr>
 </tbody>
 </table>
 <hr/>
 <h2 id="data-structures">Data Structures</h2>
-<div class="highlight"><pre><span></span><code><span class="c1">// Example only.</span>
-<span class="c1">// Replace with actual data structures.</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_COMPONENT_COMMON_GPON_MANAGER</span>
+<p>The component object is defined in <code>ssp_internal.h</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_COMPONENT_COMMON_GPON_MANAGER</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">   </span><span class="n">Name</span><span class="p">;</span><span class="w">         </span><span class="c1">// Component name string</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">Version</span><span class="p">;</span><span class="w">      </span><span class="c1">// Component version</span>
-<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">   </span><span class="n">Author</span><span class="p">;</span><span class="w">       </span><span class="c1">// Author string</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">Health</span><span class="p">;</span><span class="w">       </span><span class="c1">// Red(1) / Yellow(2) / Green(3)</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">State</span><span class="p">;</span><span class="w">        </span><span class="c1">// Initializing(1) / Running(2) / Blocked(3)</span>
-<span class="w">    </span><span class="n">BOOL</span><span class="w">    </span><span class="n">LogEnable</span><span class="p">;</span><span class="w">    </span><span class="c1">// Logging enabled flag</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">LogLevel</span><span class="p">;</span><span class="w">     </span><span class="c1">// CCSP trace level</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">MemMaxUsage</span><span class="p">;</span><span class="w">  </span><span class="c1">// Peak memory usage</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">MemMinUsage</span><span class="p">;</span><span class="w">  </span><span class="c1">// Minimum memory usage</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">MemConsumed</span><span class="p">;</span><span class="w">  </span><span class="c1">// Current memory consumption</span>
+<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">   </span><span class="n">Name</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">Version</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w">   </span><span class="n">Author</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">Health</span><span class="p">;</span><span class="w">        </span><span class="c1">// COMMON_COMPONENT_HEALTH_Red / Yellow / Green</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">State</span><span class="p">;</span><span class="w">         </span><span class="c1">// COMMON_COMPONENT_STATE_Running (set at init, never changed)</span>
+<span class="w">    </span><span class="n">BOOL</span><span class="w">    </span><span class="n">LogEnable</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">LogLevel</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">MemMaxUsage</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">MemMinUsage</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w">   </span><span class="n">MemConsumed</span><span class="p">;</span>
 <span class="p">}</span>
-<span class="n">COMPONENT_COMMON_GPON_MANAGER</span><span class="p">;</span>
+<span class="n">COMPONENT_COMMON_GPON_MANAGER</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">PCOMPONENT_COMMON_GPON_MANAGER</span><span class="p">;</span>
 </code></pre></div>
 <hr/>
 <h2 id="state-management">State Management</h2>
 <pre class="mermaid"><code>stateDiagram-v2
-    [*] --&gt; Red : Process starts\n(ComponentCommonDmInit)
-    Red --&gt; Yellow : ssp_engage() called
-    Yellow --&gt; Green : RegisterCcspDataModel2() succeeds
-    Green --&gt; Red : ssp_cancel() called</code></pre>
+    [*] --&gt; Red : ComponentCommonDmInit()
+    Red --&gt; Yellow : ssp_engage() starts
+    Yellow --&gt; Green : RegisterCcspDataModel2() succeeds</code></pre>
 <p>Health states:</p>
 <table>
 <thead>
@@ -4626,17 +4634,19 @@
 <tr>
 <td>2</td>
 <td><code>COMMON_COMPONENT_HEALTH_Yellow</code></td>
-<td>Engaging, not yet registered</td>
+<td>Engaging, or registration failed</td>
 </tr>
 <tr>
 <td>3</td>
 <td><code>COMMON_COMPONENT_HEALTH_Green</code></td>
-<td>Fully operational</td>
+<td>Data model registered</td>
 </tr>
 </tbody>
 </table>
+<p><code>ssp_cancel()</code> frees the component object and does not reset health.</p>
 <hr/>
 <h2 id="signal-handling">Signal Handling</h2>
+<p>Handlers are registered in <code>main()</code> (<code>ssp_main.c</code>) for <code>SIGTERM</code>, <code>SIGINT</code>, <code>SIGUSR1</code>, <code>SIGUSR2</code>, <code>SIGSEGV</code>, <code>SIGBUS</code>, <code>SIGKILL</code>, <code>SIGFPE</code>, <code>SIGILL</code>, <code>SIGQUIT</code>, <code>SIGHUP</code> and <code>SIGALRM</code>. <code>sig_handler()</code> treats them as follows:</p>
 <table>
 <thead>
 <tr>
@@ -4646,44 +4656,25 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SIGTERM</code></td>
-<td>Exit process</td>
-</tr>
-<tr>
 <td><code>SIGINT</code></td>
-<td>Exit process</td>
+<td>Logs and exits with status 0</td>
 </tr>
 <tr>
-<td><code>SIGUSR1</code></td>
-<td>Log and re-register handler</td>
-</tr>
-<tr>
-<td><code>SIGUSR2</code></td>
-<td>Log</td>
-</tr>
-<tr>
-<td><code>SIGCHLD</code></td>
-<td>Log and re-register handler</td>
-</tr>
-<tr>
-<td><code>SIGPIPE</code></td>
-<td>Log and re-register handler</td>
+<td><code>SIGUSR1</code>, <code>SIGUSR2</code></td>
+<td>Logs only; the process keeps running</td>
 </tr>
 <tr>
 <td><code>SIGALRM</code></td>
-<td>Log warning and re-register handler</td>
+<td>Logs a warning only; the process keeps running</td>
 </tr>
 <tr>
-<td><code>SIGSEGV</code> / <code>SIGBUS</code> / <code>SIGILL</code> / <code>SIGFPE</code> / <code>SIGQUIT</code> / <code>SIGHUP</code></td>
-<td>Print stack backtrace, exit</td>
-</tr>
-<tr>
-<td><code>SIGKILL</code></td>
-<td>Print stack backtrace, exit</td>
+<td><code>SIGTERM</code>, <code>SIGSEGV</code>, <code>SIGBUS</code>, <code>SIGFPE</code>, <code>SIGILL</code>, <code>SIGQUIT</code>, <code>SIGHUP</code></td>
+<td>Prints a stack backtrace, then exits with status 0</td>
 </tr>
 </tbody>
 </table>
-<p>When <code>INCLUDE_BREAKPAD</code> is defined, crash signals are delegated to <code>breakpad_ExceptionHandler()</code>.</p>
+<p><code>SIGKILL</code> cannot be caught, so the process is terminated without a handler.</p>
+<p>When <code>INCLUDE_BREAKPAD</code> is defined, <code>breakpad_ExceptionHandler()</code> is installed and only <code>SIGALRM</code> is registered with <code>sig_handler()</code>.</p>
 <hr/>
 <h2 id="integration-points">Integration Points</h2>
 <h3 id="dependencies">Dependencies</h3>
@@ -4747,29 +4738,29 @@
 <tr>
 <th>Error</th>
 <th>Cause</th>
-<th>Recovery</th>
+<th>Behaviour</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>ANSC_STATUS_RESOURCES</code> from <code>ssp_create()</code></td>
 <td>Memory allocation failure</td>
-<td>Logged; startup aborts</td>
+<td>Return value is ignored by <code>cmd_dispatch('e')</code></td>
 </tr>
 <tr>
-<td>PID file creation failure</td>
+<td><code>/var/tmp/gponmanager.pid</code> cannot be opened</td>
 <td><code>/var/tmp/</code> not writable</td>
-<td>Warning logged; process returns 1</td>
+<td>Warning logged; <code>main()</code> returns 1</td>
 </tr>
 <tr>
 <td><code>Cdm_Init()</code> failure</td>
 <td>Device management init failed</td>
-<td>Error printed to stderr; process exits</td>
+<td>Error printed to stderr; process exits with status 1</td>
 </tr>
 <tr>
 <td><code>RegisterCcspDataModel2()</code> failure</td>
 <td>CR not reachable or DM XML error</td>
-<td>Health stays Yellow; logged</td>
+<td>Health stays Yellow; <code>ssp_engage()</code> still returns success</td>
 </tr>
 </tbody>
 </table>
@@ -4799,8 +4790,8 @@
 <li><a href="../../../../../../preview-rdk/docs/getting-started">Getting Started</a></li>
 <li><a href="../../../../../../devices/docs/">Devices</a></li>
 <li><a href="../../../../../../preview-rdk/docs/getting-started">Tools</a></li>
-<li><a href="../../../../../../entertainment/docs/sample_home1">Entsample1</a></li>
-<li><a href="../../../../../../entertainment/docs/sample_home3">Entsample3</a></li>
+<!-- <li><a href="../../../../../../entertainment/docs/sample_home1">Entsample1</a></li> -->
+<li><a href="../../../../../../entertainment/docs/sample_home3">AltVideohomepage</a></li>
 </ul>
 </div>
 </div>

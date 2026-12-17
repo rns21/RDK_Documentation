@@ -4523,7 +4523,7 @@
 </a>
 <h1 id="firebolt-cpp-client">firebolt-cpp-client</h1>
 <hr/>
-<p><code>firebolt-cpp-client</code> is the C++ implementation of the Firebolt client API for RDK-based devices. It exposes a set of strongly-typed, domain-separated C++ interfaces through a unified accessor (<code>IFireboltAccessor</code>) that applications obtain at runtime. The library connects to the platform's Firebolt service over a WebSocket connection and exchanges messages using the JSON-RPC protocol, with the underlying transport layer (<code>firebolt-cpp-transport</code>) managing the low-level connectivity and protocol handling. At the device level, the library surfaces Firebolt capabilities to native C++ applications by providing ready-to-use interfaces for device information, accessibility settings, app lifecycle, localization, network state, advertising identity, display properties, content discovery, telemetry, text-to-speech, and intent handling. At the module level, each Firebolt domain is encapsulated in its own interface class, with a corresponding concrete implementation that serializes requests to JSON-RPC method calls and deserializes responses back into typed C++ structures.</p>
+<p><code>firebolt-cpp-client</code> is the C++ implementation of the Firebolt client API for RDK-based devices. It exposes a set of strongly-typed, domain-separated C++ interfaces through a unified accessor (<code>IFireboltAccessor</code>) that applications obtain at runtime. The library connects to the platform's Firebolt service over a WebSocket connection and exchanges messages using the JSON-RPC protocol, with the underlying transport layer (<code>firebolt-cpp-transport</code>) managing the low-level connectivity and protocol handling. At the device level, the library surfaces Firebolt capabilities to native C++ applications by providing ready-to-use interfaces for device information, accessibility settings, app lifecycle, localization, network state, advertising identity, display properties, content discovery, telemetry, text-to-speech, speech synthesis, audio state, video output, and intent handling. At the module level, each Firebolt domain is encapsulated in its own interface class, with a corresponding concrete implementation that serializes requests to JSON-RPC method calls and deserializes responses back into typed C++ structures.</p>
 <pre class="mermaid"><code>flowchart LR
 
 classDef Apps stroke:#00B9F1,fill:#E6F7FD,stroke-width:2px
@@ -4565,7 +4565,7 @@ class HAL VL</code></pre>
 <ul>
 <li><strong>Unified Accessor</strong>: Provides a single entry point (<code>IFireboltAccessor::Instance()</code>) through which an application retrieves the connection handle and all domain interfaces, ensuring a single managed WebSocket session per process.</li>
 <li><strong>Asynchronous Connection Management</strong>: The <code>Connect()</code> method initiates a WebSocket connection to the Firebolt service endpoint and delivers the connection result (success or error) asynchronously via a caller-supplied <code>OnConnectionChanged</code> callback; applications must wait for this callback before invoking API methods.</li>
-<li><strong>Domain Interface Segregation</strong>: Each Firebolt capability area (Accessibility, Advertising, Actions, Device, Discovery, Display, Lifecycle, Localization, Metrics, Network, Presentation, Stats, TextToSpeech) is exposed as an independent abstract interface, allowing applications to consume only the domains they require.</li>
+<li><strong>Domain Interface Segregation</strong>: Each Firebolt capability area (Accessibility, Advertising, Actions, Audio, Device, Discovery, Display, Lifecycle, Localization, Metrics, Network, Presentation, SpeechSynthesis, Stats, TextToSpeech, VideoOutput) is exposed as an independent abstract interface, allowing applications to consume only the domains they require.</li>
 <li><strong>Event Subscription Model</strong>: Interfaces that expose platform state changes (e.g., HDR format changes, network connectivity, lifecycle state, closed-caption settings) provide typed <code>subscribe*</code> methods returning a <code>SubscriptionId</code>; subscriptions can be cancelled individually via <code>unsubscribe()</code> or collectively via <code>unsubscribeAll()</code>.</li>
 <li><strong>JSON-RPC Method Dispatch</strong>: Each domain implementation translates C++ method calls into JSON-RPC requests and forwards them to the transport; responses are deserialized into typed C++ return structures using dedicated JSON type adapters located in <code>json_types/</code>.</li>
 <li><strong>Protocol Compatibility</strong>: The transport dependency supports both a legacy RPC-v1 wire protocol and a JSON-RPC v2-compliant protocol, allowing the client to operate with both older and newer Firebolt service implementations.</li>
@@ -4583,11 +4583,11 @@ subgraph ClientBoundary["firebolt-cpp-client (Shared Library)"]
     ACC["FireboltAccessorImpl — Connect / Disconnect / unsubscribeAll"]
 
     subgraph SubDomains["Subscription-capable Domains"]
-        SD["AccessibilityImpl · ActionsImpl · DeviceImpl · LifecycleImpl · LocalizationImpl · NetworkImpl · PresentationImpl · SpeechSynthesisImpl · TextToSpeechImpl · VideoOutputImpl"]
+        SD["AccessibilityImpl · ActionsImpl · AudioImpl · DeviceImpl · DisplayImpl · LifecycleImpl · LocalizationImpl · NetworkImpl · PresentationImpl · SpeechSynthesisImpl · TextToSpeechImpl · VideoOutputImpl"]
     end
 
     subgraph ReqDomains["Request-Response Domains"]
-        RD["AdvertisingImpl · DiscoveryImpl · DisplayImpl · MetricsImpl · StatsImpl"]
+        RD["AdvertisingImpl · DiscoveryImpl · MetricsImpl · StatsImpl"]
     end
 
     JA["JSON Type Adapters — json_types/"]
@@ -4611,9 +4611,9 @@ SM --&gt;|"event dispatch"| GW</code></pre>
 <ul>
 <li><strong>Threading Architecture</strong>: Multi-threaded; thread management and WebSocket event dispatch are handled by the <code>firebolt-cpp-transport</code> layer.</li>
 <li><strong>Main Thread</strong>: Application code calls <code>Connect()</code>, retrieves domain interfaces, and invokes API methods from its own thread context.</li>
-<li><strong>Async Connection Callback</strong>: The <code>OnConnectionChanged</code> callback supplied to <code>Connect()</code> is invoked by the transport once the WebSocket handshake completes or fails. The thread on which this callback is delivered is determined by the transport layer.</li>
+<li><strong>Async Connection Callback</strong>: The <code>OnConnectionChanged</code> callback supplied to <code>Connect()</code> is invoked by the transport once the WebSocket handshake completes or fails. The thread on which this callback is delivered is determined by the transport layer. API calls made inside it cannot receive their reply and time out, so signal another thread instead.</li>
 <li><strong>Event Callbacks</strong>: Subscription callbacks are invoked by the transport when an event notification is received, and delivered directly to the registered handler on the transport's dispatch thread.</li>
-<li><strong>Synchronization</strong>: Per-domain subscription state is managed by the transport layer. The <code>FireboltAccessorImpl</code> is non-copyable to prevent shared-state races through duplication.</li>
+<li><strong>Synchronization</strong>: Per-domain subscription state is managed by the transport layer; <code>LifecycleImpl</code> also tracks the last delivered state, under its own locks. The <code>FireboltAccessorImpl</code> is non-copyable to prevent shared-state races through duplication.</li>
 </ul>
 <h3 id="prerequisites-and-dependencies">Prerequisites and Dependencies</h3>
 <h4 id="platform-and-integration-requirements">Platform and Integration Requirements</h4>
@@ -4626,7 +4626,7 @@ SM --&gt;|"event dispatch"| GW</code></pre>
 <hr/>
 <h3 id="component-state-flow">Component State Flow</h3>
 <h4 id="initialization-to-active-state">Initialization to Active State</h4>
-<p>The library transitions through the following states during use: <strong>Unconnected</strong> (library loaded, <code>IFireboltAccessor::Instance()</code> obtained) → <strong>Connecting</strong> (<code>Connect()</code> called, WebSocket handshake in progress) → <strong>Connected</strong> (<code>OnConnectionChanged(true, …)</code> received; all domain interfaces are ready for use) → <strong>Disconnected</strong> (<code>Disconnect()</code> called or connection dropped, <code>OnConnectionChanged(false, …)</code> received; all subscriptions cleared).</p>
+<p>The library transitions through the following states during use: <strong>Unconnected</strong> (library loaded, <code>IFireboltAccessor::Instance()</code> obtained) → <strong>Connecting</strong> (<code>Connect()</code> called, WebSocket handshake in progress) → <strong>Connected</strong> (<code>OnConnectionChanged(true, …)</code> received; all domain interfaces are ready for use) → <strong>Disconnected</strong> (<code>Disconnect()</code> called, which removes all subscriptions, or the connection dropped, reported by <code>OnConnectionChanged(false, …)</code>). After a dropped connection the platform no longer sends events for the earlier subscriptions: unsubscribe them and subscribe again after reconnecting.</p>
 <pre class="mermaid"><code>sequenceDiagram
     participant App as Application
     participant Accessor as IFireboltAccessor
@@ -4727,13 +4727,18 @@ SM --&gt;|"event dispatch"| GW</code></pre>
 <td><code>src/advertising_impl.cpp</code>, <code>src/advertising_impl.h</code></td>
 </tr>
 <tr>
+<td><code>AudioImpl</code></td>
+<td>Implements <code>IAudio</code>. Queries the volume level (<code>volume()</code>, 0 to 100) and mute state (<code>mute()</code>) of the device or HDMI-connected audio output device, and subscribes to their changes. An OTT/STB device returns error -50120 (Wrong device class).</td>
+<td><code>src/audio_impl.cpp</code>, <code>src/audio_impl.h</code></td>
+</tr>
+<tr>
 <td><code>DeviceImpl</code></td>
-<td>Implements <code>IDevice</code>. Provides chipset ID, device class (STB/OTT/TV), OS name and version getters/setters, firmware, HDR format capabilities, active-state time, UID, uptime, Dolby Atmos experience availability, and device name, with subscriptions for HDR, Dolby Atmos, and name changes.</td>
+<td>Implements <code>IDevice</code>. Provides chipset ID, device class (STB/OTT/TV), OS name and version getters/setters, firmware, HDR format capabilities, active-state time, UID, uptime, Dolby Atmos experience availability, device name, and brand name, with subscriptions for HDR, Dolby Atmos, and name changes.</td>
 <td><code>src/device_impl.cpp</code>, <code>src/device_impl.h</code></td>
 </tr>
 <tr>
 <td><code>DiscoveryImpl</code></td>
-<td>Implements <code>IDiscovery</code>. Reports watched content events to the platform via <code>watched()</code> (returns <code>Result&lt;bool&gt;</code> for backward compatibility) and <code>watchedV2()</code> (returns <code>Result&lt;void&gt;</code>).</td>
+<td>Implements <code>IDiscovery</code>. Reports watched content events to the platform via <code>watchedV2()</code> (returns <code>Result&lt;void&gt;</code>) and the deprecated <code>watched()</code> (returns <code>Result&lt;bool&gt;</code> for backward compatibility).</td>
 <td><code>src/discovery_impl.cpp</code>, <code>src/discovery_impl.h</code></td>
 </tr>
 <tr>
@@ -4743,7 +4748,7 @@ SM --&gt;|"event dispatch"| GW</code></pre>
 </tr>
 <tr>
 <td><code>LifecycleImpl</code></td>
-<td>Implements <code>ILifecycle</code>. Manages app lifecycle state queries (<code>state()</code>) and transition subscriptions (<code>subscribeOnStateChanged()</code>). Dispatches <code>Lifecycle2.close</code> with the requested close type.</td>
+<td>Implements <code>ILifecycle</code>. Manages app lifecycle state queries (<code>state()</code>) and transition subscriptions (<code>subscribeOnStateChanged()</code>). Dispatches <code>Lifecycle2.close</code> with the requested close type. After the app is resumed from hibernation, delivers a state change that was missed, once.</td>
 <td><code>src/lifecycle_impl.cpp</code>, <code>src/lifecycle_impl.h</code></td>
 </tr>
 <tr>
@@ -4925,6 +4930,18 @@ SM --&gt;|"event dispatch"| GW</code></pre>
 <td><code>Display.onConnectedChanged</code></td>
 <td>Device gains or loses an external or integrated display</td>
 <td><code>IDisplay</code></td>
+</tr>
+<tr>
+<td>Volume change</td>
+<td><code>Audio.onVolumeChanged</code></td>
+<td>Volume level of the audio output changes</td>
+<td><code>IAudio</code></td>
+</tr>
+<tr>
+<td>Mute change</td>
+<td><code>Audio.onMuteChanged</code></td>
+<td>Mute state of the audio output changes</td>
+<td><code>IAudio</code></td>
 </tr>
 <tr>
 <td>Focus change</td>
@@ -5164,8 +5181,8 @@ SM --&gt;|"event dispatch"| GW</code></pre>
 <li><a href="../../../preview-rdk/docs/getting-started">Getting Started</a></li>
 <li><a href="../../../devices/docs/">Devices</a></li>
 <li><a href="../../../preview-rdk/docs/getting-started">Tools</a></li>
-<li><a href="../../../entertainment/docs/sample_home1">Entsample1</a></li>
-<li><a href="../../../entertainment/docs/sample_home3">Entsample3</a></li>
+<!-- <li><a href="../../../entertainment/docs/sample_home1">Entsample1</a></li> -->
+<li><a href="../../../entertainment/docs/sample_home3">AltVideohomepage</a></li>
 </ul>
 </div>
 </div>

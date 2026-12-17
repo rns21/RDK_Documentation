@@ -4177,6 +4177,37 @@
 </nav>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#gponmgrdml_initialize">
+<span class="md-ellipsis">
+      
+        GponMgrDml_Initialize()
+      
+    </span>
+</a>
+<nav aria-label="GponMgrDml_Initialize()" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#purpose_2">
+<span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#processing_2">
+<span class="md-ellipsis">
+      
+        Processing
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#gponmgrdml_getdata_locked-gponmgrdml_getdata_release">
 <span class="md-ellipsis">
       
@@ -4187,7 +4218,7 @@
 <nav aria-label="GponMgrDml_GetData_locked() / GponMgrDml_GetData_release()" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#purpose_2">
+<a class="md-nav__link" href="#purpose_3">
 <span class="md-ellipsis">
       
         Purpose
@@ -4285,13 +4316,13 @@
 <hr/>
 <h2 id="architecture">Architecture</h2>
 <pre class="mermaid"><code>graph LR
-    CCSP["CCSP Framework\n(CPE Controller)"]
-    PLUGIN["gponmgr_dml_plugin_main.c\nGponMgrDml_Init()"]
-    BEMGR["gponmgr_dml_backendmgr.c\nGponMgrDml_BackEndManagerInitialize()"]
-    OBJ["gponmgr_dml_obj.c\nGponMgrDml_Initialize()"]
-    FUNC["gponmgr_dml_func.c\nGponPhy_* / GponGtc_* / etc."]
-    DATA["gponmgr_dml_data.c\nGPON_DML_DATA (global, mutex-protected)"]
-    INTERNAL["gponmgr_dml_internal.c\nGponMgr_InternalControlInit()"]
+    CCSP["CCSP Framework&lt;br/&gt;(CPE Controller)"]
+    PLUGIN["gponmgr_dml_plugin_main.c&lt;br/&gt;GponMgrDml_Init()"]
+    BEMGR["gponmgr_dml_backendmgr.c&lt;br/&gt;GponMgrDml_BackEndManagerInitialize()"]
+    OBJ["gponmgr_dml_obj.c&lt;br/&gt;GponMgrDml_Initialize()"]
+    FUNC["gponmgr_dml_func.c&lt;br/&gt;GponPhy_* / GponGtc_* / etc."]
+    DATA["gponmgr_dml_data.c&lt;br/&gt;GPON_DML_DATA (global, mutex-protected)"]
+    INTERNAL["gponmgr_dml_internal.c&lt;br/&gt;GponMgr_InternalControlInit()"]
     CTRL["GPON Controller"]
 
     CCSP --&gt;|"InitLibrary callback"| PLUGIN
@@ -4361,17 +4392,13 @@
 <td>Header</td>
 <td><code>source/TR-181/middle_layer_src/gponmgr_dml_internal.h</code></td>
 </tr>
-<tr>
-<td>Header</td>
-<td><code>source/TR-181/include/gpon_apis.h</code></td>
-</tr>
 </tbody>
 </table>
 <hr/>
 <h2 id="core-functions">Core Functions</h2>
 <h3 id="gponmgrdml_init"><code>GponMgrDml_Init()</code></h3>
 <h4 id="purpose">Purpose</h4>
-<p>COSA plugin entry point. Called by the DSLH CPE Controller via the <code>DSLH_LCB_INTERFACE.InitLibrary</code> callback during <code>ssp_engage()</code>. Acquires all necessary COSA function pointers from the plugin info, creates the backend manager, and registers all DML accessor/mutator functions.</p>
+<p>COSA plugin entry point. Called by the CPE controller through the <code>DSLH_LCB_INTERFACE.InitLibrary</code> callback (set in <code>ssp_action.c</code>). Acquires all necessary COSA function pointers from the plugin info, creates the backend manager, and registers all DML accessor/mutator functions.</p>
 <h4 id="inputs">Inputs</h4>
 <table>
 <thead>
@@ -4393,33 +4420,40 @@
 </table>
 <h4 id="processing">Processing</h4>
 <ol>
-<li>Acquires COSA function pointers: <code>COSAGetParamValueByPathName</code>, <code>COSASetParamValueByPathName</code>, <code>COSAGetParamValueString</code>, <code>COSAGetParamValueUlong</code>, <code>COSAGetParamValueInt</code>, <code>COSAGetParamValueBool</code>, <code>COSASetParamValue*</code>, <code>COSAGetInstanceNumbers</code>, <code>COSAValidateHierarchyInterface</code>, <code>COSAGetRegistryRootFolder</code>, <code>COSAGetInstanceNumberByIndex</code>, <code>COSAGetInterfaceByName</code>, <code>COSAGetMessageBusHandle</code>, <code>COSAGetSubsystemPrefix</code>, <code>COSARegisterCallBackAfterInitDml</code>, <code>COSARepopulateTable</code>.</li>
-<li>Creates the backend manager via <code>GponMgrDml_BackEndManagerCreate()</code> and initialises it via <code>GponMgrDml_BackEndManagerInitialize()</code>.</li>
-<li>Registers all DML functions with the CCSP framework via <code>pPlugInfo-&gt;RegisterFunction()</code>.</li>
+<li>Acquires the COSA function pointers it needs through <code>pPlugInfo-&gt;AcquireFunction()</code>. Any NULL result jumps to <code>EXIT</code> and the function returns <code>-1</code>.</li>
+<li>Creates the backend manager and calls its <code>Initialize</code>: <code>GponMgrDml_BackEndManagerCreate()</code> then <code>GponMgrDml_BackEndManagerInitialize()</code> (see below).</li>
+<li>Registers all DML functions with <code>pPlugInfo-&gt;RegisterFunction()</code>, then returns <code>0</code>.</li>
 </ol>
-<p>Registered function groups include all <code>GponPhy_*</code>, <code>GponGtc_*</code>, <code>GponPloam_*</code>, <code>GponGem_*</code>, <code>GponOmci_*</code>, <code>GponVeip_*</code>, <code>GponTR69_*</code>, and their sub-object counterparts.</p>
+<p>Registered function groups cover the physical media (<code>GponPhy_*</code>), GTC, PLOAM, GEM, VEIP and related objects.</p>
 <hr/>
 <h3 id="gponmgrdml_backendmanagerinitialize"><code>GponMgrDml_BackEndManagerInitialize()</code></h3>
 <h4 id="purpose_1">Purpose</h4>
-<p>Initialises the backend manager object. Creates the GPON service data model object.</p>
+<p>Creates the GPON service object (<code>DATAMODEL_GPON_SERVICES</code>) that drives the rest of the initialisation.</p>
 <h4 id="processing_1">Processing</h4>
 <ol>
-<li>Calls <code>GponMgrDml_create()</code> which allocates <code>DATAMODEL_GPON_SERVICES</code>.</li>
-<li><code>GponMgrDml_Initialize()</code> is called on the object, which:</li>
-<li>Calls <code>GponMgrDml_DataInit()</code> to allocate and initialise the <code>GPON_DML_DATA</code> structure.</li>
-<li>Calls <code>GponHal_Init()</code> to connect to the JSON HAL server.</li>
-<li>Calls <code>GponHal_get_init_data()</code> to populate the data store.</li>
-<li>Calls <code>GponMgr_InternalControlInit()</code> to start the controller and state machines.</li>
+<li>Calls <code>GponMgrDml_create()</code>, which allocates the service object, takes the pointer to the global <code>GPON_DML_DATA</code>, and calls <code>GponMgrDml_Initialize()</code>.</li>
 </ol>
 <hr/>
-<h3 id="gponmgrdml_getdata_locked-gponmgrdml_getdata_release"><code>GponMgrDml_GetData_locked()</code> / <code>GponMgrDml_GetData_release()</code></h3>
+<h3 id="gponmgrdml_initialize"><code>GponMgrDml_Initialize()</code></h3>
 <h4 id="purpose_2">Purpose</h4>
+<p>Runs the GPON Manager start-up steps in order. Each step returns early on failure.</p>
+<h4 id="processing_2">Processing</h4>
+<ol>
+<li><code>GponMgrDml_DataInit()</code>: sets default values and initialises <code>mDataMutex</code> as a recursive mutex.</li>
+<li><code>GponHal_Init()</code>: connects to the HAL server.</li>
+<li><code>GponHal_get_init_data()</code>: fetches the initial ONT data.</li>
+<li><code>GponMgr_InternalControlInit()</code>: starts the controller (see <a href="./controller.md">controller.md</a>).</li>
+</ol>
+<p>The return value of <code>GponMgrDml_Initialize()</code> is not checked by its caller, so a failure does not stop plugin registration.</p>
+<hr/>
+<h3 id="gponmgrdml_getdata_locked-gponmgrdml_getdata_release"><code>GponMgrDml_GetData_locked()</code> / <code>GponMgrDml_GetData_release()</code></h3>
+<h4 id="purpose_3">Purpose</h4>
 <p>Thread-safe access primitives for the global <code>GPON_DML_DATA</code> store. <code>GetData_locked()</code> acquires <code>mDataMutex</code> and returns a pointer to the global data. <code>GetData_release()</code> releases the mutex.</p>
-<p>All code that reads or writes the data store — DML functions, HAL callbacks, and state machine threads — must use these two functions as a pair.</p>
+<p>Code that reads or writes the data store (DML functions, HAL callbacks, the controller and the Link SM) uses these two functions as a pair.</p>
 <hr/>
 <h3 id="dml-accessor-functions-gponmgr_dml_funcc">DML Accessor Functions (<code>gponmgr_dml_func.c</code>)</h3>
-<p>These functions implement the CCSP data model callbacks registered by <code>GponMgrDml_Init()</code>. Each function acquires the data store lock, reads the requested value, and releases the lock.</p>
-<p>Selected function signatures:</p>
+<p>These functions implement the CCSP data model callbacks registered by <code>GponMgrDml_Init()</code>. Most of them take the data store lock with <code>GponMgrDml_GetData_locked()</code> and release it before returning.</p>
+<p>Representative signatures:</p>
 <table>
 <thead>
 <tr>
@@ -4432,7 +4466,7 @@
 <tr>
 <td><code>GponPhy_GetParamStringValue()</code></td>
 <td><code>hInsContext</code>, <code>ParamName</code>, <code>pValue</code>, <code>pUlSize</code></td>
-<td><code>ULONG</code> (0=OK, -1=buffer too small)</td>
+<td><code>ULONG</code></td>
 </tr>
 <tr>
 <td><code>GponPhy_GetParamUlongValue()</code></td>
@@ -4447,12 +4481,12 @@
 <tr>
 <td><code>GponPhyRxpwr_SetParamIntValue()</code></td>
 <td><code>hInsContext</code>, <code>ParamName</code>, <code>iValue</code></td>
-<td><code>BOOL</code> (triggers <code>GponHal_setParam</code>)</td>
+<td><code>BOOL</code></td>
 </tr>
 <tr>
 <td><code>GponPhy_GetEntryCount()</code></td>
 <td><code>hInsContext</code></td>
-<td><code>ULONG</code> (PhysicalMedia count)</td>
+<td><code>ULONG</code></td>
 </tr>
 <tr>
 <td><code>GponPhy_GetEntry()</code></td>
@@ -4477,55 +4511,79 @@
 <tr>
 <td><code>GponGem_GetEntryCount()</code></td>
 <td><code>hInsContext</code></td>
-<td><code>ULONG</code> (GEM count)</td>
+<td><code>ULONG</code></td>
 </tr>
 </tbody>
 </table>
-<p>Writable parameters (those with <code>Set*</code> counterparts) call <code>GponHal_setParam()</code> to propagate the change to the HAL.</p>
+<p>Writable parameters that map to the ONT are pushed to the ONT with <code>GponHal_setParam()</code>. The handler checks its result.</p>
 <hr/>
 <h2 id="data-structures">Data Structures</h2>
-<div class="highlight"><pre><span></span><code><span class="c1">// Example only.</span>
-<span class="c1">// Replace with actual data structures.</span>
+<p>The data store is defined in <code>gponmgr_dml_data.h</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define GPON_DATA_MAX_PM    2</span>
+<span class="cp">#define GPON_DATA_MAX_GEM   32</span>
+<span class="cp">#define GPON_DATA_MAX_VEIP  2</span>
 
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_GPON_DML_DATA_</span>
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_DML_PHY_MEDIA_CTRL_</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">DML_X_RDK_GPON_DEVICE</span><span class="w">   </span><span class="n">device</span><span class="p">;</span><span class="w">        </span><span class="c1">// Device-level info (RootDataModelVersion, InterfaceStackNumberOfEntries)</span>
-<span class="w">    </span><span class="n">DML_X_RDK_GPON</span><span class="w">          </span><span class="n">gpon</span><span class="p">;</span><span class="w">          </span><span class="c1">// ONT data (PhysicalMedia list, GTC, PLOAM, OMCI, GEM list, VEIP list, TR69)</span>
-<span class="w">    </span><span class="n">pthread_mutex_t</span><span class="w">         </span><span class="n">mDataMutex</span><span class="p">;</span><span class="w">    </span><span class="c1">// Protects all fields above</span>
+<span class="w">    </span><span class="n">DML_PHY_MEDIA</span><span class="w">   </span><span class="n">dml</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">            </span><span class="n">updated</span><span class="p">;</span>
 <span class="p">}</span>
-<span class="n">GPON_DML_DATA</span><span class="p">;</span>
+<span class="n">DML_PHY_MEDIA_CTRL_T</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_DML_PHY_MEDIA_LIST_</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">UINT</span><span class="w">                    </span><span class="n">ulQuantity</span><span class="p">;</span>
+<span class="w">    </span><span class="n">DML_PHY_MEDIA_CTRL_T</span><span class="o">*</span><span class="w">   </span><span class="n">pdata</span><span class="p">[</span><span class="n">GPON_DATA_MAX_PM</span><span class="p">];</span>
+<span class="p">}</span>
+<span class="n">DML_PHY_MEDIA_LIST_T</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_DML_VEIP_CTRL_</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">DML_VEIP</span><span class="w">    </span><span class="n">dml</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">        </span><span class="n">sm_created</span><span class="p">;</span><span class="w">   </span><span class="c1">// TRUE once a Link SM thread has been started for this VEIP</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">        </span><span class="n">updated</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">DML_VEIP_CTRL_T</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_DML_VEIP_LIST_</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">UINT</span><span class="w">                </span><span class="n">ulQuantity</span><span class="p">;</span>
+<span class="w">    </span><span class="n">DML_VEIP_CTRL_T</span><span class="o">*</span><span class="w">    </span><span class="n">pdata</span><span class="p">[</span><span class="n">GPON_DATA_MAX_VEIP</span><span class="p">];</span>
+<span class="p">}</span>
+<span class="n">DML_VEIP_LIST_T</span><span class="p">;</span>
 
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_DML_X_RDK_GPON</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">DML_PHY_MEDIA_LIST_T</span><span class="w">    </span><span class="n">PhysicalMedia</span><span class="p">;</span><span class="w"> </span><span class="c1">// Up to GPON_DATA_MAX_PM=2 entries</span>
+<span class="w">    </span><span class="n">DML_PHY_MEDIA_LIST_T</span><span class="w">    </span><span class="n">PhysicalMedia</span><span class="p">;</span>
 <span class="w">    </span><span class="n">DML_GTC</span><span class="w">                 </span><span class="n">Gtc</span><span class="p">;</span>
 <span class="w">    </span><span class="n">DML_PLOAM</span><span class="w">               </span><span class="n">Ploam</span><span class="p">;</span>
 <span class="w">    </span><span class="n">DML_OMCI</span><span class="w">                </span><span class="n">Omci</span><span class="p">;</span>
-<span class="w">    </span><span class="n">DML_GEM_LIST_T</span><span class="w">          </span><span class="n">Gem</span><span class="p">;</span><span class="w">           </span><span class="c1">// Up to GPON_DATA_MAX_GEM=32 entries</span>
-<span class="w">    </span><span class="n">DML_VEIP_LIST_T</span><span class="w">         </span><span class="n">Veip</span><span class="p">;</span><span class="w">          </span><span class="c1">// Up to GPON_DATA_MAX_VEIP=2 entries</span>
+<span class="w">    </span><span class="n">DML_GEM_LIST_T</span><span class="w">          </span><span class="n">Gem</span><span class="p">;</span><span class="w">             </span><span class="c1">// up to GPON_DATA_MAX_GEM entries</span>
+<span class="w">    </span><span class="n">DML_VEIP_LIST_T</span><span class="w">         </span><span class="n">Veip</span><span class="p">;</span><span class="w">            </span><span class="c1">// up to GPON_DATA_MAX_VEIP entries</span>
 <span class="w">    </span><span class="n">DML_TR69</span><span class="w">                </span><span class="n">Tr69</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="n">DML_X_RDK_GPON</span><span class="p">;</span>
 
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_DML_VEIP_CTRL_</span>
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_GPON_DML_DATA_</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">DML_VEIP</span><span class="w">    </span><span class="n">dml</span><span class="p">;</span><span class="w">        </span><span class="c1">// VEIP data model fields</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w">        </span><span class="n">sm_created</span><span class="p">;</span><span class="w"> </span><span class="c1">// TRUE if a state machine thread exists for this VEIP</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w">        </span><span class="n">updated</span><span class="p">;</span><span class="w">    </span><span class="c1">// TRUE if data has been refreshed from HAL</span>
+<span class="w">    </span><span class="n">DML_X_RDK_GPON_DEVICE</span><span class="w">   </span><span class="n">device</span><span class="p">;</span>
+<span class="w">    </span><span class="n">DML_X_RDK_GPON</span><span class="w">          </span><span class="n">gpon</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pthread_mutex_t</span><span class="w">         </span><span class="n">mDataMutex</span><span class="p">;</span><span class="w">      </span><span class="c1">// recursive mutex protecting the whole store</span>
 <span class="p">}</span>
-<span class="n">DML_VEIP_CTRL_T</span><span class="p">;</span>
+<span class="n">GPON_DML_DATA</span><span class="p">;</span>
 </code></pre></div>
+<p>Each list holds <code>pdata[]</code> pointers to its <code>*_CTRL_T</code> wrapper. A wrapper holds the TR-181 object and an <code>updated</code> flag. Only <code>DML_VEIP_CTRL_T</code> also holds <code>sm_created</code>, which the Link SM uses to track whether its thread exists.</p>
 <hr/>
 <h2 id="processing-flow">Processing Flow</h2>
 <pre class="mermaid"><code>flowchart TD
-    PLUGINIT["GponMgrDml_Init()\n(COSA plugin entry)"]
-    ACQFUNC["Acquire COSA function pointers\nfrom pPlugInfo-&gt;AcquireFunction()"]
+    PLUGINIT["GponMgrDml_Init()&lt;br/&gt;(COSA plugin entry)"]
+    ACQFUNC["Acquire COSA function pointers&lt;br/&gt;from pPlugInfo-&gt;AcquireFunction()"]
     CREATEBE["GponMgrDml_BackEndManagerCreate()"]
     INITBE["GponMgrDml_BackEndManagerInitialize()"]
-    CREATEOBJ["GponMgrDml_create()\nAllocate DATAMODEL_GPON_SERVICES"]
-    INITOBJ["GponMgrDml_Initialize()\nDataInit + HalInit + get_init_data + InternalControlInit"]
-    REGFUNC["Register DML functions\npPlugInfo-&gt;RegisterFunction() x N"]
-    DONE["Plugin init complete\nCCSP data model active"]
+    CREATEOBJ["GponMgrDml_create()&lt;br/&gt;Allocate service object, then call Initialize"]
+    INITOBJ["GponMgrDml_Initialize()&lt;br/&gt;DataInit, GponHal_Init,&lt;br/&gt;GponHal_get_init_data, GponMgr_InternalControlInit"]
+    REGFUNC["Register DML functions&lt;br/&gt;pPlugInfo-&gt;RegisterFunction() x N"]
+    DONE["Return 0&lt;br/&gt;CCSP data model active"]
 
     PLUGINIT --&gt; ACQFUNC
     ACQFUNC --&gt; CREATEBE
@@ -4555,7 +4613,7 @@
 </tr>
 <tr>
 <td><code>gponmgr_dml_internal.c</code></td>
-<td><code>GponMgr_InternalControlInit()</code> (triggers controller + state machines)</td>
+<td><code>GponMgr_InternalControlInit()</code> (starts the controller)</td>
 </tr>
 </tbody>
 </table>
@@ -4570,7 +4628,7 @@
 <tbody>
 <tr>
 <td>CCSP CPE Controller</td>
-<td>Calls <code>GponMgrDml_Init()</code> via the <code>DSLH_LCB_INTERFACE</code> at startup</td>
+<td>Calls <code>GponMgrDml_Init()</code> through <code>DSLH_LCB_INTERFACE.InitLibrary</code> (set in <code>ssp_action.c</code>)</td>
 </tr>
 <tr>
 <td>CCSP Message Bus</td>
@@ -4578,11 +4636,11 @@
 </tr>
 <tr>
 <td>HAL callbacks (<code>eventcb_*</code>)</td>
-<td>Write updated values to the data store under mutex</td>
+<td>Write updated values to the data store under the data lock</td>
 </tr>
 <tr>
 <td>Link state machine</td>
-<td>Reads VEIP/PM state from the data store under mutex</td>
+<td>Reads and updates the data store under the data lock</td>
 </tr>
 </tbody>
 </table>
@@ -4592,30 +4650,25 @@
 <thead>
 <tr>
 <th>Error</th>
-<th>Cause</th>
-<th>Recovery</th>
+<th>Behaviour</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><code>uMaxVersionSupported</code> below 1</td>
 <td><code>GponMgrDml_Init()</code> returns <code>-1</code></td>
-<td>Plugin version mismatch</td>
-<td>CCSP framework skips this plugin</td>
 </tr>
 <tr>
-<td><code>AcquireFunction</code> returns NULL for any required function</td>
-<td>COSA framework version incompatibility</td>
-<td>Function jumps to <code>EXIT</code> label; plugin init fails</td>
+<td>An <code>AcquireFunction()</code> call returns NULL</td>
+<td><code>GponMgrDml_Init()</code> returns <code>-1</code>; no functions are registered</td>
 </tr>
 <tr>
-<td><code>GponMgrDml_BackEndManagerCreate()</code> returns NULL</td>
-<td>Memory allocation failure</td>
-<td>Logged; init fails</td>
+<td><code>GponMgrDml_create()</code> returns NULL</td>
+<td><code>GponMgrDml_BackEndManagerInitialize()</code> still returns success, and the service object is missing</td>
 </tr>
 <tr>
-<td><code>GponMgrDml_DataInit()</code> failure</td>
-<td>Memory allocation failure</td>
-<td>Propagated upward</td>
+<td>A step in <code>GponMgrDml_Initialize()</code> fails</td>
+<td>The remaining steps are skipped. The result is ignored by <code>GponMgrDml_create()</code>, so <code>GponMgrDml_Init()</code> still registers the functions and returns <code>0</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -4645,8 +4698,8 @@
 <li><a href="../../../../../../preview-rdk/docs/getting-started">Getting Started</a></li>
 <li><a href="../../../../../../devices/docs/">Devices</a></li>
 <li><a href="../../../../../../preview-rdk/docs/getting-started">Tools</a></li>
-<li><a href="../../../../../../entertainment/docs/sample_home1">Entsample1</a></li>
-<li><a href="../../../../../../entertainment/docs/sample_home3">Entsample3</a></li>
+<!-- <li><a href="../../../../../../entertainment/docs/sample_home1">Entsample1</a></li> -->
+<li><a href="../../../../../../entertainment/docs/sample_home3">AltVideohomepage</a></li>
 </ul>
 </div>
 </div>

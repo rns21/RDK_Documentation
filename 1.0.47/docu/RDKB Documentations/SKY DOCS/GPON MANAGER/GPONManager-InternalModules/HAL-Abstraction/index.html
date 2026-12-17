@@ -4190,14 +4190,14 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#gponhal_get_pm-gponhal_get_veip-gponhal_get_gtc-etc">
+<a class="md-nav__link" href="#subsystem-getters-gponhal_get_pm-gponhal_get_gem-gponhal_get_veip-gponhal_get_gtc-gponhal_get_ploam-gponhal_get_omci-gponhal_get_tr69">
 <span class="md-ellipsis">
       
-        GponHal_get_pm() / GponHal_get_veip() / GponHal_get_gtc() / etc.
+        Subsystem getters: GponHal_get_pm(), GponHal_get_gem(), GponHal_get_veip(), GponHal_get_gtc(), GponHal_get_ploam(), GponHal_get_omci(), GponHal_get_tr69()
       
     </span>
 </a>
-<nav aria-label="GponHal_get_pm() / GponHal_get_veip() / GponHal_get_gtc() / etc." class="md-nav">
+<nav aria-label="Subsystem getters: GponHal_get_pm(), GponHal_get_gem(), GponHal_get_veip(), GponHal_get_gtc(), GponHal_get_ploam(), GponHal_get_omci(), GponHal_get_tr69()" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#purpose_3">
@@ -4324,28 +4324,6 @@
       
     </span>
 </a>
-<nav aria-label="JSON HAL Protocol" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#supported-actions">
-<span class="md-ellipsis">
-      
-        Supported Actions
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#hal-parameter-paths">
-<span class="md-ellipsis">
-      
-        HAL Parameter Paths
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#processing-flow">
@@ -4408,25 +4386,23 @@
 </a>
 <h1 id="hal-abstraction">HAL Abstraction</h1>
 <h2 id="overview">Overview</h2>
-<p>The HAL Abstraction layer (<code>gponmgr_dml_hal.c</code> and <code>gponmgr_dml_hal_param.c</code>) provides a typed, GPON-specific interface between GPON Manager and the underlying vendor hardware, accessed via the <code>json_hal_client</code> library.</p>
-<p>All hardware interactions — initial data retrieval, parameter writes, and event subscriptions — pass through this layer. It abstracts the JSON-over-TCP RPC protocol defined by <code>gpon_hal_schema.json</code>, and maps JSON responses to the TR-181 C data structures defined in <code>gpon_apis.h</code>.</p>
+<p>The HAL Abstraction layer (<code>gponmgr_dml_hal.c</code> and <code>gponmgr_dml_hal_param.c</code>) is the only place that talks to the GPON hardware. It wraps the <code>json_hal_client</code> library, which carries JSON messages to the vendor HAL server (<code>json_hal_server_gpon</code>). Callers use typed <code>GponHal_*</code> functions. Response values are mapped into the GPON data store by <code>Map_hal_dml_*</code> helpers.</p>
+<p>The JSON message schemas are in <code>hal_schema/</code> (<code>gpon_hal_schema.json</code>, and <code>gpon_wan_unify_hal_schema.json</code> for WAN unification).</p>
 <hr/>
 <h2 id="architecture">Architecture</h2>
 <pre class="mermaid"><code>graph LR
-    CALLER["Callers\n(DML Obj, Controller, State Machine)"]
-    HAL["gponmgr_dml_hal.c\nGponHal_* APIs"]
-    PARAM["gponmgr_dml_hal_param.c\nMap_hal_dml_* functions"]
-    DATA["DML Data Store\nGPON_DML_DATA"]
+    CALLER["Callers&lt;br/&gt;(DML init and set handlers,&lt;br/&gt;Controller, Link SM)"]
+    HAL["gponmgr_dml_hal.c&lt;br/&gt;GponHal_* APIs"]
+    PARAM["gponmgr_dml_hal_param.c&lt;br/&gt;Map_hal_dml_* helpers"]
+    DATA["GPON data store"]
     JHAL["json_hal_client library"]
-    SERVER["json_hal_server_gpon\nTCP localhost:40100"]
-    ONT["GPON ONT Hardware"]
+    SERVER["json_hal_server_gpon&lt;br/&gt;(vendor HAL)"]
 
     CALLER --&gt; HAL
-    HAL --&gt; JHAL
     HAL --&gt; PARAM
     PARAM --&gt; DATA
-    JHAL &lt;--&gt;|"JSON RPC over TCP"| SERVER
-    SERVER --- ONT</code></pre>
+    HAL --&gt; JHAL
+    JHAL &lt;--&gt;|"JSON messages"| SERVER</code></pre>
 <hr/>
 <h2 id="key-components">Key Components</h2>
 <h3 id="files">Files</h3>
@@ -4475,27 +4451,27 @@
 <p>Initialises the JSON HAL client and establishes a connection to the HAL server.</p>
 <h4 id="processing">Processing</h4>
 <ol>
-<li>In <code>WAN_MANAGER_UNIFICATION_ENABLED</code> mode, starts the HAL server process <code>json_hal_server_gpon</code> via <code>v_secure_system()</code>.</li>
-<li>Calls <code>json_hal_client_init(GPON_MANAGER_CONF_FILE)</code> to load configuration.</li>
-<li>Calls <code>json_hal_client_run()</code> to start the client.</li>
-<li>Polls <code>json_hal_is_client_connected()</code> up to <code>HAL_CONNECTION_RETRY_MAX_COUNT</code> (10) times with 1-second intervals.</li>
-<li>Returns <code>ANSC_STATUS_FAILURE</code> if not connected after all retries.</li>
+<li>When <code>WAN_MANAGER_UNIFICATION_ENABLED</code> is set, starts <code>json_hal_server_gpon</code> in the background (from <code>/bin</code> or <code>/usr/bin</code>) with the WAN unify config file.</li>
+<li>Calls <code>json_hal_client_init(GPON_MANAGER_CONF_FILE)</code>. The file is <code>/etc/rdk/conf/gpon_manager_wan_unify_conf.json</code> under WAN unification, otherwise <code>/etc/rdk/conf/gpon_manager_conf.json</code>.</li>
+<li>Calls <code>json_hal_client_run()</code>.</li>
+<li>Waits for the client to connect, retrying up to <code>HAL_CONNECTION_RETRY_MAX_COUNT</code> (10) times with a 1-second sleep between attempts.</li>
+<li>Returns <code>ANSC_STATUS_FAILURE</code> if it is still not connected after the last retry.</li>
 </ol>
 <hr/>
 <h3 id="gponhal_get_init_data"><code>GponHal_get_init_data()</code></h3>
 <h4 id="purpose_1">Purpose</h4>
-<p>Fetches initial ONT data from the HAL and populates the data store. Retries indefinitely until valid GPON data is returned.</p>
+<p>Fetches the initial ONT data and fills the data store. Called once during DML initialisation.</p>
 <h4 id="processing_1">Processing</h4>
 <ol>
-<li>Calls <code>GponHal_get_data()</code> in a loop.</li>
-<li>After each successful call, calls <code>GponHal_check_data_initiliased()</code>.</li>
-<li>Considers data initialised when at least one PhysicalMedia entry has a non-empty <code>ModuleVendor</code> and <code>PonMode == GPON</code>.</li>
+<li>Calls <code>GponHal_get_data()</code>, then <code>GponHal_check_data_initiliased()</code>.</li>
+<li>Repeats until the check passes. There is no delay between attempts.</li>
+<li>The check passes when at least one PhysicalMedia entry has a non-empty <code>ModuleVendor</code> and <code>PonMode</code> equal to GPON.</li>
 </ol>
 <hr/>
 <h3 id="gponhal_get_data"><code>GponHal_get_data()</code></h3>
 <h4 id="purpose_2">Purpose</h4>
-<p>Queries the HAL server for the full ONT data set. Issues <code>getParameters</code> requests for each subsystem and maps responses to the data store.</p>
-<p>Subsystem query prefixes:</p>
+<p>Queries the HAL for each subsystem below and maps the results into the data store.</p>
+<p>Subsystem query prefixes (<code>GPON_QUERY_*</code> in <code>gponmgr_dml_hal.c</code>):</p>
 <table>
 <thead>
 <tr>
@@ -4535,59 +4511,51 @@
 </tbody>
 </table>
 <hr/>
-<h3 id="gponhal_get_pm-gponhal_get_veip-gponhal_get_gtc-etc"><code>GponHal_get_pm()</code> / <code>GponHal_get_veip()</code> / <code>GponHal_get_gtc()</code> / etc.</h3>
+<h3 id="subsystem-getters-gponhal_get_pm-gponhal_get_gem-gponhal_get_veip-gponhal_get_gtc-gponhal_get_ploam-gponhal_get_omci-gponhal_get_tr69">Subsystem getters: <code>GponHal_get_pm()</code>, <code>GponHal_get_gem()</code>, <code>GponHal_get_veip()</code>, <code>GponHal_get_gtc()</code>, <code>GponHal_get_ploam()</code>, <code>GponHal_get_omci()</code>, <code>GponHal_get_tr69()</code></h3>
 <h4 id="purpose_3">Purpose</h4>
-<p>Subsystem-specific query functions. Each issues a <code>getParameters</code> JSON RPC call for the respective subsystem prefix, iterates the response array, and calls the appropriate <code>Map_hal_dml_*</code> function.</p>
+<p>Each getter queries one subsystem prefix and maps the result into the matching data store structure through the <code>Map_hal_dml_*</code> helpers. <code>GponHal_get_data()</code> calls them. The Link SM also calls <code>GponHal_get_veip()</code> before it changes the interface state.</p>
 <table>
 <thead>
 <tr>
 <th>Function</th>
-<th>HAL Query Prefix</th>
-<th>Maps To</th>
+<th>Output type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>GponHal_get_pm()</code></td>
-<td><code>Device.X_RDK_ONT.PhysicalMedia.</code></td>
-<td><code>DML_PHY_MEDIA_LIST_T</code></td>
-</tr>
-<tr>
-<td><code>GponHal_get_veip()</code></td>
-<td><code>Device.X_RDK_ONT.Veip.</code></td>
-<td><code>DML_VEIP_LIST_T</code></td>
-</tr>
-<tr>
-<td><code>GponHal_get_gtc()</code></td>
-<td><code>Device.X_RDK_ONT.Gtc.</code></td>
-<td><code>DML_GTC</code></td>
-</tr>
-<tr>
-<td><code>GponHal_get_ploam()</code></td>
-<td><code>Device.X_RDK_ONT.Ploam.</code></td>
-<td><code>DML_PLOAM</code></td>
-</tr>
-<tr>
-<td><code>GponHal_get_omci()</code></td>
-<td><code>Device.X_RDK_ONT.Omci.</code></td>
-<td><code>DML_OMCI</code></td>
+<td><code>DML_PHY_MEDIA_LIST_T*</code></td>
 </tr>
 <tr>
 <td><code>GponHal_get_gem()</code></td>
-<td><code>Device.X_RDK_ONT.Gem.</code></td>
-<td><code>DML_GEM_LIST_T</code></td>
+<td><code>DML_GEM_LIST_T*</code></td>
+</tr>
+<tr>
+<td><code>GponHal_get_veip()</code></td>
+<td><code>DML_VEIP_LIST_T*</code></td>
+</tr>
+<tr>
+<td><code>GponHal_get_gtc()</code></td>
+<td><code>PDML_GTC</code></td>
+</tr>
+<tr>
+<td><code>GponHal_get_ploam()</code></td>
+<td><code>PDML_PLOAM</code></td>
+</tr>
+<tr>
+<td><code>GponHal_get_omci()</code></td>
+<td><code>PDML_OMCI</code></td>
 </tr>
 <tr>
 <td><code>GponHal_get_tr69()</code></td>
-<td><code>Device.X_RDK_ONT.TR69.</code></td>
-<td><code>DML_TR69</code></td>
+<td><code>PDML_TR69</code></td>
 </tr>
 </tbody>
 </table>
 <hr/>
 <h3 id="gponhal_setparam"><code>GponHal_setParam()</code></h3>
 <h4 id="purpose_4">Purpose</h4>
-<p>Sends a <code>setParameters</code> JSON RPC call to the HAL server for a single named parameter.</p>
+<p>Writes one parameter to the HAL. The DML set handlers in <code>gponmgr_dml_func.c</code> call it directly or through the <code>GponHal_Set*</code> helpers (<code>GponHal_SetParamBool</code>, <code>GponHal_SetParamInt</code>, <code>GponHal_SetParamUInt</code>, <code>GponHal_SetParamString</code>, <code>GponHal_SetIngressTagged</code>).</p>
 <h4 id="inputs">Inputs</h4>
 <table>
 <thead>
@@ -4601,17 +4569,17 @@
 <tr>
 <td><code>pName</code></td>
 <td><code>char*</code></td>
-<td>Full TR-181 parameter path</td>
+<td>HAL parameter name</td>
 </tr>
 <tr>
 <td><code>pType</code></td>
 <td><code>eParamType</code></td>
-<td>JSON parameter type</td>
+<td><code>PARAM_STRING</code>, <code>PARAM_BOOLEAN</code>, <code>PARAM_INTEGER</code>, or <code>PARAM_UNSIGNED_INTEGER</code></td>
 </tr>
 <tr>
 <td><code>pValue</code></td>
 <td><code>char*</code></td>
-<td>String representation of the value</td>
+<td>Value as a string</td>
 </tr>
 </tbody>
 </table>
@@ -4649,89 +4617,52 @@
 <hr/>
 <h3 id="gponhal_send_config"><code>GponHal_send_config()</code></h3>
 <h4 id="purpose_6">Purpose</h4>
-<p>Sends the initial configuration parameters to the HAL. Called by <code>GponMgr_send_hal_configuration()</code> after HAL data retrieval.</p>
+<p>Pushes the current data store values to the HAL, once at start-up: the PhysicalMedia Rx/Tx power thresholds (<code>SignalLevelLowerThreshold</code>, <code>SignalLevelUpperThreshold</code>) and, for each VEIP, <code>EthernetFlow.Ingress.Tagged</code> and <code>EthernetFlow.Ingress.Q-VLAN.Vid</code>. It stops at the first failed set and returns that status.</p>
+<p>Called by <code>GponMgr_send_hal_configuration()</code> after the event subscriptions are made.</p>
 <hr/>
 <h2 id="event-callbacks">Event Callbacks</h2>
-<p>All callbacks are registered by <code>GponMgr_subscribe_hal_events()</code> and are called by the <code>json_hal_client</code> library when the HAL server publishes a matching event.</p>
-<p>Each callback parses the JSON event message, acquires the data store mutex, and updates the relevant data structure fields.</p>
+<p>The callbacks are registered by <code>GponMgr_subscribe_hal_events()</code> through <code>GponHal_Event_Subscribe()</code>. The <code>json_hal_client</code> library calls them when the HAL publishes a matching event. Each callback updates its part of the data store under the data store lock.</p>
 <table>
 <thead>
 <tr>
 <th>Callback</th>
 <th>Subscribed Event</th>
-<th>Updates</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>eventcb_PhysicalMediaStatus</code></td>
-<td><code>Device.X_RDK_ONT.PhysicalMedia.%ld.Status</code></td>
-<td><code>DML_PHY_MEDIA.Status</code></td>
+<td><code>Device.X_RDK_ONT.PhysicalMedia.&lt;n&gt;.Status</code></td>
+<td>Updates PhysicalMedia status</td>
 </tr>
 <tr>
 <td><code>eventcb_PhysicalMediaAlarmsAll</code></td>
-<td><code>Device.X_RDK_ONT.PhysicalMedia.%ld.Alarm</code></td>
-<td><code>DML_PHY_MEDIA.Alarm.*</code></td>
+<td><code>Device.X_RDK_ONT.PhysicalMedia.&lt;n&gt;.Alarm</code></td>
+<td>Updates PhysicalMedia alarms</td>
 </tr>
 <tr>
 <td><code>eventcb_VeipAdministrativeState</code></td>
-<td><code>Device.X_RDK_ONT.Veip.%ld.AdministrativeState</code></td>
-<td><code>DML_VEIP.AdministrativeState</code></td>
+<td><code>Device.X_RDK_ONT.Veip.&lt;n&gt;.AdministrativeState</code></td>
+<td>Updates VEIP admin state. Starts the Link SM for the VEIP if the admin state is <code>Unlock</code> and <code>sm_created</code> is <code>FALSE</code>.</td>
 </tr>
 <tr>
 <td><code>eventcb_VeipOperationalState</code></td>
-<td><code>Device.X_RDK_ONT.Veip.%ld.OperationalState</code></td>
-<td><code>DML_VEIP.OperationalState</code>; triggers <code>GponMgr_Link_StateMachine_Start()</code> if <code>sm_created == FALSE</code></td>
+<td><code>Device.X_RDK_ONT.Veip.&lt;n&gt;.OperationalState</code></td>
+<td>Updates VEIP operational state. Under WAN unification only, starts the Link SM under the same conditions as above.</td>
 </tr>
 <tr>
 <td><code>eventcb_PloamRegistrationState</code></td>
 <td><code>Device.X_RDK_ONT.Ploam.RegistrationState</code></td>
-<td><code>DML_PLOAM.RegistrationState</code></td>
+<td>Updates PLOAM registration state</td>
 </tr>
 </tbody>
 </table>
+<p>A callback sets <code>sm_created</code> to <code>TRUE</code> only when <code>GponMgr_Link_StateMachine_Start()</code> returns success. See <a href="./link-state-machine.md">link-state-machine.md</a>.</p>
 <hr/>
 <h2 id="hal-parameter-mapping">HAL Parameter Mapping</h2>
-<p><code>gponmgr_dml_hal_param.c</code> provides <code>Map_hal_dml_*</code> functions that receive a parameter name string and value string from a HAL response and update the appropriate field in the data store.</p>
-<table>
-<thead>
-<tr>
-<th>Function</th>
-<th>Maps Into</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Map_hal_dml_pm()</code></td>
-<td><code>DML_PHY_MEDIA_LIST_T</code></td>
-</tr>
-<tr>
-<td><code>Map_hal_dml_gtc()</code></td>
-<td><code>DML_GTC</code></td>
-</tr>
-<tr>
-<td><code>Map_hal_dml_ploam()</code></td>
-<td><code>DML_PLOAM</code></td>
-</tr>
-<tr>
-<td><code>Map_hal_dml_omci()</code></td>
-<td><code>DML_OMCI</code></td>
-</tr>
-<tr>
-<td><code>Map_hal_dml_gem()</code></td>
-<td><code>DML_GEM_LIST_T</code></td>
-</tr>
-<tr>
-<td><code>Map_hal_dml_veip()</code></td>
-<td><code>DML_VEIP_LIST_T</code></td>
-</tr>
-<tr>
-<td><code>Map_hal_dml_tr69()</code></td>
-<td><code>DML_TR69</code></td>
-</tr>
-</tbody>
-</table>
-<p>Index extraction from parameter names is handled by:</p>
+<p><code>gponmgr_dml_hal_param.c</code> holds the <code>Map_hal_dml_*</code> helpers. Each helper takes a parameter name and value from a HAL response and writes it into the matching data store field. Helpers exist for alarm, PM, GTC, PLOAM, OMCI, GEM, VEIP and TR-069.</p>
+<p>Index helpers parse the instance number from a parameter name:</p>
 <table>
 <thead>
 <tr>
@@ -4742,113 +4673,21 @@
 <tbody>
 <tr>
 <td><code>gpon_hal_get_pm_index()</code></td>
-<td>Extracts PhysicalMedia instance index from parameter name string</td>
+<td>PhysicalMedia instance from a parameter name</td>
 </tr>
 <tr>
 <td><code>gpon_hal_get_gem_index()</code></td>
-<td>Extracts GEM instance index from parameter name string</td>
+<td>GEM instance from a parameter name</td>
 </tr>
 <tr>
 <td><code>gpon_hal_get_veip_index()</code></td>
-<td>Extracts VEIP instance index from parameter name string</td>
+<td>VEIP instance from a parameter name</td>
 </tr>
 </tbody>
 </table>
 <hr/>
 <h2 id="json-hal-protocol">JSON HAL Protocol</h2>
-<p>The HAL client communicates with the HAL server using JSON messages validated against <code>gpon_hal_schema.json</code>. The schema version is <code>0.0.1</code> and the module name is <code>gponhal</code>.</p>
-<h3 id="supported-actions">Supported Actions</h3>
-<table>
-<thead>
-<tr>
-<th>Action</th>
-<th>Direction</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>getParameters</code></td>
-<td>Client → Server</td>
-<td>Query parameter values by prefix or name</td>
-</tr>
-<tr>
-<td><code>getParametersResponse</code></td>
-<td>Server → Client</td>
-<td>Response with name, type, value for each parameter</td>
-</tr>
-<tr>
-<td><code>setParameters</code></td>
-<td>Client → Server</td>
-<td>Set one or more parameter values</td>
-</tr>
-<tr>
-<td><code>subscribeEvent</code></td>
-<td>Client → Server</td>
-<td>Subscribe to named event notifications</td>
-</tr>
-<tr>
-<td><code>publishEvent</code></td>
-<td>Server → Client</td>
-<td>Deliver event notification to subscribed callback</td>
-</tr>
-<tr>
-<td><code>getSchema</code></td>
-<td>Client → Server</td>
-<td>Request schema file path</td>
-</tr>
-<tr>
-<td><code>getSchemaResponse</code></td>
-<td>Server → Client</td>
-<td>Schema file path response</td>
-</tr>
-<tr>
-<td><code>result</code></td>
-<td>Server → Client</td>
-<td>Status response for set operations</td>
-</tr>
-</tbody>
-</table>
-<h3 id="hal-parameter-paths">HAL Parameter Paths</h3>
-<table>
-<thead>
-<tr>
-<th>Path Pattern</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Device.X_RDK_ONT.PhysicalMedia.%ld.*</code></td>
-<td>Physical media properties, power levels, alarms</td>
-</tr>
-<tr>
-<td><code>Device.X_RDK_ONT.Veip.%ld.*</code></td>
-<td>VEIP administrative/operational state, Ethernet flow</td>
-</tr>
-<tr>
-<td><code>Device.X_RDK_ONT.Gem.%ld.*</code></td>
-<td>GEM port traffic and Ethernet flow settings</td>
-</tr>
-<tr>
-<td><code>Device.X_RDK_ONT.Gtc.*</code></td>
-<td>GTC FEC and HEC counters</td>
-</tr>
-<tr>
-<td><code>Device.X_RDK_ONT.Ploam.*</code></td>
-<td>PLOAM registration, timers, message counters</td>
-</tr>
-<tr>
-<td><code>Device.X_RDK_ONT.Omci.*</code></td>
-<td>OMCI message counters</td>
-</tr>
-<tr>
-<td><code>Device.X_RDK_ONT.TR69.*</code></td>
-<td>TR-069 URL and association tag</td>
-</tr>
-</tbody>
-</table>
-<hr/>
+<p>The <code>json_hal_client</code> library sends JSON messages to <code>json_hal_server_gpon</code>. The message schemas are in <code>hal_schema/</code>. The GPON Manager code uses only the functions above; the message format is handled by the library.</p>
 <h2 id="processing-flow">Processing Flow</h2>
 <pre class="mermaid"><code>flowchart TD
     A["GponHal_Init()"]
@@ -4858,8 +4697,8 @@
     E["Retry (max 10, 1s)"]
     F["GponHal_get_init_data()"]
     G["GponHal_get_data()"]
-    H["getParameters per subsystem\n(PM, GEM, VEIP, GTC, PLOAM, OMCI, TR69)"]
-    I["Map_hal_dml_*\nPopulate data store"]
+    H["query each subsystem prefix&lt;br/&gt;(PM, GEM, VEIP, GTC, PLOAM, OMCI, TR69)"]
+    I["Map_hal_dml_*&lt;br/&gt;Populate data store"]
     J{Data initialised?}
     K["Return success"]
     L["Return ANSC_STATUS_FAILURE"]
@@ -4947,40 +4786,33 @@
 <thead>
 <tr>
 <th>Error</th>
-<th>Cause</th>
-<th>Recovery</th>
+<th>Behaviour</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>json_hal_client_init()</code> failure</td>
-<td>Config file not found or invalid</td>
-<td>Returns <code>ANSC_STATUS_FAILURE</code>; logged</td>
+<td><code>json_hal_client_run()</code> fails</td>
+<td><code>GponHal_Init()</code> returns <code>ANSC_STATUS_FAILURE</code></td>
 </tr>
 <tr>
-<td><code>json_hal_client_run()</code> failure</td>
-<td>Client thread start failure</td>
-<td>Returns <code>ANSC_STATUS_FAILURE</code>; logged</td>
+<td>Server not connected</td>
+<td><code>GponHal_Init()</code> retries 10 times with a 1 s sleep, then returns <code>ANSC_STATUS_FAILURE</code></td>
 </tr>
 <tr>
-<td>HAL connection timeout</td>
-<td>Server not running</td>
-<td>Returns <code>ANSC_STATUS_FAILURE</code> after 10 retries</td>
+<td>Data not initialised</td>
+<td><code>GponHal_get_init_data()</code> repeats the query with no delay and no retry limit</td>
 </tr>
 <tr>
-<td><code>getParameters</code> request failure</td>
-<td>Server error or invalid schema</td>
-<td>Returns <code>ANSC_STATUS_FAILURE</code>; retry on next <code>get_init_data</code> loop iteration</td>
+<td>A subsystem get request fails</td>
+<td>The get function returns <code>ANSC_STATUS_FAILURE</code></td>
 </tr>
 <tr>
-<td><code>setParameters</code> failure</td>
-<td>Server rejected set</td>
-<td>Returns <code>ANSC_STATUS_FAILURE</code>; logged by caller</td>
+<td><code>GponHal_Event_Subscribe()</code> fails</td>
+<td>The controller stops its subscription pass (see <a href="./controller.md">controller.md</a>)</td>
 </tr>
 <tr>
-<td>Null parameter in mapping functions</td>
-<td>Invalid HAL response</td>
-<td><code>CHECK</code> macro returns <code>ANSC_STATUS_FAILURE</code>; logged</td>
+<td><code>GponHal_setParam()</code> fails</td>
+<td>Returns the status to the DML set handler</td>
 </tr>
 </tbody>
 </table>
@@ -5010,8 +4842,8 @@
 <li><a href="../../../../../../preview-rdk/docs/getting-started">Getting Started</a></li>
 <li><a href="../../../../../../devices/docs/">Devices</a></li>
 <li><a href="../../../../../../preview-rdk/docs/getting-started">Tools</a></li>
-<li><a href="../../../../../../entertainment/docs/sample_home1">Entsample1</a></li>
-<li><a href="../../../../../../entertainment/docs/sample_home3">Entsample3</a></li>
+<!-- <li><a href="../../../../../../entertainment/docs/sample_home1">Entsample1</a></li> -->
+<li><a href="../../../../../../entertainment/docs/sample_home3">AltVideohomepage</a></li>
 </ul>
 </div>
 </div>

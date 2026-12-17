@@ -4426,20 +4426,21 @@
 <p>The ETH/WAN Interface Manager (<code>gponmgr_dml_eth_iface.c</code>) manages the upstream network interface that carries GPON ONT traffic toward the WAN. It is invoked by the Link State Machine on VEIP link-up and link-down transitions.</p>
 <p>The module operates in two distinct modes selected at compile time by the <code>WAN_MANAGER_UNIFICATION_ENABLED</code> preprocessor macro:</p>
 <ul>
-<li><strong>Standard mode</strong>: Communicates with ETH Manager (<code>eRT.com.cisco.spvtg.ccsp.ethagent</code>) to create and enable a <code>Device.Ethernet.X_RDK_Interface.*</code> entry, and with WAN Manager to set the CPE interface link status.</li>
+<li><strong>Standard mode</strong>: Communicates with ETH Manager (<code>eRT.com.cisco.spvtg.ccsp.ethagent</code>) to create and enable a <code>Device.Ethernet.X_RDK_Interface.*</code> entry, and with WAN Manager to set the name of a CPE interface entry.</li>
 <li><strong>WAN Unification mode</strong>: Communicates only with WAN Manager (<code>eRT.com.cisco.spvtg.ccsp.wanmanager</code>) to set the <code>BaseInterfaceStatus</code> of the corresponding <code>Device.X_RDK_WanManager.Interface.*</code> entry.</li>
 </ul>
+<p>For how WAN agents communicate with WAN Manager in general, see the <a href="../architecture/component-diagram.md#with-wan-manager--eth-manager-generic-wan-agent-contract">WAN Manager contract</a>.</p>
 <hr/>
 <h2 id="architecture">Architecture</h2>
 <pre class="mermaid"><code>graph LR
-    LSM["Link State Machine\ngponmgr_link_state_machine.c"]
+    LSM["Link State Machine&lt;br/&gt;gponmgr_link_state_machine.c"]
     ETH_IFACE["gponmgr_dml_eth_iface.c"]
-    WAN_MGR["WAN Manager\nD-Bus\neRT.com.cisco.spvtg.ccsp.wanmanager"]
-    ETH_MGR["ETH Manager\nD-Bus\neRT.com.cisco.spvtg.ccsp.ethagent"]
+    WAN_MGR["WAN Manager&lt;br/&gt;D-Bus&lt;br/&gt;eRT.com.cisco.spvtg.ccsp.wanmanager"]
+    ETH_MGR["ETH Manager&lt;br/&gt;D-Bus&lt;br/&gt;eRT.com.cisco.spvtg.ccsp.ethagent"]
 
-    LSM --&gt;|"gpon_config_veip_interface()\ngpon_disable_veip_interface()"| ETH_IFACE
+    LSM --&gt;|"gpon_config_veip_interface()&lt;br/&gt;gpon_disable_veip_interface()"| ETH_IFACE
     ETH_IFACE --&gt;|"D-Bus set param"| WAN_MGR
-    ETH_IFACE --&gt;|"D-Bus set param\n(standard mode only)"| ETH_MGR</code></pre>
+    ETH_IFACE --&gt;|"D-Bus set param&lt;br/&gt;(standard mode only)"| ETH_MGR</code></pre>
 <hr/>
 <h2 id="key-components">Key Components</h2>
 <h3 id="files">Files</h3>
@@ -4466,7 +4467,7 @@
 <h3 id="standard-mode">Standard Mode</h3>
 <h4 id="gponmgr_eth_addinterface"><code>Gponmgr_eth_addInterface()</code></h4>
 <h4 id="purpose">Purpose</h4>
-<p>Creates a new <code>Device.Ethernet.X_RDK_Interface.*</code> entry in ETH Manager and configures it with the VEIP lower-layer path.</p>
+<p>Ensures an ETH Manager <code>Device.Ethernet.X_RDK_Interface.*</code> entry exists for the VEIP, then sets its name and lower layer. The same name is also written to WAN Manager.</p>
 <h4 id="inputs">Inputs</h4>
 <table>
 <thead>
@@ -4492,9 +4493,11 @@
 </table>
 <h4 id="processing">Processing</h4>
 <ol>
-<li>Queries WAN Manager for the number of CPE interfaces and finds the matching interface by name.</li>
-<li>Sets <code>Device.Ethernet.X_RDK_Interface.%d.Name</code> and <code>Device.Ethernet.X_RDK_Interface.%d.LowerLayers</code> on ETH Manager via D-Bus.</li>
-<li>Returns the assigned ETH Manager instance number in <code>iVeipInstance</code>.</li>
+<li>Under the data store lock, reads the <code>InterfaceName</code> of the VEIP at <code>iVeipIndex</code>. Returns failure if <code>LowerLayers</code> is NULL or the VEIP entry is missing.</li>
+<li>Checks whether an ETH Manager entry with that name already exists (<code>isGponExistsInEthAgent()</code>).</li>
+<li>If no entry exists, adds one to <code>Device.Ethernet.X_RDK_Interface.</code> with <code>CcspBaseIf_AddTblRow()</code>. Returns failure if this fails.</li>
+<li>Sets <code>Name</code> on the ETH entry, sets the WAN Manager CPE name (<code>WAN_MGR_GPON_CPE_NAME</code>, which is hardcoded to <code>Device.X_RDK_WanManager.CPEInterface.3.Name</code>), and sets <code>LowerLayers</code> on the ETH entry.</li>
+<li>Returns the ETH instance number in <code>iVeipInstance</code>. Returns success after step 4. The return values of the D-Bus sets in step 4 are not checked.</li>
 </ol>
 <hr/>
 <h4 id="gponmgr_eth_setenableinterface"><code>Gponmgr_eth_setEnableInterface()</code></h4>
@@ -4520,7 +4523,7 @@
 </tbody>
 </table>
 <h4 id="processing_1">Processing</h4>
-<p>Sets <code>Device.Ethernet.X_RDK_Interface.%d.Enable</code> via D-Bus to the ETH Manager component.</p>
+<p>Sets <code>Device.Ethernet.X_RDK_Interface.%d.Enable</code> to <code>true</code> or <code>false</code> via D-Bus. Always returns success; the D-Bus result is not checked.</p>
 <hr/>
 <h3 id="wan-unification-mode">WAN Unification Mode</h3>
 <h4 id="cosadmlgponsetphystatusforwanmanager"><code>CosaDmlGponSetPhyStatusForWanManager()</code></h4>
@@ -4551,13 +4554,15 @@
 </table>
 <h4 id="processing_2">Processing</h4>
 <ol>
-<li>Calls <code>CosaDmlGetLowerLayersInstanceInWanManager()</code> to find the WAN Manager interface instance whose <code>BaseInterface</code> matches <code>LowerLayers</code>.</li>
-<li>Sets <code>Device.X_RDK_WanManager.Interface.%d.BaseInterfaceStatus</code> via D-Bus.</li>
+<li>Under the data store lock, reads the <code>InterfaceName</code> of the VEIP at <code>iVeipIndex</code>.</li>
+<li>Calls <code>CosaDmlGetLowerLayersInstanceInWanManager()</code> with that name to find the WAN Manager instance.</li>
+<li>Reads <code>BaseInterface</code> of that instance and fails if it does not equal <code>LowerLayers</code>.</li>
+<li>Sets <code>Device.X_RDK_WanManager.Interface.%d.BaseInterfaceStatus</code> to <code>Up</code> or <code>Down</code>.</li>
 </ol>
 <hr/>
 <h4 id="cosadmlgetlowerlayersinstanceinwanmanager"><code>CosaDmlGetLowerLayersInstanceInWanManager()</code></h4>
 <h4 id="purpose_3">Purpose</h4>
-<p>Searches WAN Manager interface entries to find the instance number whose <code>BaseInterface</code> matches the given lower-layer path.</p>
+<p>Reads <code>Device.X_RDK_WanManager.InterfaceNumberOfEntries</code>, then compares each <code>Device.X_RDK_WanManager.Interface.%d.Name</code> with the given name. Returns the matching instance, or <code>-1</code> if none matches. It does not check <code>BaseInterface</code>; the caller does that.</p>
 <hr/>
 <h3 id="shared">Shared</h3>
 <h4 id="gponmgr_eth_setparams"><code>Gponmgr_eth_setParams()</code></h4>
@@ -4651,20 +4656,8 @@
 </thead>
 <tbody>
 <tr>
-<td>CPE interface count</td>
-<td><code>Device.X_RDK_WanManager.CPEInterfaceNumberOfEntries</code></td>
-</tr>
-<tr>
-<td>CPE interface name</td>
-<td><code>Device.X_RDK_WanManager.CPEInterface.%d.Name</code></td>
-</tr>
-<tr>
-<td>CPE link status</td>
-<td><code>Device.X_RDK_WanManager.CPEInterface.%d.Wan.LinkStatus</code></td>
-</tr>
-<tr>
-<td>CPE physical path</td>
-<td><code>Device.X_RDK_WanManager.CPEInterface.%d.Phy.Path</code></td>
+<td>CPE interface name (hardcoded to instance 3)</td>
+<td><code>Device.X_RDK_WanManager.CPEInterface.3.Name</code></td>
 </tr>
 <tr>
 <td>ETH interface count</td>
@@ -4718,24 +4711,27 @@
 <hr/>
 <h2 id="processing-flow">Processing Flow</h2>
 <pre class="mermaid"><code>flowchart TD
-    LSM_UP["State Machine: GSM_LINK_DOWN → GSM_LINK_UP"]
-    MODE{WAN_MANAGER_UNIFICATION_ENABLED?}
-    WAN_UNI_UP["CosaDmlGponSetPhyStatusForWanManager\n(index, lower_layer, 'Up')"]
-    ETH_ADD["Gponmgr_eth_addInterface\n(index, lower_layer, &amp;instance)"]
-    ETH_EN["Gponmgr_eth_setEnableInterface\n(instance, TRUE)"]
+    UP["Link SM: DOWN → UP&lt;br/&gt;gpon_config_veip_interface()"]
+    REFRESH["GponHal_get_veip()&lt;br/&gt;(refresh VEIP data)"]
+    MODE{"WAN_MANAGER_UNIFICATION_ENABLED?"}
+    WAN_UP["CosaDmlGponSetPhyStatusForWanManager(Up)"]
+    ETH_ADD["Gponmgr_eth_addInterface()"]
+    ETH_EN["Gponmgr_eth_setEnableInterface(TRUE)"]
 
-    LSM_DOWN["State Machine: GSM_LINK_UP → GSM_LINK_DOWN"]
-    MODE2{WAN_MANAGER_UNIFICATION_ENABLED?}
-    WAN_UNI_DOWN["CosaDmlGponSetPhyStatusForWanManager\n(index, lower_layer, 'Down')"]
-    ETH_DIS["Gponmgr_eth_setEnableInterface\n(instance, FALSE)"]
+    DOWN["Link SM: UP → DOWN&lt;br/&gt;gpon_disable_veip_interface()"]
+    MODE2{"WAN_MANAGER_UNIFICATION_ENABLED?"}
+    WAN_DOWN["CosaDmlGponSetPhyStatusForWanManager(Down)"]
+    ETH_DIS["Gponmgr_eth_setEnableInterface(FALSE)"]
 
-    LSM_UP --&gt; MODE
-    MODE --&gt;|"Yes"| WAN_UNI_UP
+    UP --&gt; REFRESH
+    REFRESH --&gt;|"Failure: no change"| UP
+    REFRESH --&gt;|"Success"| MODE
+    MODE --&gt;|"Yes"| WAN_UP
     MODE --&gt;|"No"| ETH_ADD
     ETH_ADD --&gt; ETH_EN
 
-    LSM_DOWN --&gt; MODE2
-    MODE2 --&gt;|"Yes"| WAN_UNI_DOWN
+    DOWN --&gt; MODE2
+    MODE2 --&gt;|"Yes"| WAN_DOWN
     MODE2 --&gt;|"No"| ETH_DIS</code></pre>
 <hr/>
 <h2 id="integration-points">Integration Points</h2>
@@ -4789,19 +4785,24 @@
 </thead>
 <tbody>
 <tr>
-<td>WAN Manager D-Bus query failure</td>
-<td>WAN Manager not running or D-Bus error</td>
-<td>Returns <code>ANSC_STATUS_FAILURE</code>; state machine logs error and retains current state</td>
+<td>WAN Manager query fails, or no WAN entry matches the VEIP name</td>
+<td>WAN Manager not running, or no <code>Interface.%d.Name</code> match (<code>-1</code>)</td>
+<td>Returns <code>ANSC_STATUS_FAILURE</code>. The Link SM stays in its current state and retries on the next tick.</td>
 </tr>
 <tr>
-<td>ETH Manager D-Bus set failure</td>
+<td><code>BaseInterface</code> does not match <code>LowerLayers</code> (unified mode)</td>
+<td>Wrong WAN Manager configuration</td>
+<td>Returns <code>ANSC_STATUS_FAILURE</code>. The status is not set.</td>
+</tr>
+<tr>
+<td>ETH table row add fails (standard mode)</td>
 <td>ETH Manager not running</td>
-<td>Returns <code>ANSC_STATUS_FAILURE</code>; state machine logs error</td>
+<td>Returns <code>ANSC_STATUS_FAILURE</code>.</td>
 </tr>
 <tr>
-<td>Interface not found in WAN Manager</td>
-<td>VEIP lower-layer path not matched</td>
-<td>Returns <code>ANSC_STATUS_FAILURE</code>; logged</td>
+<td>D-Bus sets in <code>addInterface</code> and <code>setEnableInterface</code></td>
+<td>Set fails</td>
+<td>Not checked. The Link SM proceeds.</td>
 </tr>
 </tbody>
 </table>
@@ -4831,8 +4832,8 @@
 <li><a href="../../../../../../preview-rdk/docs/getting-started">Getting Started</a></li>
 <li><a href="../../../../../../devices/docs/">Devices</a></li>
 <li><a href="../../../../../../preview-rdk/docs/getting-started">Tools</a></li>
-<li><a href="../../../../../../entertainment/docs/sample_home1">Entsample1</a></li>
-<li><a href="../../../../../../entertainment/docs/sample_home3">Entsample3</a></li>
+<!-- <li><a href="../../../../../../entertainment/docs/sample_home1">Entsample1</a></li> -->
+<li><a href="../../../../../../entertainment/docs/sample_home3">AltVideohomepage</a></li>
 </ul>
 </div>
 </div>
