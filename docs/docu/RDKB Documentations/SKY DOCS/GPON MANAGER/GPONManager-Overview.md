@@ -4,7 +4,7 @@
 
 GPON Manager (`gpon-manager`) is an RDK-B software component that manages the lifecycle, monitoring, and configuration of a GPON (Gigabit Passive Optical Network) Optical Network Terminal (ONT) device.
 
-It exposes the TR-181 data model subtree `Device.X_RDK_ONT.*` to the platform and communicates with the underlying ONT vendor firmware through a hardware abstraction layer (HAL) using a JSON-over-TCP RPC protocol.
+It exposes the TR-181 data model subtree `Device.X_RDK_ONT.*` to the platform and communicates with the underlying ONT vendor firmware through a hardware abstraction layer (HAL) that uses JSON messages via the `json_hal_client` library.
 
 GPON Manager runs as a background daemon process and is responsible for:
 
@@ -19,32 +19,19 @@ GPON Manager runs as a background daemon process and is responsible for:
 ## Features
 
 - TR-181 data model exposure (`Device.X_RDK_ONT.*`).
-- JSON-HAL-based hardware abstraction with schema-validated RPC communication.
+- Hardware abstraction through the `json_hal_client` library, which talks to the vendor `json_hal_server_gpon`.
 - Per-VEIP link state machine running in dedicated POSIX threads.
 - Event-driven updates for physical media status, alarms, VEIP state, and PLOAM registration.
 - Support for both standard and WAN Manager Unification (`WAN_MANAGER_UNIFICATION_ENABLED`) deployment modes.
-- Health and memory usage reporting.
+- Component health reporting (Yellow during start-up, Green once the data model is registered).
 - Systemd `sd_notify` support for supervised startup (when built with `ENABLE_SD_NOTIFY`).
 - Breakpad crash reporting support (when built with `INCLUDE_BREAKPAD`).
 
 ---
 
-## Build Instructions
+## Build
 
-### Prerequisites
-
-- RDK-B build environment (Yocto-based).
-- JSON-C library (`json-c`).
-- `json_hal_client` library.
-- `secure_wrapper` library (for `v_secure_system`).
-
-### Build Process
-
-The GPON Manager is built as part of the RDK-B build system. The component uses Autotools (`configure.ac`, `Makefile.am`).
-
-```bash
-bitbake gpon-manager
-```
+GPON Manager is an autotools project (`configure.ac`) that is built as part of the RDK-B build system. Build options and dependencies are defined in `configure.ac` and the `Makefile.am` files. The `WAN_MANAGER_UNIFICATION_ENABLED` flag is set by the platform build; see [configuration-guide.md](configuration-guide.md).
 
 ---
 
@@ -56,12 +43,12 @@ bitbake gpon-manager
 
 ### Components
 
-- [components/ssp.md](components/ssp.md)
 - [components/controller.md](components/controller.md)
 - [components/link-state-machine.md](components/link-state-machine.md)
 - [components/data-model-layer.md](components/data-model-layer.md)
 - [components/hal-abstraction.md](components/hal-abstraction.md)
 - [components/eth-iface.md](components/eth-iface.md)
+- [components/ssp.md](components/ssp.md)
 
 ### Configuration
 
@@ -147,63 +134,16 @@ gpon-manager/
 
 ---
 
-## Quick Start
+## Key Interfaces
 
-### Building the Component
-
-```bash
-bitbake gpon-manager
-```
-
-### Configuration
-
-Place the configuration file at the target path:
-
-- Standard mode: `/etc/rdk/conf/gpon_manager_conf.json`
-- WAN Unification mode: `/etc/rdk/conf/gpon_manager_wan_unify_conf.json`
-
-Place the HAL schema at:
-
-- Standard mode: `/etc/rdk/schemas/gpon_hal_schema.json`
-- WAN Unification mode: `/etc/rdk/schemas/gpon_wan_unify_hal_schema.json`
-
-### Key Interfaces
-
-| Interface                | Purpose                                        | Notes                                  |
-| ------------------------ | ---------------------------------------------- | -------------------------------------- |
-| Message Bus (D-Bus)      | Component registration, data model access      | Uses `msg_daemon.cfg`                  |
-| JSON HAL RPC (TCP 40100) | ONT hardware control and monitoring            | Port configurable via JSON config file |
-| WAN Manager D-Bus        | WAN link status propagation                    | `eRT.com.cisco.spvtg.ccsp.wanmanager`  |
-| ETH Manager D-Bus        | Ethernet interface creation (non-unified mode) | `eRT.com.cisco.spvtg.ccsp.ethagent`    |
+For config and schema deployment, see [configuration-guide.md](configuration-guide.md).
+| Interface           | Purpose                                        | Notes                                 |
+| ------------------- | ---------------------------------------------- | ------------------------------------- |
+| Message Bus (D-Bus) | Component registration, data model access      | Config file `msg_daemon.cfg`          |
+| JSON HAL RPC        | ONT hardware control and monitoring            | Via `json_hal_client` to `json_hal_server_gpon` |
+| WAN Manager D-Bus   | WAN link status propagation                    | `eRT.com.cisco.spvtg.ccsp.wanmanager` |
+| ETH Manager D-Bus   | Ethernet interface creation (non-unified mode) | `eRT.com.cisco.spvtg.ccsp.ethagent`   |
 
 ---
 
 For system architecture, component internals, and data flow details, see [architecture/component-diagram.md](architecture/component-diagram.md).
-
-## Troubleshooting
-
-| Issue                         | Cause                                                | Resolution                                                              |
-| ----------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------- |
-| Process fails to start        | Cannot connect to message bus                        | Verify `msg_daemon.cfg` and that the message bus daemon is running      |
-| HAL connection timeout        | `json_hal_server_gpon` not running or wrong port     | Check `gpon_manager_conf.json` port; verify HAL server is running       |
-| No GPON data populated        | HAL server returns empty or invalid data             | Verify HAL schema file path in config; check ONT hardware is present    |
-| WAN interface not created     | State machine thread not started or VEIP not enabled | Check VEIP `AdministrativeState` from HAL; review `CcspTraceError` logs |
-| Component health stays Yellow | `RegisterCcspDataModel2` failed                      | Verify `RdkGponManager.xml` is accessible and CR is running             |
-
----
-
-## References
-
-- `source/GponManager/ssp_main.c`
-- `source/GponManager/ssp_action.c`
-- `source/GponManager/ssp_internal.h`
-- `source/GponManager/gponmgr_controller.c`
-- `source/GponManager/gponmgr_link_state_machine.c`
-- `source/TR-181/middle_layer_src/gponmgr_dml_hal.c`
-- `source/TR-181/middle_layer_src/gponmgr_dml_data.h`
-- `source/TR-181/include/gpon_apis.h`
-- `config/RdkGponManager.xml`
-- `config/gpon_manager_conf.json`
-- `hal_schema/gpon_hal_schema.json`
-- TR-181 Data Model (Device.X_RDK_ONT vendor extension)
-- CCSP (Connected Device Service Provider) Framework Specification
