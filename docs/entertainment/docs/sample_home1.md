@@ -325,7 +325,21 @@ hide:
     containers.forEach(container => container.style.height = maxHeight + 'px');
   }
 
+  // Make the arrow icon follow the "Read More" link in the same row
+  function linkArrows() {
+    document.querySelectorAll('.link-row .custom-icon-arrow').forEach(arrow => {
+      const link = arrow.parentElement.querySelector('a.custom-link');
+      if (!link || !link.getAttribute('href')) return;
+      arrow.style.cursor = 'pointer';
+      arrow.addEventListener('click', event => {
+        event.stopPropagation();
+        window.location.href = link.href;
+      });
+    });
+  }
+
   // Run on load and on resize
+  window.addEventListener('load', linkArrows);
   window.addEventListener('load', setUniformHeight);
   window.addEventListener('resize', setUniformHeight);
 </script>

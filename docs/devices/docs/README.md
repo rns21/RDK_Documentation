@@ -18,16 +18,16 @@ hide:
         Please note that , while RDK Certification is not mandatory for a SOC, it is highly recommneded to try out the RDK ports that are certified by RDK Management</p>
       </div>
       <div class="icon-section">
-       <img src="../../../assets/icons/AMLogic.webp" alt="AMlogic Icon" style="width: 135px !important; height: 100px; object-fit: contain;">
-       <img src="../../../assets/icons/Broadcom.png" alt="Broadcom Icon" style="width: 165px !important; height: 100px; object-fit: contain;">
-       <img src="../../../assets/icons/Realtek.webp" alt="Realtek Icon" style="width: 165px !important; height: 100px; object-fit: contain;">
+       <img src="../../assets/icons/AMLogic.webp" alt="AMlogic Icon" style="width: 135px !important; height: 100px; object-fit: contain;">
+       <img src="../../assets/icons/Broadcom.png" alt="Broadcom Icon" style="width: 165px !important; height: 100px; object-fit: contain;">
+       <img src="../../assets/icons/Realtek.webp" alt="Realtek Icon" style="width: 165px !important; height: 100px; object-fit: contain;">
       </div>
     </div>
     </div>
     <div class="e-section-wrap">
     <div class="e-section-2">
       <div class="icon-section">
-      <img src="../../../assets/icons/Raspberry.png" alt="Raspberry Icon" style="width: 130px !important; height: 120px; object-fit: contain;">
+      <img src="../../assets/icons/Raspberry.png" alt="Raspberry Icon" style="width: 130px !important; height: 120px; object-fit: contain;">
       </div>
       <div class="section-text">
         <h3>Generic Reference Platform</h3>
@@ -43,8 +43,8 @@ hide:
         <p>For the video devices, different OEMs provide remote control units that are certified to work with RDK devices out of the box</p>
       </div>
       <div class="icon-section">
-       <img src="../../../assets/icons/Tech4Home.png" alt="Tech4Home Icon" style="width: 140px !important; height: 140px; object-fit: contain;">
-       <img src="../../../assets/icons/Universal-Electronics.webp" alt="UniversalElectronics Icon" style="width: 140px !important; height: 100px !important; object-fit: contain;">
+       <img src="../../assets/icons/Tech4Home.png" alt="Tech4Home Icon" style="width: 140px !important; height: 140px; object-fit: contain;">
+       <img src="../../assets/icons/Universal-Electronics.webp" alt="UniversalElectronics Icon" style="width: 140px !important; height: 100px !important; object-fit: contain;">
       </div>
     </div>
   </div>
@@ -58,8 +58,8 @@ hide:
         <p>RDK offers a port on the popular generic reference platforms - Banana Pi and Raspberry Pi-  for the community members. This port will serve as a good starting point for new community members to try out and experience RDK</p>
       </div>
       <div class="icon-section">
-       <img src="../../../assets/icons/Raspberry.png" alt="Raspberry pi Icon" style="width: 195px !important; height: 100px !important; object-fit: contain;">
-       <img src="../../../assets/icons/bpi.png" alt="UniversalElectronics Icon" style="width: 120px !important; height: 100px; object-fit: contain;">
+       <img src="../../assets/icons/Raspberry.png" alt="Raspberry pi Icon" style="width: 195px !important; height: 100px !important; object-fit: contain;">
+       <img src="../../assets/icons/bpi.png" alt="UniversalElectronics Icon" style="width: 120px !important; height: 100px; object-fit: contain;">
       </div>
     </div>
     </div>
