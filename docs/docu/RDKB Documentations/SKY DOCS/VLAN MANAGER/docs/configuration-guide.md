@@ -1,267 +1,217 @@
 # VLAN Manager Configuration Guide
 
-## Overview
+VLAN Manager is configured by data, so a new WAN topology needs no platform-specific code change:
 
-VLAN Manager is configured through a JSON runtime configuration file, a TR-181 data model XML file, PSM keys for persistent state, and build-time preprocessor macros. The runtime configuration controls the HAL client connection. The XML file defines the data model object tree. Build macros select whether VLAN operations use the HAL or Linux networking commands.
-
----
-
-## Platform Integration Guide
-
-This section is a task-oriented guide for integrating VLAN Manager onto a platform. The reference tables that follow provide full parameter details.
-
-### Step 1 — Choose Your Operating Mode
-
-VLAN Manager selects its VLAN operations at compile time.
-
-| Mode       | Macro                        | VLAN Interface Operations                                                    |
-| ---------- | ---------------------------- | ---------------------------------------------------------------------------- |
-| Standard   | _(not defined)_              | Linux networking commands (`ip link add/delete/set`)                         |
-| HAL        | `VLAN_MANAGER_HAL_ENABLED`   | JSON HAL client (`vlan_eth_hal.c`) sends requests to a vendor HAL server     |
-
-Choose HAL mode when the platform provides a JSON HAL server that implements `hal_schema/ethlinkvlanterm_hal_schema.json`.
+| Source                         | Controls                                                                           |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| PSM keys                       | The VLAN and Link instances: VLAN ID, type, base interface, names, lower layers    |
+| `vlan_manager_conf.json`       | JSON HAL client connection (HAL enabled only)                                      |
+| `config/RdkVlanManager.xml`    | The TR-181 object tree                                                             |
+| Build flags                    | HAL on/off and optional features: see [build variants](architecture/component-diagram.md#7-build-variants) |
 
 ---
 
-### Step 2 — Configure Build Flags
+## Configuration flow
 
-Set these preprocessor macros in your platform's build configuration:
-
-| Macro                        | When to Set                                                                     |
-| ---------------------------- | ------------------------------------------------------------------------------- |
-| `VLAN_MANAGER_HAL_ENABLED`   | Platform provides the JSON HAL server. This macro is not set by `configure.ac`. |
-| `ENABLE_SD_NOTIFY`           | Process is managed by systemd with `Type=notify` (`--enable-notify`)            |
-| `_HUB4_PRODUCT_REQ_`         | Platform uses the HUB4 product configuration path in `vlan_internal.c`          |
-
----
-
-### Step 3 — Deploy Runtime Configuration File
-
-Copy the configuration file to the target filesystem.
-
-| Source File                        | Target Path                              |
-| ---------------------------------- | ---------------------------------------- |
-| `config/vlan_manager_conf.json`    | `/etc/rdk/conf/vlan_manager_conf.json`   |
-
-Edit the file for your platform:
-
-```json
-{
-    "hal_schema_path": "/etc/rdk/schemas/ethlinkvlanterm_hal_schema.json",
-    "server_port": 4096
-}
+```mermaid
+flowchart LR
+    SRC["VLAN source<br/>(factory default, VLAN discovery<br/>or boot-time configuration)"] -->|"writes"| PSM["PSM keys<br/>dmsb.vlanmanager.* / dmsb.ethlink.*"]
+    PSM -->|"read at startup"| VM["VLAN Manager<br/>VLAN and Link tables"]
+    WM["WAN Manager"] -->|"Enable=true"| VM
+    VM -->|"creates interface"| LNX["Linux (ip link, brctl, tc) or HAL"]
+    VM -->|"VlanStatus Up/Down"| WM
 ```
 
-- **`server_port`** — must match the port your JSON HAL server listens on.
-- **`hal_schema_path`** — must point to the schema file that matches your HAL server version.
+VLAN discovery and boot-time configuration are outside this repository. They only need to write the resolved `vlanid`, `tpid` and type to the per-entry PSM keys below.
+
+> [!NOTE]
+> VLAN Manager does not create anything at boot. It loads the entries and waits for `Enable=true`, which is normally set by WAN Manager.
+
+> [!WARNING]
+> **Configuration-specific:** setting `Enable` to the value it already has is ignored. If `dmsb.vlanmanager.<n>.VlanEnable` is `TRUE`, a later `Enable=true` from WAN Manager does nothing and the interface is never created. Keep `VlanEnable` `FALSE` for entries that WAN Manager enables.
 
 ---
 
-### Step 4 — Deploy HAL Schema File
+## PSM keys
 
-Copy the schema file. The `hal_schema_path` setting in `vlan_manager_conf.json` points to this location.
+All keys are indexed by the 1-based instance number `<n>`. Loaded by `vlan_internal.c` and `ethernet_internal.c`.
 
-| Source File                                      | Target Path                                              |
-| ------------------------------------------------ | -------------------------------------------------------- |
-| `hal_schema/ethlinkvlanterm_hal_schema.json`     | `/etc/rdk/schemas/ethlinkvlanterm_hal_schema.json`       |
+### VLAN termination
 
-> The schema file `description` field states that its contents must not be modified. Changes are made by the RDK community team.
+| Key                                    | Description                                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `dmsb.vlanmanager.ifcount`             | Number of entries                                                                                 |
+| `dmsb.vlanmanager.<n>.VlanEnable`      | `TRUE`/`FALSE` initial enable state (see the warning above)                                       |
+| `dmsb.vlanmanager.<n>.alias`           | Instance alias (identifier). **Not** the Linux base interface                                     |
+| `dmsb.vlanmanager.<n>.name`            | Linux interface name that is created                                                              |
+| `dmsb.vlanmanager.<n>.lowerlayers`     | `Device.X_RDK_Ethernet.Link.<m>`: the Link that holds markings and creates untagged interfaces    |
+| `dmsb.vlanmanager.<n>.vlanid`          | `> 0` tagged; `0` with type `5` tag-0; `<= 0` otherwise untagged                                  |
+| `dmsb.vlanmanager.<n>.tpid`            | Tag protocol ID (`33024` = 0x8100, `34984` = 0x88a8). Used by the HAL only                        |
+| `dmsb.vlanmanager.<n>.untaggedvlantype`| Type for `vlanid <= 0` (see below). Ignored when `vlanid > 0`. Default `0` if absent              |
+| `dmsb.vlanmanager.<n>.baseinterface`   | Linux parent device (for example `eth0`)                                                          |
+| `dmsb.vlanmanager.<n>.path`            | WAN Manager virtual interface path that receives `VlanStatus`                                     |
+
+### Ethernet link
+
+| Key                                | Description                                                                                          |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `dmsb.ethlink.ifcount`             | Number of Link entries                                                                               |
+| `dmsb.ethlink.<n>.Enable`          | Initial enable state                                                                                 |
+| `dmsb.ethlink.<n>.alias`           | Instance alias. Must equal the WAN Manager interface name (`dmsb.wanmanager.if.<i>.Name`) to find the marking table |
+| `dmsb.ethlink.<n>.name`            | Linux name of the untagged interface                                                                 |
+| `dmsb.ethlink.<n>.lowerlayers`     | Lower layer path                                                                                     |
+| `dmsb.ethlink.<n>.macoffset`       | Signed offset added to the base MAC                                                                  |
+| `dmsb.ethlink.<n>.baseiface`       | Parent device of the untagged interface                                                              |
+| `dmsb.ethlink.<n>.path`            | WAN Manager virtual interface path that receives `VlanStatus`                                        |
 
 ---
 
-### Step 5 — Deploy the Data Model XML
+## Interface type selection
 
-`config/RdkVlanManager.xml` defines the `Device.X_RDK_Ethernet.*` object tree. The data model code that consumes it (`dm_pack_datamodel.c`) is not present in this repository, so this document does not describe how the file is deployed.
+`vlanid` picks the class; `untaggedvlantype` refines the untagged class.
+
+```mermaid
+flowchart TD
+    A["VLAN entry enabled"] --> B{"vlanid > 0<br/>or type == VlanTag0?"}
+    B -->|"yes"| T["Tagged path (vlan_apis.c)<br/>ip link add type vlan id N"]
+    B -->|"no"| U{"untaggedvlantype"}
+    U -->|"0-4"| MV["macvlan, mode private / vepa / bridge / passthru / source"]
+    U -->|"6"| BR["Linux bridge: brctl addbr, addif"]
+    U -->|"7"| NO["nothing created"]
+    MV --> EP["Untagged path (ethernet_apis.c)"]
+    BR --> EP
+```
+
+| Value | Name              | Realisation (HAL disabled)                                 |
+| ----- | ----------------- | ---------------------------------------------------------- |
+| 0     | `MacvlanPrivate`  | `ip link add ... type macvlan mode private` (**default**)  |
+| 1     | `MacvlanVepa`     | macvlan, mode `vepa`                                       |
+| 2     | `MacvlanBridge`   | macvlan, mode `bridge`                                     |
+| 3     | `MacvlanPassthru` | macvlan, mode `passthru`                                   |
+| 4     | `MacvlanSource`   | macvlan, mode `source`                                     |
+| 5     | `VlanTag0`        | 802.1Q VLAN with ID 0 (tagged path)                        |
+| 6     | `Bridge`          | `brctl addbr` / `brctl addif` (needs Bridge Utils)         |
+| 7     | `Tagged`          | Set automatically when `vlanid > 0`. Do not set for untagged |
+
+### Decision guide
+
+| Use case                                                         | Configuration                                |
+| ---------------------------------------------------------------- | -------------------------------------------- |
+| Operator delivers the WAN on a tagged VLAN                       | `vlanid > 0`                                 |
+| Priority-tagged frames (VID 0, PCP set) with QoS                 | `vlanid 0`, type `5` (`VlanTag0`)            |
+| Untagged WAN; a bridge to which more ports can be added later    | `vlanid -1`, type `6` (`Bridge`)             |
+| Untagged WAN with its own MAC, isolated from other endpoints     | `vlanid -1`, type `0` (`MacvlanPrivate`)     |
+| Several virtual endpoints that must talk to each other locally   | type `2` (`MacvlanBridge`)                   |
+| Deployment behind a VEPA-capable switch (hairpin)                | type `1` (`MacvlanVepa`)                     |
+| One endpoint that fully owns the base interface                  | type `3` (`MacvlanPassthru`)                 |
+| Restrict to a fixed set of source MACs                           | type `4` (`MacvlanSource`)                   |
+
+> [!TIP]
+> **Recommended:** use `MacvlanPrivate` (default) for an untagged WAN unless a bridge is needed. It needs only `iproute2`; `Bridge` also needs the legacy `brctl` and `ifconfig` tools.
+
+> [!NOTE]
+> Only tagged and tag-0 interfaces carry a PCP value. Bridge and macvlan types cannot be marked by VLAN Manager. The MAC of every untagged type is the PAM base MAC plus `macoffset`.
 
 ---
 
-### Step 6 — Verify Integration
+## Examples
+
+The values are illustrative. `path` assumes the unified WAN Manager model.
+
+### 1. Tagged DATA VLAN 100 on `eth0`
 
 ```bash
-# Confirm the process started and wrote its PID file
-cat /var/tmp/vlanmanager.pid
+# Link: holds the marking table (alias = WAN Manager interface name)
+psmcli set dmsb.ethlink.ifcount 1
+psmcli set dmsb.ethlink.1.Enable FALSE
+psmcli set dmsb.ethlink.1.alias DATA
+psmcli set dmsb.ethlink.1.name wanvlan100
+psmcli set dmsb.ethlink.1.baseiface eth0
+psmcli set dmsb.ethlink.1.macoffset 0
+psmcli set dmsb.ethlink.1.path Device.X_RDK_WanManager.Interface.1.VirtualInterface.1
+
+# VLAN entry
+psmcli set dmsb.vlanmanager.ifcount 1
+psmcli set dmsb.vlanmanager.1.VlanEnable FALSE
+psmcli set dmsb.vlanmanager.1.alias DATA
+psmcli set dmsb.vlanmanager.1.name wanvlan100
+psmcli set dmsb.vlanmanager.1.lowerlayers Device.X_RDK_Ethernet.Link.1
+psmcli set dmsb.vlanmanager.1.vlanid 100
+psmcli set dmsb.vlanmanager.1.tpid 33024
+psmcli set dmsb.vlanmanager.1.baseinterface eth0
+psmcli set dmsb.vlanmanager.1.path Device.X_RDK_WanManager.Interface.1.VirtualInterface.1
 ```
 
-The sentinel file `/tmp/vlanmanager_initialized` is created by `ssp_main.c` after `Cdm_Init` returns successfully.
+On `Enable=true` VLAN Manager runs `ip link add link eth0 name wanvlan100 type vlan id 100`, brings it up, sets the MAC and the egress QoS map, then sends `VlanStatus=Up`.
 
----
+### 2. VLAN tag-0 (priority tagged)
 
-### Step 7 — Adding New Data Model Parameters
+Same as example 1 with:
 
-To expose a new parameter under `Device.X_RDK_Ethernet.*`:
-
-1. **`config/RdkVlanManager.xml`** — Declare the parameter with its type and access permissions.
-2. **`source/TR-181/middle_layer_src/vlan_dml.c`** or **`ethernet_dml.c`** — Add the `GetParam*Value` and `SetParam*Value` handlers for the object.
-3. **`source/TR-181/middle_layer_src/vlan_apis.c`** or **`ethernet_apis.c`** — Add the logic that backs the parameter, when it needs system or HAL access.
-4. **`source/TR-181/include/vlan_apis.h`** or **`ethernet_apis.h`** — Declare the data types and functions used by the new logic.
-
----
-
-## Configuration Architecture
-
-```text
-/etc/rdk/conf/
-└── vlan_manager_conf.json
-
-/etc/rdk/schemas/
-└── ethlinkvlanterm_hal_schema.json
-
-/tmp/
-└── vlanmanager_initialized          (sentinel, created at startup)
-
-/var/tmp/
-└── vlanmanager.pid                  (PID file)
-
-Source tree:
-config/
-├── vlan_manager_conf.json
-└── RdkVlanManager.xml
-
-hal_schema/
-├── ethlinkvlanterm_hal_schema.json
-└── example_*.json
+```bash
+psmcli set dmsb.vlanmanager.1.vlanid 0
+psmcli set dmsb.vlanmanager.1.untaggedvlantype 5   # VlanTag0
 ```
 
----
+### 3. Untagged WAN on a Linux bridge
 
-## Configuration Reference
+Give the Link and the VLAN entry the same name.
 
-### JSON Configuration File
-
-#### `vlan_manager_conf.json`
-
-```json
-{
-    "hal_schema_path": "/etc/rdk/schemas/ethlinkvlanterm_hal_schema.json",
-    "server_port": 4096
-}
+```bash
+psmcli set dmsb.ethlink.1.name brwan
+psmcli set dmsb.ethlink.1.baseiface eth0
+psmcli set dmsb.vlanmanager.1.name brwan
+psmcli set dmsb.vlanmanager.1.vlanid -1
+psmcli set dmsb.vlanmanager.1.untaggedvlantype 6   # Bridge
+psmcli set dmsb.vlanmanager.1.baseinterface eth0
 ```
 
-| Parameter         | Type    | Default                                                | Description                                                                                       |
-| ----------------- | ------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `hal_schema_path` | string  | `/etc/rdk/schemas/ethlinkvlanterm_hal_schema.json`     | Absolute path to the JSON HAL schema file. Used by the HAL client to validate JSON RPC messages.  |
-| `server_port`     | integer | `4096`                                                 | TCP port on which the JSON HAL server listens. VLAN Manager connects to this port.                |
+VLAN Manager runs `brctl addbr brwan`, `brctl addif brwan eth0`, sets the MAC and brings `brwan` up.
 
-The client reads the file from `VLAN_JSON_CONF_PATH`, which is `/etc/rdk/conf/vlan_manager_conf.json`, defined in `source/TR-181/middle_layer_src/vlan_eth_hal.c`.
+### 4. Untagged WAN on a macvlan
 
-### Build-Time Configuration
+As example 3 with `untaggedvlantype 0` (or leave the key unset) and a non-zero `macoffset` to give the interface its own MAC. VLAN Manager runs `ip link add link eth0 name brwan type macvlan mode private`.
 
-| Macro                        | Type         | Default      | Description                                                                                                                           |
-| ---------------------------- | ------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `VLAN_MANAGER_HAL_ENABLED`   | preprocessor | Not defined  | When defined, VLAN termination and link operations use the JSON HAL client. When not defined, they use `ip link` commands.            |
-| `COMCAST_VLAN_HAL_ENABLED`   | preprocessor | Not defined  | When defined, the untagged link path calls `EthLink_CreateBridgeInterface` instead of the macvlan path.                               |
-| `ENABLE_SD_NOTIFY`           | preprocessor | Not defined  | When defined, sends `sd_notify(READY=1)` to systemd. Set by `--enable-notify` in `configure.ac`.                                     |
-| `_HUB4_PRODUCT_REQ_`         | preprocessor | Not defined  | When defined, `vlan_internal.c` loads VLAN configuration from the `dmsb.vlanmanager.cfg.*` PSM keys using the router region.       |
-| `_DEBUG`                     | preprocessor | Not defined  | When defined, the SSP process stays in the foreground and does not redirect stdio to `/dev/null`.                                   |
+### Enable and verify
 
-`--enable-notify` defines `ENABLE_SD_NOTIFY` through `configure.ac`.
-
-### Component Identity Constants
-
-These are defined in `source/RdkVlanManager/ssp_internal.h` and are not runtime-configurable.
-
-| Constant                       | Value                                  | Description                         |
-| ------------------------------ | -------------------------------------- | ----------------------------------- |
-| `COMPONENT_ID_VLAN_MANAGER`    | `com.cisco.spvtg.ccsp.vlanmanager`     | CCSP component identifier           |
-| `COMPONENT_NAME_VLAN_MANAGER`  | `com.cisco.spvtg.ccsp.vlanmanager`     | CCSP component name                 |
-| `COMPONENT_VERSION_VLAN_MANAGER` | `1`                                  | CCSP component version              |
-| `COMPONENT_PATH_VLAN_MANAGER`  | `/com/cisco/spvtg/ccsp/vlanmanager`    | D-Bus object path                   |
-| `MESSAGE_BUS_CONFIG_FILE`      | `msg_daemon.cfg`                       | CCSP message bus configuration file |
-
-### Runtime Paths
-
-| Path                              | Description                                                                 |
-| --------------------------------- | --------------------------------------------------------------------------- |
-| `/var/tmp/vlanmanager.pid`        | PID file written by the SSP process at startup                              |
-| `/tmp/vlanmanager_initialized`    | Sentinel file created after startup                                         |
-| `/etc/debug.ini`                  | Logger configuration read by `rdk_logger_init`                              |
-
-### Constants
-
-| Constant                    | Value                                           | Defined In                                             | Description                                                    |
-| --------------------------- | ----------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------- |
-| `VLAN_JSON_CONF_PATH`       | `/etc/rdk/conf/vlan_manager_conf.json`          | `source/TR-181/middle_layer_src/vlan_eth_hal.c`        | Path of the HAL client configuration file                      |
-| `HAL_CONNECTION_RETRY_MAX_COUNT` | `10`                                       | `source/TR-181/middle_layer_src/vlan_eth_hal.c`        | Maximum connection checks while waiting for the HAL client     |
-| `DEFAULT_VLAN_ID`           | `-1`                                            | `source/TR-181/include/ethernet_apis.h`                | VLAN ID used for an untagged link                              |
-
----
-
-## PSM Keys
-
-VLAN Manager reads its saved configuration from PSM at startup. The keys are read in `vlan_internal.c` and `ethernet_internal.c`.
-
-### VLAN Termination
-
-| Key                                           | Description                              |
-| --------------------------------------------- | ---------------------------------------- |
-| `dmsb.vlanmanager.ifcount`                    | Number of saved VLAN termination entries |
-| `dmsb.vlanmanager.<n>.VlanEnable`             | Enable state of entry `<n>`              |
-| `dmsb.vlanmanager.<n>.alias`                  | Alias of entry `<n>`                     |
-| `dmsb.vlanmanager.<n>.name`                   | Interface name of entry `<n>`            |
-| `dmsb.vlanmanager.<n>.lowerlayers`            | Lower layer path of entry `<n>`          |
-| `dmsb.vlanmanager.<n>.vlanid`                 | VLAN ID of entry `<n>`                   |
-| `dmsb.vlanmanager.<n>.tpid`                   | TPID of entry `<n>`                      |
-| `dmsb.vlanmanager.<n>.baseinterface`          | Base interface of entry `<n>`            |
-| `dmsb.vlanmanager.<n>.path`                   | Data model path of entry `<n>`           |
-
-### Ethernet Link
-
-| Key                                           | Description                              |
-| --------------------------------------------- | ---------------------------------------- |
-| `dmsb.ethlink.ifcount`                        | Number of saved Link entries             |
-| `dmsb.ethlink.<n>.Enable`                     | Enable state of entry `<n>`              |
-| `dmsb.ethlink.<n>.alias`                      | Alias of entry `<n>`                     |
-| `dmsb.ethlink.<n>.name`                       | Interface name of entry `<n>`            |
-| `dmsb.ethlink.<n>.lowerlayers`                | Lower layer path of entry `<n>`          |
-| `dmsb.ethlink.<n>.macoffset`                  | MAC address offset of entry `<n>`        |
-| `dmsb.ethlink.<n>.baseiface`                  | Base interface of entry `<n>`            |
-| `dmsb.ethlink.<n>.path`                       | Data model path of entry `<n>`           |
-
-The `_HUB4_PRODUCT_REQ_` branch in `vlan_internal.c` uses a separate set of keys: `dmsb.vlanmanager.cfg.count` and `dmsb.vlanmanager.cfg.<n>.{region, vlanid, tpid}`.
-
----
-
-## TR-181 Data Model Configuration
-
-The data model is defined in `config/RdkVlanManager.xml`. The file is loaded at startup by the data model registration layer.
-
-### Data Model Namespace
-
-```text
-Device.X_RDK_Ethernet.
-├── Link.{i}.                              (staticTable, max 128)
-│   ├── Enable
-│   ├── Status
-│   ├── Alias
-│   ├── Name
-│   ├── LowerLayers
-│   ├── X_RDK_BaseInterface
-│   ├── MACAddress
-│   ├── MACAddrOffSet
-│   ├── PriorityTagging
-│   ├── X_RDK_Refresh
-│   └── X_RDK_Marking.{i}.                 (dynamicTable, max 128)
-│       ├── SKBPort
-│       └── EthernetPriorityMark
-└── VLANTermination.{i}.                   (staticTable, max 128)
-    ├── Enable
-    ├── Status
-    ├── Alias
-    ├── Name
-    ├── LastChange
-    ├── LowerLayers
-    ├── VLANID
-    ├── TPID
-    └── X_RDK_BaseInterface
+```bash
+dmcli eRT setv Device.X_RDK_Ethernet.VLANTermination.1.Enable bool true
+dmcli eRT getv Device.X_RDK_Ethernet.VLANTermination.1.Status
+ip -d link show wanvlan100          # type, VLAN id, egress-qos-map
+brctl show                          # Bridge type
+tc filter show dev wanvlan100 egress   # TC_QOS_CLASSIFY builds
 ```
 
-For parameter behaviour, see [data-model-layer.md](components/data-model-layer.md), [vlan-termination.md](components/vlan-termination.md), and [eth-link.md](components/eth-link.md).
+The runtime log shows every command that was executed with its exit code (`exec:` lines).
 
 ---
 
-## Configuration Notes
+## Runtime configuration (HAL enabled)
 
-- **HAL schema module name.** The schema defines the module as `ethvlanhal`. The example file `hal_schema/example_setParameters.json` uses `vlanhal`. Confirm the name your HAL server expects before deployment.
-- **HAL schema path in the example.** The example file `hal_schema/example_getSchemaResponse_msg.json` shows `/etc/sky/hal_schemas/...`. The configuration file expects `/etc/rdk/schemas/ethlinkvlanterm_hal_schema.json`. Use the configuration file path.
-- **`deleteObject`.** The schema lists a `deleteObject` action and the source defines a matching constant. The current code does not send this request.
-- **`dm_pack_datamodel.c`.** `source/RdkVlanManager/Makefile.am` and `ssp_action.c` reference this file. It is not present in the repository.
+| File / setting                                                               | Value                                                |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `/etc/rdk/conf/vlan_manager_conf.json` (source `config/vlan_manager_conf.json`) | `{"hal_schema_path": "/etc/rdk/schemas/ethlinkvlanterm_hal_schema.json", "server_port": 4096}` |
+| `/etc/rdk/schemas/ethlinkvlanterm_hal_schema.json` (source `hal_schema/`)    | Schema. Do not modify (stated in the schema file)    |
+
+`server_port` must match the port of the JSON HAL server. Details: [hal-abstraction.md](components/hal-abstraction.md).
+
+Other runtime paths: `/var/tmp/vlanmanager.pid`, `/tmp/vlanmanager_initialized` (created after startup), `/etc/debug.ini` (logger).
+
+---
+
+## Adding a data model parameter
+
+1. `config/RdkVlanManager.xml`: declare the parameter, type and access.
+2. `vlan_dml.c` or `ethernet_dml.c`: add the get/set handlers.
+3. `vlan_apis.c` or `ethernet_apis.c`: add the backing logic.
+4. `vlan_apis.h` or `ethernet_apis.h`: declare the types and functions.
+
+---
+
+## Notes
+
+> [!NOTE]
+> - The HAL schema defines the module `ethvlanhal`; `hal_schema/example_setParameters.json` uses `vlanhal`. Use the schema value.
+> - `hal_schema/example_getSchemaResponse_msg.json` shows `/etc/sky/hal_schemas/...`. Use the path from `vlan_manager_conf.json`.
+> - `deleteObject` is in the schema but the client never sends it.
+> - The region-based table `dmsb.vlanmanager.cfg.*` is legacy and not documented here: see [legacy code](architecture/component-diagram.md#8-legacy-code-and-planned-removal).
